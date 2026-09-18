@@ -14,7 +14,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { RegimeOferta } from '@domain/academico/enums';
-import { Oferta, ProfessorDaOferta } from '@domain/academico/oferta';
+import {
+  Oferta,
+  ProfessorDaOferta,
+  SalaDaOferta,
+} from '@domain/academico/oferta';
 
 export class ProfessorOfertaDto {
   @ApiProperty({ format: 'uuid' })
@@ -54,15 +58,17 @@ export class CriarOfertaDto {
   aulasSemana: number;
 
   @ApiPropertyOptional({
+    type: [String],
     format: 'uuid',
-    nullable: true,
-    type: String,
     description:
-      'Sala padrão da oferta; pré-preenche cada aula nova na grade. Null = sem sala.',
+      'Salas previstas para a oferta (ex.: a sala comum da turma + um laboratório). ' +
+      'A sala específica (laboratório, quadra ou auditório) pré-preenche cada aula ' +
+      'nova na grade; a comum entra quando é a única. Lista vazia = sem sala.',
   })
   @IsOptional()
-  @IsUUID()
-  salaId?: string | null;
+  @IsArray()
+  @IsUUID(undefined, { each: true })
+  salaIds?: string[];
 
   @ApiPropertyOptional({ nullable: true, type: String })
   @IsOptional()
@@ -78,6 +84,14 @@ export class CriarOfertaDto {
 }
 
 export class AtualizarOfertaDto extends PartialType(CriarOfertaDto) {}
+
+export class SalaDaOfertaDto {
+  @ApiProperty({ format: 'uuid' })
+  salaId: string;
+
+  @ApiProperty()
+  salaNome: string;
+}
 
 export class ProfessorDaOfertaDto {
   @ApiProperty({ format: 'uuid' })
@@ -127,11 +141,8 @@ export class OfertaResponseDto {
   @ApiProperty()
   aulasSemana: number;
 
-  @ApiProperty({ format: 'uuid', nullable: true, type: String })
-  salaId: string | null;
-
-  @ApiProperty({ nullable: true, type: String })
-  salaNome: string | null;
+  @ApiProperty({ type: [SalaDaOfertaDto] })
+  salas: SalaDaOfertaDto[];
 
   @ApiProperty({ nullable: true, type: String })
   observacoes: string | null;
@@ -153,12 +164,18 @@ export class OfertaResponseDto {
     dto.periodoCodigo = oferta.periodoCodigo;
     dto.regime = oferta.regime;
     dto.aulasSemana = oferta.aulasSemana;
-    dto.salaId = oferta.salaId;
-    dto.salaNome = oferta.salaNome;
+    dto.salas = oferta.salas.map((s) => salaReferida(s));
     dto.observacoes = oferta.observacoes;
     dto.professores = oferta.professores.map((p) => proReferido(p));
     return dto;
   }
+}
+
+function salaReferida(s: SalaDaOferta): SalaDaOfertaDto {
+  const dto = new SalaDaOfertaDto();
+  dto.salaId = s.salaId;
+  dto.salaNome = s.salaNome;
+  return dto;
 }
 
 function proReferido(p: ProfessorDaOferta): ProfessorDaOfertaDto {

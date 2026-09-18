@@ -116,7 +116,15 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     ofertaId: string,
   ): Promise<OfertaParaAlocacao | null> {
     const rows = await this.dataSource.query(
-      `SELECT periodo_letivo_id, sala_id FROM oferta_disciplina WHERE id = $1`,
+      `SELECT o.periodo_letivo_id,
+              (SELECT os.sala_id
+                 FROM oferta_sala os
+                 JOIN sala s ON s.id = os.sala_id
+                WHERE os.oferta_id = o.id
+                ORDER BY (s.tipo = 'COMUM') ASC, os.ordem ASC
+                LIMIT 1) AS sala_padrao_id
+         FROM oferta_disciplina o
+        WHERE o.id = $1`,
       [ofertaId],
     );
     if (rows.length === 0) {
@@ -124,7 +132,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     }
     return {
       periodoLetivoId: rows[0].periodo_letivo_id,
-      salaPadraoId: rows[0].sala_id ?? null,
+      salaPadraoId: rows[0].sala_padrao_id ?? null,
     };
   }
 

@@ -243,7 +243,7 @@ Uma oferta reúne a disciplina que será ministrada, a turma, o período letivo,
 3. Selecione a **Turma** e, em seguida, a **Disciplina**. A lista de disciplinas acompanha o curso da turma.
 4. Confira o **Regime**, definido pela modalidade: anual para integrado e semestral para as demais modalidades.
 5. Informe **Aulas por semana**, com quantidade inteira de pelo menos uma aula.
-6. Escolha uma **Sala**, se já houver previsão do espaço.
+6. Em **Salas**, clique em **Adicionar sala** para cada espaço previsto. É possível informar mais de uma — a sala comum da turma e um laboratório, por exemplo — ou deixar a oferta sem sala.
 7. Selecione pelo menos um **Professor**.
 8. Preencha **Observações**, se necessário, e clique em **Salvar**.
 
@@ -269,7 +269,7 @@ Use **Editar** para corrigir os dados e confira depois o reflexo na grade. Reduz
 
 **Remover uma oferta também apaga suas alocações na grade.** Para retirar apenas uma aula de determinado horário, use a remoção do cartão no Planejamento, descrita na seção 9.
 
-A sala informada na oferta é utilizada como padrão ao adicionar uma aula pelo catálogo. O gerador de rascunho inicial cria aulas sem sala definida. Em ambos os casos, confira a sala de cada aula no Planejamento, principalmente após mudar seu horário.
+Entre as salas informadas na oferta, a específica (laboratório, quadra ou auditório) é utilizada como padrão ao adicionar uma aula pelo catálogo; a sala comum entra quando é a única prevista. As demais ficam registradas como previsão e são escolhidas aula a aula no Planejamento. O gerador de rascunho inicial cria aulas sem sala definida. Em ambos os casos, confira a sala de cada aula no Planejamento, principalmente após mudar seu horário.
 
 ## 8. Disponibilidades dos professores
 

@@ -12,9 +12,7 @@
 \section{Requisitos}
 \label{sub_cap_requis}
 
-Os requisitos do Chronos foram organizados em três grupos: requisitos funcionais (RF), que descrevem o que o sistema deve fazer; requisitos não funcionais (RNF), que tratam de qualidades e restrições da solução; e regras de negócio (RN), que expressam as políticas do domínio da montagem de horários, parte delas fundamentada na Resolução CONSU/IFAC nº 116/2022.
-
-Cada requisito recebe um identificador único, utilizado para referenciá-lo nos casos de uso e na análise dos resultados.
+Os requisitos do Chronos foram organizados em três grupos: requisitos funcionais (RF), que descrevem o que o sistema deve fazer; requisitos não funcionais (RNF), que tratam de qualidades e restrições da ferramenta; e regras de negócio (RN), que expressam as políticas do domínio da montagem de horários, parte delas fundamentada no Regulamento da Organização Didático-Pedagógica do IFAC \cite{ifac2022res116}.
 
 % ------------------------------------------------------------
 \subsection{Requisitos funcionais}
@@ -32,7 +30,7 @@ Os requisitos funcionais estão agrupados por módulo do sistema. O Quadro~\ref{
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
 \modulo{Acesso e usuários}
-RF01 & Autenticar o usuário por e-mail e senha. \\ \hline
+RF01 & Autenticar o usuário por e-mail e senha e liberar as funcionalidades conforme o seu papel (Administrador, Comissão ou Consulta). \\ \hline
 RF02 & Exigir a troca da senha provisória no primeiro acesso ou após a redefinição pelo administrador. \\ \hline
 RF03 & Gerenciar usuários, com cadastro, edição, remoção, atribuição de papéis e redefinição de senha, de forma restrita ao administrador. \\ \hline
 RF04 & Atualizar os dados de perfil e a senha do próprio usuário. \\ \hline
@@ -48,7 +46,7 @@ RF11 & Gerenciar salas, com tipo e capacidade. \\ \hline
 RF12 & Gerenciar ofertas, vinculando disciplina, turma, período letivo, professores e quantidade de aulas semanais. \\ \hline
 RF13 & Registrar codocência, com a distribuição da proporção da carga da oferta entre os professores. \\ \hline
 RF14 & Sugerir a quantidade de aulas semanais da oferta a partir da carga horária da disciplina e do regime. \\ \hline
-RF15 & Definir uma sala padrão para a oferta, utilizada na alocação de novas aulas. \\ \hline
+RF15 & Definir as salas previstas para a oferta, utilizando na alocação de novas aulas a sala específica (laboratório, quadra ou auditório) e a sala comum quando for a única prevista. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -70,7 +68,7 @@ RF17 & Registrar restrições de horário dos professores, com motivo e indicaç
 \modulo{Montagem da grade}
 RF18 & Exibir a grade horária por curso e turma, com o catálogo de ofertas que ainda têm aulas a alocar. \\ \hline
 RF19 & Alocar uma aula arrastando a oferta do catálogo para um dia e horário da grade. \\ \hline
-RF20 & Mover e remover aulas alocadas na grade. \\ \hline
+RF20 & Mover e remover aulas alocadas na grade, avisando quando a aula tiver sido alterada por outra pessoa desde o carregamento. \\ \hline
 RF21 & Definir a sala de cada aula, com indicação das salas já ocupadas no horário. \\ \hline
 RF22 & Gerar um rascunho inicial da grade a partir das aulas pendentes, editável pela comissão. \\ \hline
 \modulo{Conflitos}
@@ -103,11 +101,11 @@ Os requisitos não funcionais, apresentados no Quadro~\ref{quadro_rnf}, tratam d
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
 RNF01 & O sistema deve ser uma aplicação web, acessível por navegador, sem instalação no computador do usuário. \\ \hline
-RNF02 & O sistema deve exigir autenticação por \textit{token} JWT para acesso às funcionalidades internas e respeitar os papéis Administrador, Comissão e Consulta. \\ \hline
+RNF02 & O sistema deve proteger as funcionalidades internas por autenticação baseada em \textit{token} JWT, sem estado de sessão no servidor. \\ \hline
 RNF03 & O sistema deve armazenar as senhas de forma cifrada, por meio de função de \textit{hash} (bcrypt). \\ \hline
-RNF04 & O sistema deve recalcular os conflitos a partir do estado atual da grade, sem persisti-los. \\ \hline
+RNF04 & O sistema deve derivar os conflitos do estado atual da grade a cada avaliação, sem armazená-los no banco de dados. \\ \hline
 RNF05 & O sistema deve avaliar os conflitos a cada alteração da grade em tempo compatível com o uso interativo. \\ \hline
-RNF06 & O sistema deve tratar alterações simultâneas na mesma aula por controle de concorrência otimista, sem sobrescrever a alteração de outro usuário. \\ \hline
+RNF06 & O sistema deve detectar alterações simultâneas na mesma aula por controle de concorrência otimista baseado em versão. \\ \hline
 RNF07 & O sistema deve implementar as regras de negócio em camada de domínio independente de \textit{framework} e de banco de dados, testável de forma isolada. \\ \hline
 RNF08 & O sistema deve validar os dados de entrada da API e documentá-la no padrão OpenAPI. \\ \hline
 RNF09 & O sistema deve adaptar a interface a telas de computadores e de dispositivos móveis. \\ \hline
@@ -133,15 +131,15 @@ O Quadro~\ref{quadro_rn_organizacao} apresenta as regras de organização do per
 \begin{tabularx}{\textwidth}{|I|X|}
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
-RN01 & O sistema não impede alocações conflitantes: os conflitos são sinalizados e a decisão cabe à comissão de horários. \\ \hline
+RN01 & Durante a montagem, o sistema não impede alocações conflitantes: os conflitos são sinalizados e a decisão cabe à comissão de horários. A única alocação bloqueada pelo sistema é a publicação de grade com conflito forte (RN21). \\ \hline
 RN02 & Apenas um período letivo pode ser o corrente, e somente nele a grade pode ser editada. \\ \hline
 RN03 & O regime da oferta é definido pela modalidade do curso: anual para o técnico integrado e semestral para o superior e o subsequente. \\ \hline
 RN04 & Não pode existir mais de uma oferta da mesma disciplina para a mesma turma no mesmo período letivo. \\ \hline
 RN05 & Em ofertas com codocência, as proporções de carga dos professores devem somar 100\%. \\ \hline
-RN06 & A carga horária é contada em horas de 60 minutos; a aula de 50 minutos é apenas a unidade de alocação na grade. \\ \hline
+RN06 & A carga horária é contada em horas de 60 minutos, de modo que cada aula de 50 minutos corresponde a 5/6 de hora; a aula é apenas a unidade de alocação na grade. \\ \hline
 RN07 & A sugestão de aulas semanais é dada por $\mathit{CH} \times 6/5 \div s$, em que $\mathit{CH}$ é a carga horária da disciplina e $s$ é o número de semanas (18 no regime semestral e 36 no anual). O resultado é arredondado e ajustável pela comissão. \\ \hline
 RN08 & Ofertas anuais iniciadas no primeiro semestre devem ser consideradas também na avaliação da grade do segundo semestre do mesmo ano. \\ \hline
-RN09 & A existência de uma restrição registrada indica que o professor não pode ser alocado naquele horário. \\ \hline
+RN09 & A restrição registrada declara a indisponibilidade do professor no horário; a alocação em horário restrito caracteriza conflito, como descrito em RN13. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -164,7 +162,7 @@ RN13 & \textbf{Restrição violada}\newline Aula coincidente com uma restrição
 RN14 & \textbf{Interjornada}\newline Intervalo inferior a 11 horas entre a última aula de um dia e a primeira do dia seguinte. & Forte; potencial com codocência\textsuperscript{*} & RAD, Art.~8º \\ \hline
 RN15 & \textbf{Intrajornada}\newline Intervalo inferior a 1 hora entre turnos no mesmo dia. & Forte; potencial com codocência\textsuperscript{*} & RAD, Art.~8º \\ \hline
 RN16 & \textbf{Três turnos no dia}\newline Aulas do professor nos três turnos no mesmo dia. & Forte; potencial com codocência\textsuperscript{*} & RAD, Art.~5º, §1º \\ \hline
-RN17 & \textbf{Carga diária excedida}\newline Mais de 8 horas de aula no dia, o que corresponde a mais de 9 aulas de 50 minutos. & Forte; potencial com codocência\textsuperscript{*} & -- \\ \hline
+RN17 & \textbf{Carga diária excedida}\newline Mais de 8 horas de aula no dia, limite ultrapassado a partir da décima aula de 50 minutos. & Forte; potencial com codocência\textsuperscript{*} & -- \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \nota{\textsuperscript{*}O conflito é forte quando o professor detém 100\% da carga de todas as ofertas envolvidas e potencial quando há codocência em alguma delas.}

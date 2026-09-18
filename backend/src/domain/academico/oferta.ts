@@ -1,5 +1,10 @@
 import { Modalidade, RegimeOferta } from './enums';
 
+export interface SalaDaOferta {
+  salaId: string;
+  salaNome: string;
+}
+
 export interface ProfessorDaOferta {
   professorId: string;
   professorNome: string;
@@ -19,8 +24,7 @@ export interface Oferta {
   periodoCodigo: string;
   regime: RegimeOferta;
   aulasSemana: number;
-  salaId: string | null;
-  salaNome: string | null;
+  salas: SalaDaOferta[];
   observacoes: string | null;
   professores: ProfessorDaOferta[];
 }
@@ -36,7 +40,7 @@ export interface CriarOfertaInput {
   periodoLetivoId: string;
   regime: RegimeOferta;
   aulasSemana: number;
-  salaId?: string | null;
+  salaIds?: string[];
   observacoes?: string | null;
   professores: ProfessorOfertaInput[];
 }
@@ -47,6 +51,17 @@ export function regimeDaModalidade(modalidade: Modalidade): RegimeOferta {
   return modalidade === Modalidade.INTEGRADO
     ? RegimeOferta.ANUAL
     : RegimeOferta.SEMESTRAL;
+}
+
+export function erroSalas(salaIds: string[]): string | null {
+  const vistas = new Set<string>();
+  for (const id of salaIds) {
+    if (vistas.has(id)) {
+      return 'Há sala repetida na mesma oferta.';
+    }
+    vistas.add(id);
+  }
+  return null;
 }
 
 export function erroProporcoes(

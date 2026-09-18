@@ -71,7 +71,7 @@ interface RascunhoOferta {
   turmaId: string;
   disciplinaId: string;
   aulasSemana: number | null;
-  salaId: string;
+  salaIds: string[];
   observacoes: string;
   professores: RascunhoVinculo[];
 }
@@ -85,7 +85,7 @@ const rascunhoVazio = (): RascunhoOferta => ({
   turmaId: '',
   disciplinaId: '',
   aulasSemana: null,
-  salaId: '',
+  salaIds: [],
   observacoes: '',
   professores: [vinculoVazio()],
 });
@@ -126,7 +126,7 @@ export class OfertasComponent {
     { rotulo: 'Disciplina' },
     { rotulo: 'Regime', largura: 'w-32' },
     { rotulo: 'Aulas/sem', largura: 'w-28' },
-    { rotulo: 'Sala', largura: 'w-40' },
+    { rotulo: 'Salas', largura: 'w-40' },
     { rotulo: 'Professores' },
     { rotulo: 'Ações', alinhamento: 'fim', largura: 'w-24' },
   ];
@@ -141,7 +141,9 @@ export class OfertasComponent {
   ];
 
   readonly textoBusca = (o: Oferta): string =>
-    `${o.cursoSigla} ${o.cursoNome} ${o.turmaNome} ${o.disciplinaCodigo} ${o.disciplinaNome} ${o.salaNome ?? ''}`;
+    `${o.cursoSigla} ${o.cursoNome} ${o.turmaNome} ${o.disciplinaCodigo} ${o.disciplinaNome} ${o.salas
+      .map((s) => s.salaNome)
+      .join(' ')}`;
 
   constructor() {
     this.carregarAuxiliares();
@@ -205,6 +207,11 @@ export class OfertasComponent {
     return juntar(o.cursoSigla, restoAposPrefixo(o.turmaNome, o.cursoSigla));
   }
 
+  resumoSalas(o: Oferta): string {
+    if (o.salas.length === 0) return '—';
+    return o.salas.map((s) => s.salaNome).join(', ');
+  }
+
   resumoProfessores(o: Oferta): string {
     if (o.professores.length === 0) return '—';
     if (o.professores.length === 1) return o.professores[0].professorNome;
@@ -263,17 +270,46 @@ export class OfertasComponent {
 
   readonly rotuloTipoSala = rotuloTipoSala;
 
-  readonly opcoesSala = computed<OpcaoBusca[]>(() =>
-    salasElegiveis(this.salas(), this.tipoSalaExigido(), this.rascunho().salaId || null).map(
-      (s) => ({
-        valor: s.id,
-        rotulo: s.nome,
-        detalhe: [rotuloTipoSala(s.tipo), s.capacidade ? `${s.capacidade} lugares` : '']
-          .filter(Boolean)
-          .join(' \u00b7 '),
-      }),
-    ),
-  );
+  readonly opcoesSalaPorLinha = computed<OpcaoBusca[][]>(() => {
+    const escolhidas = this.rascunho().salaIds;
+    return escolhidas.map((atual) =>
+      salasElegiveis(this.salas(), this.tipoSalaExigido(), atual || null)
+        .filter((s) => s.id === atual || !escolhidas.includes(s.id))
+        .map((s) => ({
+          valor: s.id,
+          rotulo: s.nome,
+          detalhe: [rotuloTipoSala(s.tipo), s.capacidade ? `${s.capacidade} lugares` : '']
+            .filter(Boolean)
+            .join(' \u00b7 '),
+        })),
+    );
+  });
+
+  readonly podeAdicionarSala = computed(() => {
+    const escolhidas = this.rascunho().salaIds;
+    if (escolhidas.some((id) => !id)) return false;
+    return salasElegiveis(this.salas(), this.tipoSalaExigido()).some(
+      (s) => !escolhidas.includes(s.id),
+    );
+  });
+
+  adicionarSala(): void {
+    this.rascunho.update((r) => ({ ...r, salaIds: [...r.salaIds, ''] }));
+  }
+
+  removerSala(indice: number): void {
+    this.rascunho.update((r) => ({
+      ...r,
+      salaIds: r.salaIds.filter((_, i) => i !== indice),
+    }));
+  }
+
+  atualizarSala(indice: number, salaId: string): void {
+    this.rascunho.update((r) => ({
+      ...r,
+      salaIds: r.salaIds.map((id, i) => (i === indice ? salaId : id)),
+    }));
+  }
 
   readonly sugestao = computed<SugestaoAulasSemana | null>(() =>
     sugerirAulasSemana(this.cargaHorariaEscolhida(), this.regimeEscolhido() ?? ''),
@@ -324,9 +360,7 @@ export class OfertasComponent {
         const tipoSala =
           this.disciplinas().find((d) => d.id === proximo.disciplinaId)?.tipoSalaRequerido ?? null;
         const elegiveis = salasElegiveis(this.salas(), tipoSala);
-        if (proximo.salaId && !elegiveis.some((s) => s.id === proximo.salaId)) {
-          proximo.salaId = '';
-        }
+        proximo.salaIds = proximo.salaIds.filter((id) => !id || elegiveis.some((s) => s.id === id));
       }
       return proximo;
     });
@@ -371,7 +405,7 @@ export class OfertasComponent {
       turmaId: oferta.turmaId,
       disciplinaId: oferta.disciplinaId,
       aulasSemana: oferta.aulasSemana,
-      salaId: oferta.salaId ?? '',
+      salaIds: oferta.salas.map((s) => s.salaId),
       observacoes: oferta.observacoes ?? '',
       professores: oferta.professores.map((p) => ({
         professorId: p.professorId,
@@ -429,7 +463,7 @@ export class OfertasComponent {
       disciplinaId: r.disciplinaId,
       periodoLetivoId: periodo.id,
       aulasSemana: r.aulasSemana,
-      salaId: r.salaId || null,
+      salaIds: r.salaIds.filter((id) => id),
       observacoes: r.observacoes.trim() || null,
       professores,
     };

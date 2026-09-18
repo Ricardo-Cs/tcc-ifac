@@ -1,0 +1,36 @@
+@startuml casos-uso-planejamento
+' ---------------------------------------------------------------
+' Diagrama 3 — Planejamento da grade (UC14–UC17)
+' Renderizar: plantuml -tpdf casos-uso-planejamento.puml   (requer graphviz)
+'
+' A avaliação de conflitos (RF23, RN10–RN17) não é caso de uso: é
+' comportamento automático do sistema, disparado a cada alteração da
+' grade, e está registrada como pós-condição de UC14, UC15 e UC16.
+' ---------------------------------------------------------------
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Comissão" as comissao
+
+rectangle "Chronos" {
+
+  usecase "UC14\nMontar a grade horária" as UC14
+  ' DECISÃO PENDENTE (C): UC15 depende do RF22, que está sob avaliação de
+  ' remoção de escopo. Se o RF22 sair, este caso de uso sai com ele.
+  usecase "UC15\nGerar rascunho inicial\nda grade" as UC15
+  usecase "UC16\nAceitar conflito\ncom justificativa" as UC16
+  usecase "UC17\nPublicar grade" as UC17
+
+  comissao --> UC14
+  comissao --> UC15
+  comissao --> UC16
+  comissao --> UC17
+}
+
+@enduml

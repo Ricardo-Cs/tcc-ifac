@@ -1,0 +1,50 @@
+% ============================================================
+% Quadro de rastreabilidade UC x RF x RN.
+%
+% Usa os mesmos pacotes do quadro de requisitos (tabularx, float) e a
+% coluna I definida no preâmbulo:
+%   \newcolumntype{I}{>{\centering\arraybackslash}m{1.3cm}}
+%
+% O comando \modulo não é usado aqui porque está fixado em duas colunas
+% (\multicolumn{2}), e este quadro tem quatro; as linhas de agrupamento
+% são escritas com \multicolumn{4} diretamente.
+% ============================================================
+
+O Quadro~\ref{quadro_rastreabilidade_uc} relaciona cada caso de uso aos requisitos funcionais que ele realiza e às regras de negócio que incidem sobre os seus fluxos. Todos os requisitos funcionais RF01 a RF29 são cobertos por pelo menos um caso de uso.
+
+\begin{quadro}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Rastreabilidade entre casos de uso, requisitos funcionais e regras de negócio.}
+\label{quadro_rastreabilidade_uc}
+\begin{tabularx}{\textwidth}{|I|X|>{\raggedright\arraybackslash}m{2.0cm}|>{\raggedright\arraybackslash}m{3.0cm}|}
+\hline
+\textbf{ID} & \textbf{Caso de uso} & \textbf{RF} & \textbf{RN} \\ \hline
+\multicolumn{4}{|l|}{\textit{Acesso e usuários}} \\ \hline
+UC01 & Autenticar-se no sistema & RF01, RF02 & -- \\ \hline
+UC02 & Atualizar perfil e senha & RF04 & -- \\ \hline
+UC03 & Gerenciar usuários & RF03 & -- \\ \hline
+\multicolumn{4}{|l|}{\textit{Cadastros, ofertas e restrições}} \\ \hline
+UC04 & Gerenciar períodos letivos & RF05 & RN02 \\ \hline
+UC05 & Gerenciar cursos & RF06 & RN03 \\ \hline
+UC06 & Gerenciar professores & RF07 & RN06 \\ \hline
+UC07 & Importar professores de planilha & RF08 & -- \\ \hline
+UC08 & Gerenciar disciplinas & RF09 & -- \\ \hline
+UC09 & Gerenciar turmas & RF10 & -- \\ \hline
+UC10 & Gerenciar salas & RF11 & -- \\ \hline
+UC11 & Gerenciar ofertas & RF12, RF13, RF14, RF15 & RN03, RN04, RN05, RN07, RN08 \\ \hline
+UC12 & Gerenciar coleta de restrições & RF16 & -- \\ \hline
+UC13 & Registrar restrição de professor & RF17 & RN09 \\ \hline
+\multicolumn{4}{|l|}{\textit{Planejamento da grade}} \\ \hline
+UC14 & Montar a grade horária & RF18, RF19, RF20, RF21, RF23 & RN01, RN02, RN08, RN10 a RN17 \\ \hline
+UC15 & Gerar rascunho inicial da grade & RF22 & RN01, RN10 a RN17 \\ \hline
+UC16 & Aceitar conflito com justificativa & RF24 & RN18, RN19, RN20 \\ \hline
+UC17 & Publicar grade & RF27 & RN21, RN22 \\ \hline
+\multicolumn{4}{|l|}{\textit{Consultas e exportação}} \\ \hline
+UC18 & Consultar grade por professor ou por sala & RF25, RF26 & RN06 \\ \hline
+UC19 & Consultar grade publicada & RF28 & RN22 \\ \hline
+UC20 & Exportar grade em PDF & RF29 & RN22 \\ \hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}

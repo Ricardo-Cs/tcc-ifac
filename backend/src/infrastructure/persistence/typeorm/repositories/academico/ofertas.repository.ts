@@ -13,6 +13,7 @@ import {
   ProfessorOfertaInput,
 } from '@domain/academico/oferta';
 import { OfertaDisciplinaEntity } from '../../entities/academico/oferta-disciplina.entity';
+import { OfertaSalaEntity } from '../../entities/academico/oferta-sala.entity';
 import { ProfessorOfertaEntity } from '../../entities/academico/professor-oferta.entity';
 import {
   isViolacaoChaveEstrangeira,
@@ -23,7 +24,6 @@ const RELACOES = {
   turma: { curso: true },
   disciplina: true,
   periodoLetivo: true,
-  sala: true,
 } as const;
 
 @Injectable()
@@ -33,6 +33,8 @@ export class TypeormOfertasRepository implements OfertasRepository {
     private readonly ofertas: Repository<OfertaDisciplinaEntity>,
     @InjectRepository(ProfessorOfertaEntity)
     private readonly vinculos: Repository<ProfessorOfertaEntity>,
+    @InjectRepository(OfertaSalaEntity)
+    private readonly vinculosSala: Repository<OfertaSalaEntity>,
   ) {}
 
   async listar(periodoLetivoId?: string): Promise<Oferta[]> {
@@ -40,9 +42,15 @@ export class TypeormOfertasRepository implements OfertasRepository {
       where: periodoLetivoId ? { periodoLetivo: { id: periodoLetivoId } } : {},
       relations: RELACOES,
     });
-    const porOferta = await this.vinculosPorOferta(linhas.map((o) => o.id));
+    const ids = linhas.map((o) => o.id);
+    const [porOferta, salasPorOferta] = await Promise.all([
+      this.vinculosPorOferta(ids),
+      this.salasPorOferta(ids),
+    ]);
     return linhas
-      .map((o) => toModel(o, porOferta.get(o.id) ?? []))
+      .map((o) =>
+        toModel(o, porOferta.get(o.id) ?? [], salasPorOferta.get(o.id) ?? []),
+      )
       .sort(ordenar);
   }
 
@@ -54,8 +62,15 @@ export class TypeormOfertasRepository implements OfertasRepository {
     if (!linha) {
       return null;
     }
-    const porOferta = await this.vinculosPorOferta([id]);
-    return toModel(linha, porOferta.get(id) ?? []);
+    const [porOferta, salasPorOferta] = await Promise.all([
+      this.vinculosPorOferta([id]),
+      this.salasPorOferta([id]),
+    ]);
+    return toModel(
+      linha,
+      porOferta.get(id) ?? [],
+      salasPorOferta.get(id) ?? [],
+    );
   }
 
   async criar(input: CriarOfertaInput): Promise<Oferta> {
@@ -68,11 +83,11 @@ export class TypeormOfertasRepository implements OfertasRepository {
             periodoLetivo: { id: input.periodoLetivoId },
             regime: input.regime,
             aulasSemana: input.aulasSemana,
-            sala: input.salaId ? { id: input.salaId } : null,
             observacoes: input.observacoes ?? null,
           }),
         );
         await this.gravarVinculos(em, oferta.id, input.professores);
+        await this.gravarSalas(em, oferta.id, input.salaIds ?? []);
         return oferta.id;
       });
       return this.exigirPorId(id);
@@ -104,9 +119,6 @@ export class TypeormOfertasRepository implements OfertasRepository {
           ...(input.aulasSemana !== undefined
             ? { aulasSemana: input.aulasSemana }
             : {}),
-          ...(input.salaId !== undefined
-            ? { sala: input.salaId ? { id: input.salaId } : null }
-            : {}),
           ...(input.observacoes !== undefined
             ? { observacoes: input.observacoes }
             : {}),
@@ -117,6 +129,10 @@ export class TypeormOfertasRepository implements OfertasRepository {
         if (input.professores !== undefined) {
           await em.delete(ProfessorOfertaEntity, { oferta: { id } });
           await this.gravarVinculos(em, id, input.professores);
+        }
+        if (input.salaIds !== undefined) {
+          await em.delete(OfertaSalaEntity, { oferta: { id } });
+          await this.gravarSalas(em, id, input.salaIds);
         }
       });
       return this.exigirPorId(id);
@@ -146,6 +162,44 @@ export class TypeormOfertasRepository implements OfertasRepository {
       }),
     );
     await em.save(linhas);
+  }
+
+  private async gravarSalas(
+    em: EntityManager,
+    ofertaId: string,
+    salaIds: string[],
+  ): Promise<void> {
+    if (salaIds.length === 0) {
+      return;
+    }
+    const linhas = salaIds.map((salaId, ordem) =>
+      em.create(OfertaSalaEntity, {
+        oferta: { id: ofertaId },
+        sala: { id: salaId },
+        ordem,
+      }),
+    );
+    await em.save(linhas);
+  }
+
+  private async salasPorOferta(
+    ids: string[],
+  ): Promise<Map<string, OfertaSalaEntity[]>> {
+    const mapa = new Map<string, OfertaSalaEntity[]>();
+    if (ids.length === 0) {
+      return mapa;
+    }
+    const linhas = await this.vinculosSala.find({
+      where: { oferta: { id: In(ids) } },
+      relations: { sala: true, oferta: true },
+      order: { ordem: 'ASC' },
+    });
+    for (const v of linhas) {
+      const lista = mapa.get(v.oferta.id) ?? [];
+      lista.push(v);
+      mapa.set(v.oferta.id, lista);
+    }
+    return mapa;
   }
 
   private async vinculosPorOferta(
@@ -197,6 +251,7 @@ function ordenar(a: Oferta, b: Oferta): number {
 function toModel(
   o: OfertaDisciplinaEntity,
   vinculos: ProfessorOfertaEntity[],
+  salas: OfertaSalaEntity[],
 ): Oferta {
   return {
     id: o.id,
@@ -211,8 +266,7 @@ function toModel(
     periodoCodigo: o.periodoLetivo.codigo,
     regime: o.regime,
     aulasSemana: o.aulasSemana,
-    salaId: o.sala?.id ?? null,
-    salaNome: o.sala?.nome ?? null,
+    salas: salas.map((v) => ({ salaId: v.sala.id, salaNome: v.sala.nome })),
     observacoes: o.observacoes,
     professores: vinculos.map((v) => ({
       professorId: v.professor.id,

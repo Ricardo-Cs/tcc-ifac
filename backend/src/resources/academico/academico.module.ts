@@ -23,6 +23,7 @@ import { DisciplinaEntity } from '@infrastructure/persistence/typeorm/entities/a
 import { TurmaEntity } from '@infrastructure/persistence/typeorm/entities/academico/turma.entity';
 import { SalaEntity } from '@infrastructure/persistence/typeorm/entities/academico/sala.entity';
 import { OfertaDisciplinaEntity } from '@infrastructure/persistence/typeorm/entities/academico/oferta-disciplina.entity';
+import { OfertaSalaEntity } from '@infrastructure/persistence/typeorm/entities/academico/oferta-sala.entity';
 import { ProfessorOfertaEntity } from '@infrastructure/persistence/typeorm/entities/academico/professor-oferta.entity';
 import { ColetaRestricaoEntity } from '@infrastructure/persistence/typeorm/entities/academico/coleta-restricao.entity';
 import { RestricaoProfessorEntity } from '@infrastructure/persistence/typeorm/entities/academico/restricao-professor.entity';
@@ -53,6 +54,7 @@ import { RestricoesProfessorController } from './restricoes-professor/restricoes
       TurmaEntity,
       SalaEntity,
       OfertaDisciplinaEntity,
+      OfertaSalaEntity,
       ProfessorOfertaEntity,
       ColetaRestricaoEntity,
       RestricaoProfessorEntity,

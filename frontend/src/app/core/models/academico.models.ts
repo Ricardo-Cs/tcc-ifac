@@ -146,6 +146,11 @@ export interface ProfessorDaOferta {
   proporcaoCarga: number;
 }
 
+export interface SalaDaOferta {
+  salaId: string;
+  salaNome: string;
+}
+
 export interface Oferta {
   id: string;
   turmaId: string;
@@ -159,8 +164,7 @@ export interface Oferta {
   periodoCodigo: string;
   regime: RegimeOferta;
   aulasSemana: number;
-  salaId: string | null;
-  salaNome: string | null;
+  salas: SalaDaOferta[];
   observacoes: string | null;
   professores: ProfessorDaOferta[];
 }
@@ -175,7 +179,7 @@ export interface CriarOferta {
   disciplinaId: string;
   periodoLetivoId: string;
   aulasSemana: number;
-  salaId?: string | null;
+  salaIds?: string[];
   observacoes?: string | null;
   professores: ProfessorOfertaInput[];
 }

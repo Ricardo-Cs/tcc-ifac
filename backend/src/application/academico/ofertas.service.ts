@@ -10,6 +10,7 @@ import {
   CriarOfertaInput,
   Oferta,
   erroProporcoes,
+  erroSalas,
   regimeDaModalidade,
 } from '@domain/academico/oferta';
 import type { OfertasRepository } from '@domain/academico/oferta';
@@ -43,6 +44,7 @@ export class OfertasService {
 
   async criar(input: CriarOfertaEntrada): Promise<Oferta> {
     this.validarProporcoes(input.professores);
+    this.validarSalas(input.salaIds);
     const regime = await this.regimeDaTurma(input.turmaId);
     return this.ofertas.criar({ ...input, regime });
   }
@@ -51,6 +53,7 @@ export class OfertasService {
     if (input.professores !== undefined) {
       this.validarProporcoes(input.professores);
     }
+    this.validarSalas(input.salaIds);
     const regime = input.turmaId
       ? await this.regimeDaTurma(input.turmaId)
       : undefined;
@@ -77,6 +80,16 @@ export class OfertasService {
       throw new BadRequestException(`Turma ${turmaId} informada não existe.`);
     }
     return regimeDaModalidade(turma.cursoModalidade);
+  }
+
+  private validarSalas(salaIds: string[] | undefined): void {
+    if (salaIds === undefined) {
+      return;
+    }
+    const erro = erroSalas(salaIds);
+    if (erro) {
+      throw new BadRequestException(erro);
+    }
   }
 
   private validarProporcoes(

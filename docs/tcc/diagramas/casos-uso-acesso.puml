@@ -1,0 +1,36 @@
+@startuml casos-uso-acesso
+' ---------------------------------------------------------------
+' Diagrama 1 — Acesso e usuários (UC01–UC03)
+' Renderizar: plantuml -tpdf casos-uso-acesso.puml   (requer graphviz)
+' ---------------------------------------------------------------
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Administrador" as admin
+actor "Comissão" as comissao
+actor "Consulta" as consulta
+
+' DECISÃO PENDENTE (A): a generalização abaixo faz o Administrador herdar
+' todos os casos de uso da Comissão, inclusive montar e publicar a grade.
+' Mantida como está no capítulo de requisitos até definição do autor.
+admin --|> comissao
+comissao --|> consulta
+
+rectangle "Chronos" {
+
+  usecase "UC01\nAutenticar-se no sistema" as UC01
+  usecase "UC02\nAtualizar perfil e senha" as UC02
+  usecase "UC03\nGerenciar usuários" as UC03
+
+  consulta --> UC01
+  consulta --> UC02
+  admin --> UC03
+}
+
+@enduml

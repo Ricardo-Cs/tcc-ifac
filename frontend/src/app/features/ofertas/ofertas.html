@@ -37,7 +37,7 @@
       </td>
       <td class="px-4 py-3 text-muted-foreground">{{ rotuloRegime(o.regime) }}</td>
       <td class="px-4 py-3 text-muted-foreground">{{ o.aulasSemana }}</td>
-      <td class="px-4 py-3 text-muted-foreground">{{ o.salaNome ?? '—' }}</td>
+      <td class="px-4 py-3 text-muted-foreground">{{ resumoSalas(o) }}</td>
       <td class="px-4 py-3 text-muted-foreground">{{ resumoProfessores(o) }}</td>
       <td class="px-4 py-3">
         @if (editavel()) {
@@ -116,12 +116,30 @@
     </div>
     }
 
-    <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Sala <span
+    <div class="grid gap-2">
+      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Salas <span
           class="normal-case text-muted-foreground/70">(opcional)</span></label>
-      <app-select-busca [opcoes]="opcoesSala()" [valor]="rascunho().salaId" [desabilitado]="!rascunho().disciplinaId"
-        [placeholder]="rascunho().disciplinaId ? 'Busque a sala' : 'Escolha a disciplina primeiro'"
-        vazio="Nenhuma sala encontrada." (valorChange)="atualizar('salaId', $event)" />
+
+      @for (salaId of rascunho().salaIds; track $index) {
+      <div class="flex items-end gap-2">
+        <div class="grid flex-1 gap-1.5">
+          <app-select-busca [opcoes]="opcoesSalaPorLinha()[$index]" [valor]="salaId"
+            [desabilitado]="!rascunho().disciplinaId" [placeholder]="
+                rascunho().disciplinaId ? 'Busque a sala' : 'Escolha a disciplina primeiro'
+              " vazio="Nenhuma sala encontrada." (valorChange)="atualizarSala($index, $event)" />
+        </div>
+        <button hlmBtn variant="ghost" size="icon" type="button" title="Remover sala" (click)="removerSala($index)">
+          <ng-icon name="lucideX" size="1rem" />
+        </button>
+      </div>
+      }
+
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <button hlmBtn variant="outline" size="sm" type="button" class="justify-self-start"
+          [disabled]="!rascunho().disciplinaId || !podeAdicionarSala()" (click)="adicionarSala()">
+          <ng-icon name="lucidePlus" size="1rem" class="mr-1" /> Adicionar sala
+        </button>
+      </div>
     </div>
 
     <div class="grid gap-2">

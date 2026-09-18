@@ -1,0 +1,40 @@
+@startuml casos-uso-consultas
+' ---------------------------------------------------------------
+' Diagrama 4 — Consultas e exportação (UC18–UC20)
+' Renderizar: plantuml -tpdf casos-uso-consultas.puml   (requer graphviz)
+' ---------------------------------------------------------------
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Comissão" as comissao
+actor "Consulta" as consulta
+' DECISÃO PENDENTE (B): o ator Visitante (usuário não autenticado) não
+' consta do RNF02, que lista apenas Administrador, Comissão e Consulta.
+actor "Visitante" as visitante
+
+' Generalização repetida do Diagrama 1, para que a leitura deste diagrama
+' não dependa dele.
+comissao --|> consulta
+
+rectangle "Chronos" {
+
+  usecase "UC18\nConsultar grade por\nprofessor ou por sala" as UC18
+  usecase "UC19\nConsultar grade publicada" as UC19
+  ' DECISÃO PENDENTE (D): a exportação em lote (todas as turmas ou todos
+  ' os professores) pode ser exclusiva da comissão; aqui UC20 está
+  ' associado aos dois atores.
+  usecase "UC20\nExportar grade em PDF" as UC20
+
+  consulta --> UC18
+  visitante --> UC19
+  visitante --> UC20
+  comissao --> UC20
+}
+
+@enduml
