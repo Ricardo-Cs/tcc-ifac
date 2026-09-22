@@ -17,7 +17,11 @@ import { ConfiguracoesComponent } from './features/configuracoes/configuracoes';
 import { GradePublicaComponent } from './features/grade-publica/grade-publica';
 import { ShellComponent } from './layout/shell/shell';
 import { authGuard } from './core/auth/auth-guard';
+import { papeisGuard } from './core/auth/papeis-guard';
 import { trocarSenhaGuard } from './core/auth/trocar-senha-guard';
+
+const escritaGuard = papeisGuard('ADMIN', 'COMISSAO');
+const adminGuard = papeisGuard('ADMIN');
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -30,25 +34,58 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'planejamento' },
-      { path: 'cursos', component: CursosComponent, data: { titulo: 'Cursos' } },
-      { path: 'professores', component: ProfessoresComponent, data: { titulo: 'Professores' } },
-      { path: 'disciplinas', component: DisciplinasComponent, data: { titulo: 'Disciplinas' } },
-      { path: 'turmas', component: TurmasComponent, data: { titulo: 'Turmas' } },
-      { path: 'salas', component: SalasComponent, data: { titulo: 'Salas' } },
+      {
+        path: 'cursos',
+        component: CursosComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Cursos' },
+      },
+      {
+        path: 'professores',
+        component: ProfessoresComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Professores' },
+      },
+      {
+        path: 'disciplinas',
+        component: DisciplinasComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Disciplinas' },
+      },
+      {
+        path: 'turmas',
+        component: TurmasComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Turmas' },
+      },
+      {
+        path: 'salas',
+        component: SalasComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Salas' },
+      },
       {
         path: 'periodos',
         component: PeriodosComponent,
+        canActivate: [escritaGuard],
         data: { titulo: 'Períodos letivos' },
       },
-      { path: 'ofertas', component: OfertasComponent, data: { titulo: 'Ofertas' } },
+      {
+        path: 'ofertas',
+        component: OfertasComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Ofertas' },
+      },
       {
         path: 'disponibilidades',
         component: DisponibilidadesComponent,
+        canActivate: [escritaGuard],
         data: { titulo: 'Disponibilidades' },
       },
       {
         path: 'planejamento',
         component: GradeComponent,
+        canActivate: [escritaGuard],
         data: { titulo: 'Planejamento de Horários' },
       },
       { path: 'horarios', component: EmConstrucaoComponent, data: { titulo: 'Grade da turma' } },
@@ -62,7 +99,12 @@ export const routes: Routes = [
         component: GradeConsultaComponent,
         data: { titulo: 'Grade por sala', dimensao: 'sala' },
       },
-      { path: 'usuarios', component: UsuariosComponent, data: { titulo: 'Usuários' } },
+      {
+        path: 'usuarios',
+        component: UsuariosComponent,
+        canActivate: [adminGuard],
+        data: { titulo: 'Usuários' },
+      },
       {
         path: 'configuracoes',
         component: ConfiguracoesComponent,

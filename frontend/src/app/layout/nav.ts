@@ -12,24 +12,41 @@ export interface GrupoNav {
   readonly itens: readonly ItemNav[];
 }
 
+const ESCRITA: readonly PapelUsuario[] = ['ADMIN', 'COMISSAO'];
+
 export const NAV: readonly GrupoNav[] = [
   {
     titulo: 'Cadastros',
     itens: [
-      { rota: '/cursos', rotulo: 'Cursos', icone: 'lucideSchool' },
-      { rota: '/professores', rotulo: 'Professores', icone: 'lucideUsers' },
-      { rota: '/disciplinas', rotulo: 'Disciplinas', icone: 'lucideBookOpen' },
-      { rota: '/turmas', rotulo: 'Turmas', icone: 'lucideGraduationCap' },
-      { rota: '/salas', rotulo: 'Salas', icone: 'lucideLandmark' },
-      { rota: '/periodos', rotulo: 'Períodos letivos', icone: 'lucideCalendarRange' },
-      { rota: '/ofertas', rotulo: 'Ofertas', icone: 'lucideLayers' },
-      { rota: '/disponibilidades', rotulo: 'Disponibilidades', icone: 'lucideCalendarDays' },
+      { rota: '/cursos', rotulo: 'Cursos', icone: 'lucideSchool', papeis: ESCRITA },
+      { rota: '/professores', rotulo: 'Professores', icone: 'lucideUsers', papeis: ESCRITA },
+      { rota: '/disciplinas', rotulo: 'Disciplinas', icone: 'lucideBookOpen', papeis: ESCRITA },
+      { rota: '/turmas', rotulo: 'Turmas', icone: 'lucideGraduationCap', papeis: ESCRITA },
+      { rota: '/salas', rotulo: 'Salas', icone: 'lucideLandmark', papeis: ESCRITA },
+      {
+        rota: '/periodos',
+        rotulo: 'Períodos letivos',
+        icone: 'lucideCalendarRange',
+        papeis: ESCRITA,
+      },
+      { rota: '/ofertas', rotulo: 'Ofertas', icone: 'lucideLayers', papeis: ESCRITA },
+      {
+        rota: '/disponibilidades',
+        rotulo: 'Disponibilidades',
+        icone: 'lucideCalendarDays',
+        papeis: ESCRITA,
+      },
     ],
   },
   {
     titulo: 'Planejamento',
     itens: [
-      { rota: '/planejamento', rotulo: 'Planejamento de Horários', icone: 'lucideTable' },
+      {
+        rota: '/planejamento',
+        rotulo: 'Planejamento de Horários',
+        icone: 'lucideTable',
+        papeis: ESCRITA,
+      },
     ],
   },
   {
