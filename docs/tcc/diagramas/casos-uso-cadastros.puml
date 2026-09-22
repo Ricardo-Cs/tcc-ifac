@@ -36,8 +36,8 @@ rectangle "Chronos" {
   comissao --> UC10
   comissao --> UC11
   comissao --> UC12
-  ' DECISÃO PENDENTE (F): não há ator Professor. Assume-se que a comissão
-  ' digita as restrições recebidas por outro meio (formulário, e-mail).
+  ' Não há ator Professor: a coleta das indisponibilidades acontece fora do
+  ' sistema (formulário ou e-mail) e a comissão as registra no Chronos.
   comissao --> UC13
 }
 

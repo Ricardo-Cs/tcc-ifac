@@ -16,7 +16,14 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
    ponto: o que antes aparecia como «include» era recálculo automático do
    sistema, e o que aparecia como «extend» era subfuncionalidade ou variação do
    mesmo objetivo, representadas aqui como fluxos internos ou alternativos.
-4. **Comportamento automático do sistema não é caso de uso.** A avaliação de
+4. **Os atores são hierárquicos.** A Comissão realiza tudo o que o perfil
+   Consulta realiza, e o Administrador realiza tudo o que a Comissão realiza,
+   acrescido da gestão de usuários. O **Visitante** é o usuário não
+   autenticado: não é um papel do sistema (RF01), e sim um ator previsto pelo
+   RF28, que abre a grade publicada à consulta pública. O perfil Consulta
+   generaliza o Visitante, de modo que todo usuário autenticado realiza também
+   o que o anônimo realiza.
+5. **Comportamento automático do sistema não é caso de uso.** A avaliação de
    conflitos (RF23, RN10–RN17) é disparada pelo próprio sistema a cada alteração
    da grade, sem ator que a invoque; ela está registrada como **pós-condição**
    dos casos de uso que alteram a grade (UC14, UC15 e UC16).
@@ -109,15 +116,21 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
 - **Objetivo:** controlar o momento em que as restrições de horário de um
   período letivo podem ser registradas.
 - **Fluxos internos:** abrir e fechar a coleta.
+- **Pós-condição:** com a coleta aberta, as restrições do período podem ser
+  registradas (UC13). Fechar a coleta é destrutivo: remove todas as restrições
+  já lançadas para o período, sem possibilidade de desfazer.
 - **RF:** RF16 — **RN:** —
 
 ### UC13 — Registrar restrição de professor
 - **Ator primário:** Comissão
 - **Objetivo:** registrar a indisponibilidade de horário de um professor, com
   motivo e indicação de amparo legal.
+- **Pré-condição:** a coleta de restrições do período está aberta (UC12); sem
+  ela o sistema recusa o lançamento.
 - **RF:** RF17 — **RN:** RN09
-- **Observação:** não há ator Professor; a comissão digita as restrições
-  recebidas por outro meio (ponto de decisão F).
+- **Observação:** não há ator Professor no modelo. A coleta das
+  indisponibilidades acontece fora do sistema (formulário ou e-mail) e a
+  comissão as registra no Chronos.
 
 ---
 
@@ -148,8 +161,6 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
 - **Pós-condição:** o rascunho fica gravado como grade editável e os conflitos
   resultantes são reavaliados e exibidos (RF23, RN10–RN17).
 - **RF:** RF22 — **RN:** RN01, RN10–RN17
-- **Observação:** o RF22 está sob avaliação de remoção de escopo; se sair, este
-  caso de uso sai com ele (ponto de decisão C).
 
 ### UC16 — Aceitar conflito com justificativa
 - **Ator primário:** Comissão
@@ -185,16 +196,17 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
 - **RF:** RF25, RF26 — **RN:** RN06
 
 ### UC19 — Consultar grade publicada
-- **Ator primário:** Visitante
+- **Ator primário:** Visitante (usuário não autenticado; também realizado pelos
+  usuários autenticados)
 - **Objetivo:** consultar, sem autenticação, o horário publicado de uma turma ou
   de um professor.
 - **RF:** RF28 — **RN:** RN22
 
 ### UC20 — Exportar grade em PDF
-- **Atores primários:** Visitante e Comissão
+- **Ator primário:** Visitante (herdado pelos papéis autenticados)
 - **Objetivo:** obter em PDF a grade publicada, para impressão ou divulgação.
 - **Fluxos internos:** exportar uma grade individual; exportar em lote todas as
   turmas ou todos os professores.
 - **RF:** RF29 — **RN:** RN22
-- **Observação:** resta definir se a exportação em lote é exclusiva da comissão
-  (ponto de decisão D).
+- **Observação:** os dois fluxos, individual e em lote, estão abertos ao
+  Visitante, pois a grade publicada é pública (RF28).

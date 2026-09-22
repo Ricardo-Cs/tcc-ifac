@@ -21,8 +21,6 @@ actor "Comissão" as comissao
 rectangle "Chronos" {
 
   usecase "UC14\nMontar a grade horária" as UC14
-  ' DECISÃO PENDENTE (C): UC15 depende do RF22, que está sob avaliação de
-  ' remoção de escopo. Se o RF22 sair, este caso de uso sai com ele.
   usecase "UC15\nGerar rascunho inicial\nda grade" as UC15
   usecase "UC16\nAceitar conflito\ncom justificativa" as UC16
   usecase "UC17\nPublicar grade" as UC17

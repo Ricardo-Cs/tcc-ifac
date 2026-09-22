@@ -14,27 +14,32 @@ left to right direction
 
 actor "Comissão" as comissao
 actor "Consulta" as consulta
-' DECISÃO PENDENTE (B): o ator Visitante (usuário não autenticado) não
-' consta do RNF02, que lista apenas Administrador, Comissão e Consulta.
+' Visitante é o usuário não autenticado; não é um papel do sistema (RF01),
+' e sim um ator previsto pelo RF28, que abre a grade publicada à consulta
+' pública.
 actor "Visitante" as visitante
 
 ' Generalização repetida do Diagrama 1, para que a leitura deste diagrama
 ' não dependa dele.
 comissao --|> consulta
 
+' O usuário autenticado realiza também o que o anônimo realiza: sem esta
+' generalização o diagrama afirmaria que a Comissão exporta a grade
+' publicada (UC20) sem poder consultá-la (UC19).
+consulta --|> visitante
+
 rectangle "Chronos" {
 
   usecase "UC18\nConsultar grade por\nprofessor ou por sala" as UC18
   usecase "UC19\nConsultar grade publicada" as UC19
-  ' DECISÃO PENDENTE (D): a exportação em lote (todas as turmas ou todos
-  ' os professores) pode ser exclusiva da comissão; aqui UC20 está
-  ' associado aos dois atores.
+  ' A exportação em lote acompanha a individual: como a grade publicada é
+  ' pública (RF28), ambos os fluxos estão abertos ao Visitante e, por
+  ' generalização, a todos os papéis autenticados.
   usecase "UC20\nExportar grade em PDF" as UC20
 
   consulta --> UC18
   visitante --> UC19
   visitante --> UC20
-  comissao --> UC20
 }
 
 @enduml

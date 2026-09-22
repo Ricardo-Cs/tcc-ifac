@@ -16,9 +16,9 @@ actor "Administrador" as admin
 actor "Comissão" as comissao
 actor "Consulta" as consulta
 
-' DECISÃO PENDENTE (A): a generalização abaixo faz o Administrador herdar
-' todos os casos de uso da Comissão, inclusive montar e publicar a grade.
-' Mantida como está no capítulo de requisitos até definição do autor.
+' A generalização estabelece a hierarquia de papéis: a Comissão realiza tudo
+' o que o perfil Consulta realiza, e o Administrador realiza tudo o que a
+' Comissão realiza, acrescido da gestão de usuários (UC03).
 admin --|> comissao
 comissao --|> consulta
 
