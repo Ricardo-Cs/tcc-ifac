@@ -26,6 +26,7 @@ import {
   TrocarSenhaDto,
   UsuarioResponseDto,
 } from './auth.dto';
+import { QualquerPapel } from './papeis.decorator';
 import { Publico } from './publico.decorator';
 import { UsuarioAtual } from './usuario-atual.decorator';
 
@@ -59,6 +60,7 @@ export class AuthController {
   }
 
   @Patch('me')
+  @QualquerPapel()
   @ApiBearerAuth()
   @ApiOperation({
     summary: 'Atualiza nome e/ou e-mail do usuário autenticado.',
@@ -78,6 +80,7 @@ export class AuthController {
   }
 
   @Patch('senha')
+  @QualquerPapel()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiBearerAuth()
   @ApiOperation({
