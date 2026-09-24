@@ -28,9 +28,9 @@ rectangle "Chronos" {
   usecase "UC02\nAtualizar perfil e senha" as UC02
   usecase "UC03\nGerenciar usuários" as UC03
 
-  consulta --> UC01
-  consulta --> UC02
-  admin --> UC03
+  consulta -- UC01
+  consulta -- UC02
+  admin -- UC03
 }
 
 @enduml

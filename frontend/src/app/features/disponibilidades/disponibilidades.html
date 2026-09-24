@@ -2,39 +2,6 @@
   @if (!periodoId()) {
     <p class="text-muted-foreground">Nenhum período selecionado.</p>
   } @else {
-    <div hlmCard class="flex items-center justify-between gap-4 p-4">
-      <div>
-        @if (carregandoColeta()) {
-          <p class="text-sm text-muted-foreground">Carregando coleta…</p>
-        } @else if (coleta(); as c) {
-          <p class="text-sm">
-            Coleta aberta em <strong>{{ formatarDataHora(c.importadoEm) }}</strong> por
-            <strong>{{ c.importadoPorNome }}</strong>
-            @if (c.arquivoOrigem) {
-              · {{ c.arquivoOrigem }}
-            }
-          </p>
-        } @else {
-          <p class="text-sm text-muted-foreground">
-            Nenhuma coleta de restrições aberta para {{ periodoState.selecionado()?.codigo }}.
-          </p>
-        }
-      </div>
-      <div>
-        @if (!carregandoColeta()) {
-          @if (coleta()) {
-            <button hlmBtn variant="outline" type="button" (click)="pedirFechamento()">
-              Fechar coleta
-            </button>
-          } @else {
-            <button hlmBtn type="button" [disabled]="abrindoColeta()" (click)="abrirColeta()">
-              {{ abrindoColeta() ? 'Abrindo…' : 'Abrir coleta' }}
-            </button>
-          }
-        }
-      </div>
-    </div>
-
     <app-listagem
       [itens]="restricoes()"
       [colunas]="colunas"
@@ -42,7 +9,6 @@
       [textoBusca]="textoBusca"
       [camposBusca]="['professor', 'horário', 'motivo']"
       [mostrarImportar]="false"
-      [mostrarAdicionar]="coleta() !== null"
       entidade="restrições"
       (adicionar)="abrirNovo()"
     >
@@ -189,16 +155,4 @@
   Remover a restrição de <strong>{{ removendo()?.professorNome }}</strong> em
   <strong>{{ removendo()?.slotHorarioCodigo }}</strong
   >?
-</app-confirm-dialog>
-
-<app-confirm-dialog
-  [aberto]="confirmandoFechamento()"
-  titulo="Fechar coleta de restrições"
-  rotuloConfirmar="Fechar coleta"
-  [processando]="fechandoColeta()"
-  (fechar)="cancelarFechamento()"
-  (confirmar)="confirmarFechamento()"
->
-  Isso remove a coleta e todas as {{ restricoes().length }} restrições lançadas para este período.
-  Esta ação não pode ser desfeita.
 </app-confirm-dialog>

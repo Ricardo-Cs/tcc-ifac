@@ -50,8 +50,7 @@ export class RestricoesProfessorController {
   })
   @ApiCreatedResponse({ type: RestricaoProfessorResponseDto })
   @ApiBadRequestResponse({
-    description:
-      'Referência inexistente ou período sem coleta de restrições aberta.',
+    description: 'Referência inexistente.',
   })
   @ApiConflictResponse({
     description:

@@ -20,7 +20,6 @@ const RELACOES = {
   professor: true,
   slotHorario: true,
   periodoLetivo: true,
-  coleta: true,
 } as const;
 
 @Injectable()
@@ -47,7 +46,6 @@ export class TypeormRestricoesProfessorRepository implements RestricoesProfessor
           professor: { id: input.professorId },
           slotHorario: { id: input.slotHorarioId },
           periodoLetivo: { id: input.periodoLetivoId },
-          coleta: { id: input.coletaId },
           motivo: input.motivo ?? null,
           amparoLegal: input.amparoLegal ?? false,
         }),
@@ -90,7 +88,6 @@ function toModel(e: RestricaoProfessorEntity): RestricaoProfessor {
     slotHorarioId: e.slotHorario.id,
     slotHorarioCodigo: e.slotHorario.codigo,
     periodoLetivoId: e.periodoLetivo.id,
-    coletaId: e.coleta.id,
     motivo: e.motivo,
     amparoLegal: e.amparoLegal,
   };

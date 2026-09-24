@@ -92,7 +92,6 @@ export interface DadosSnapshot {
   salas: Map<Id, SalaSnapshot>;
   slots: Map<Id, SlotSnapshot>;
   restricoes: Map<string, boolean>;
-  coletaImportada: boolean;
 }
 
 export interface GradeSnapshot extends DadosSnapshot {
