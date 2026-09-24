@@ -1,0 +1,26 @@
+\section{Tecnologias}
+\label{sub_cap_tecnologias}
+
+O Chronos foi desenvolvido inteiramente em TypeScript \cite{typescript2026}, linguagem usada tanto na API quanto na interface, o que permitiu manter uma só linguagem em todo o projeto. O Quadro~\ref{quadro_tecnologias} apresenta as principais tecnologias e a parte da arquitetura descrita na Seção~\ref{sub_cap_arquitetura} em que cada uma é usada.
+
+\begin{quadro}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Principais tecnologias utilizadas.}
+\label{quadro_tecnologias}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{3.6cm}|X|}
+\hline
+\textbf{Tecnologia} & \textbf{Uso no Chronos} \\ \hline
+Node.js 24 \cite{nodejs2026} & Ambiente de execução da API. \\ \hline
+NestJS 11 \cite{nestjs2026} & \textit{Framework} da API: rotas, validação dos dados de entrada, injeção de dependências e documentação no padrão OpenAPI (RNF08). \\ \hline
+TypeORM 1 \cite{typeorm2026} & Mapeamento entre as classes da camada de infraestrutura e as tabelas do banco. \\ \hline
+PostgreSQL 17 \cite{postgresql2026} & Banco de dados relacional. \\ \hline
+JSON Web Token \cite{rfc7519} & Formato do \textit{token} de autenticação (RNF02). \\ \hline
+Angular 22 \cite{angular2026} & \textit{Framework} da interface, construída como aplicação de página única. \\ \hline
+Docker \cite{docker2026} & Empacotamento do banco, da API e da interface em contêineres, orquestrados pelo Docker Compose (RNF10). \\ \hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Além dessas, foram usadas bibliotecas de apoio: bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF09); jsPDF, para a exportação da grade em PDF (RF28); e Jest e Vitest, para os testes automatizados da API e da interface.

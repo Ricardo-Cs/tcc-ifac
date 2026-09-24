@@ -1,0 +1,44 @@
+\section{Arquitetura}
+\label{sub_cap_arquitetura}
+
+O Chronos é uma aplicação web (RNF01) composta por três partes: uma interface executada no navegador, uma API REST que concentra as regras do sistema e um banco de dados relacional. A interface comunica-se com a API por HTTP, trocando dados em JSON, e a API é a única parte que acessa o banco. A Figura~\ref{fig_arquitetura} apresenta essa organização.
+
+\begin{figure}[H]
+\centering
+\caption{Visão geral da arquitetura do Chronos.}
+\label{fig_arquitetura}
+\includegraphics[width=\textwidth]{Figuras/diagramas/arquitetura.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Organização da API}
+\label{sub_cap_arquitetura_api}
+
+A API está dividida em quatro camadas. A camada de \textbf{apresentação} recebe as requisições, valida os dados de entrada e devolve as respostas. A camada de \textbf{aplicação} coordena cada operação, como alocar uma aula ou publicar a grade. A camada de \textbf{domínio} contém as regras de negócio e declara, por meio de interfaces, os dados de que precisa. A camada de \textbf{infraestrutura} implementa essas interfaces, lendo e gravando no banco.
+
+As dependências apontam sempre para o domínio, que não depende de \textit{framework} nem de banco de dados. Assim, as regras de negócio podem ser testadas isoladamente, com dados montados em memória (RNF07).
+
+% ------------------------------------------------------------
+\subsection{Avaliação de conflitos}
+\label{sub_cap_arquitetura_conflitos}
+
+A avaliação de conflitos é a parte central do domínio. A cada alteração da grade, o sistema carrega o estado do período letivo em uma estrutura em memória, indexada por horário, professor e turma, e a submete a oito regras: professor duplicado, turma duplicada, sala ocupada, restrição violada, interjornada, intrajornada, três turnos no dia e carga diária excedida. Cada regra é uma função que recebe esse estado e devolve os conflitos encontrados, já com a severidade. Por fim, são retirados da lista os conflitos que a comissão aceitou.
+
+Os conflitos não são gravados no banco: são sempre calculados a partir da grade atual (RNF04). Para que um aceite continue valendo entre uma avaliação e outra, cada conflito recebe uma chave formada por tipo, ofertas, horários e sala envolvidos. O aceite fica ligado a essa chave e deixa de valer quando a situação muda (RN19).
+
+% ------------------------------------------------------------
+\subsection{Modelo de dados}
+\label{sub_cap_arquitetura_dados}
+
+O banco guarda os cadastros (períodos letivos, cursos, turmas, disciplinas, professores, salas e horários da semana), as ofertas com seus professores e salas previstas, as restrições dos professores, as aulas alocadas, os conflitos aceitos e os usuários. A tabela de aulas alocadas tem uma linha por horário ocupado e, coerentemente com a RN01, não impõe unicidade de professor, turma ou sala por horário: uma alocação conflitante é um estado válido, que o sistema registra e sinaliza.
+
+Cada aula alocada tem um número de versão, incrementado a cada alteração. Quem move ou remove uma aula envia a versão que viu; se ela mudou nesse meio-tempo, a operação é recusada (RNF06). Na publicação, o sistema grava no período letivo uma cópia da grade em formato JSON, e é essa cópia que a consulta pública exibe (RN22).
+
+% ------------------------------------------------------------
+\subsection{Segurança e interface}
+\label{sub_cap_arquitetura_seguranca}
+
+Ao autenticar-se, o usuário recebe um \textit{token} JWT, enviado em todas as requisições seguintes, de modo que o servidor não mantém sessão (RNF02). A API verifica o \textit{token} e o papel do usuário: o perfil Consulta tem acesso apenas às operações de leitura, e a gestão de usuários é restrita ao Administrador. As rotas da grade publicada dispensam autenticação (RF27).
+
+A interface é uma aplicação de página única, organizada por funcionalidade (login, cadastros, planejamento, consultas e grade pública). Ela esconde do usuário as telas que o seu papel não permite usar, mas o controle de acesso efetivo é feito pela API.

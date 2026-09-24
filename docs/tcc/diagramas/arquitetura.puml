@@ -1,0 +1,33 @@
+@startuml arquitetura
+' ---------------------------------------------------------------
+' Visão geral da arquitetura do Chronos (Seção 3.7)
+' Renderizar: plantuml -tpdf arquitetura.puml   (requer graphviz)
+' ---------------------------------------------------------------
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam componentStyle rectangle
+left to right direction
+
+node "Navegador" {
+  component "Front-end\n(SPA)" as spa
+}
+
+node "Servidor (contêineres)" {
+  package "API REST" {
+    component "Apresentação\n(resources)" as res
+    component "Aplicação\n(application)" as app
+    component "Domínio\n(domain)" as dom
+    component "Infraestrutura\n(infrastructure)" as inf
+  }
+  database "Banco de dados\nrelacional" as db
+}
+
+spa --> res : HTTP/JSON\n+ token JWT
+res --> app
+app --> dom
+inf ..> dom : implementa\nas portas
+inf --> db : SQL
+@enduml
