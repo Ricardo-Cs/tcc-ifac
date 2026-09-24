@@ -11,7 +11,7 @@ import { AcademicoApi } from '../../core/api/academico-api';
 import { mensagemErro } from '../../core/api/erro-http';
 import { GradeApi } from '../../core/api/grade-api';
 import { RestricoesApi } from '../../core/api/restricoes-api';
-import { ColetaRestricao, RestricaoProfessor } from '../../core/models/disponibilidade.models';
+import { RestricaoProfessor } from '../../core/models/disponibilidade.models';
 import { Slot } from '../../core/models/grade.models';
 import { Professor } from '../../core/models/academico.models';
 import { PeriodoState } from '../../core/state/periodo-state';
@@ -55,16 +55,6 @@ const RASCUNHO_VAZIO: RascunhoRestricao = {
   amparoLegal: false,
 };
 
-function formatarDataHora(iso: string): string {
-  return new Date(iso).toLocaleString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
 @Component({
   selector: 'app-disponibilidades',
   imports: [
@@ -91,15 +81,8 @@ export class DisponibilidadesComponent {
   readonly periodoState = inject(PeriodoState);
 
   readonly dias = DIAS;
-  readonly formatarDataHora = formatarDataHora;
 
   readonly periodoId = computed(() => this.periodoState.selecionado()?.id ?? null);
-
-  readonly coleta = signal<ColetaRestricao | null>(null);
-  readonly carregandoColeta = signal(false);
-  readonly abrindoColeta = signal(false);
-  readonly fechandoColeta = signal(false);
-  readonly confirmandoFechamento = signal(false);
 
   readonly restricoes = signal<RestricaoProfessor[]>([]);
   readonly professores = signal<Professor[]>([]);
@@ -164,7 +147,6 @@ export class DisponibilidadesComponent {
   private carregar(periodoId: string): void {
     this.dialogAberto.set(false);
     this.removendo.set(null);
-    this.confirmandoFechamento.set(false);
 
     this.gradeApi.grade(periodoId).subscribe({
       next: (grade) => this.slots.set(grade.slots),
@@ -172,22 +154,7 @@ export class DisponibilidadesComponent {
         this.toast.erro('Falha ao carregar os horários', mensagemErro(err, 'Tente novamente.')),
     });
 
-    this.carregandoColeta.set(true);
-    this.api.coletaPorPeriodo(periodoId).subscribe({
-      next: (coleta) => {
-        this.coleta.set(coleta);
-        this.carregandoColeta.set(false);
-        this.carregarRestricoes(periodoId);
-      },
-      error: (err) => {
-        this.carregandoColeta.set(false);
-        this.coleta.set(null);
-        this.restricoes.set([]);
-        if (err.status !== 404) {
-          this.toast.erro('Falha ao carregar a coleta', mensagemErro(err, 'Tente novamente.'));
-        }
-      },
-    });
+    this.carregarRestricoes(periodoId);
   }
 
   private carregarRestricoes(periodoId: string): void {
@@ -195,53 +162,6 @@ export class DisponibilidadesComponent {
       next: (lista) => this.restricoes.set(lista),
       error: (err) =>
         this.toast.erro('Falha ao carregar restrições', mensagemErro(err, 'Tente novamente.')),
-    });
-  }
-
-  abrirColeta(): void {
-    const periodoId = this.periodoId();
-    if (!periodoId) return;
-    this.abrindoColeta.set(true);
-    this.api.abrirColeta(periodoId).subscribe({
-      next: (coleta) => {
-        this.coleta.set(coleta);
-        this.abrindoColeta.set(false);
-        this.toast.sucesso('Coleta de restrições aberta.');
-      },
-      error: (err) => {
-        this.abrindoColeta.set(false);
-        this.toast.erro('Falha ao abrir a coleta', mensagemErro(err, 'Tente novamente.'));
-      },
-    });
-  }
-
-  pedirFechamento(): void {
-    this.confirmandoFechamento.set(true);
-  }
-
-  cancelarFechamento(): void {
-    this.confirmandoFechamento.set(false);
-  }
-
-  confirmarFechamento(): void {
-    const coleta = this.coleta();
-    if (!coleta) return;
-    this.fechandoColeta.set(true);
-    this.api.removerColeta(coleta.id).subscribe({
-      next: () => {
-        this.coleta.set(null);
-        this.restricoes.set([]);
-        this.fechandoColeta.set(false);
-        this.confirmandoFechamento.set(false);
-        this.toast.sucesso('Coleta de restrições removida.');
-      },
-      error: (err) => {
-        this.fechandoColeta.set(false);
-        this.toast.erro(
-          'Falha ao remover a coleta',
-          mensagemErro(err, 'Não foi possível remover.'),
-        );
-      },
     });
   }
 

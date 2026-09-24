@@ -1,6 +1,6 @@
 @startuml casos-uso-cadastros
 ' ---------------------------------------------------------------
-' Diagrama 2 — Cadastros, ofertas e restrições (UC04–UC13)
+' Diagrama 2 — Cadastros, ofertas e restrições (UC04–UC12)
 ' Renderizar: plantuml -tpdf casos-uso-cadastros.puml   (requer graphviz)
 ' ---------------------------------------------------------------
 
@@ -24,21 +24,19 @@ rectangle "Chronos" {
   usecase "UC09\nGerenciar turmas" as UC09
   usecase "UC10\nGerenciar salas" as UC10
   usecase "UC11\nGerenciar ofertas" as UC11
-  usecase "UC12\nGerenciar coleta\nde restrições" as UC12
-  usecase "UC13\nRegistrar restrição\nde professor" as UC13
+  usecase "UC12\nGerenciar restrições\nde professor" as UC12
 
-  comissao --> UC04
-  comissao --> UC05
-  comissao --> UC06
-  comissao --> UC07
-  comissao --> UC08
-  comissao --> UC09
-  comissao --> UC10
-  comissao --> UC11
-  comissao --> UC12
-  ' DECISÃO PENDENTE (F): não há ator Professor. Assume-se que a comissão
-  ' digita as restrições recebidas por outro meio (formulário, e-mail).
-  comissao --> UC13
+  comissao -- UC04
+  comissao -- UC05
+  comissao -- UC06
+  comissao -- UC07
+  comissao -- UC08
+  comissao -- UC09
+  comissao -- UC10
+  comissao -- UC11
+  ' Não há ator Professor: o levantamento das indisponibilidades acontece fora
+  ' do sistema (formulário ou e-mail) e a comissão as registra no Chronos.
+  comissao -- UC12
 }
 
 @enduml

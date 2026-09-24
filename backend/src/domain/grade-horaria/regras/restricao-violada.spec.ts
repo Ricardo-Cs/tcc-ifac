@@ -15,7 +15,6 @@ describe('RegraRestricaoViolada', () => {
 
   it('não gera conflito quando o professor não tem restrição no slot', () => {
     const snapshot = montarSnapshot({
-      coletaImportada: true,
       turmas: [turma({ id: 't1' })],
       professores: [professor({ id: 'p1' })],
       slots: [slot({ id: 's1' })],
@@ -28,7 +27,6 @@ describe('RegraRestricaoViolada', () => {
 
   it('gera conflito FORTE quando a restrição é amparada legalmente', () => {
     const snapshot = montarSnapshot({
-      coletaImportada: true,
       turmas: [turma({ id: 't1' })],
       professores: [professor({ id: 'p1', nome: 'Ana' })],
       slots: [slot({ id: 's1', codigo: 'SAB-M1' })],
@@ -53,7 +51,6 @@ describe('RegraRestricaoViolada', () => {
 
   it('gera conflito POTENCIAL quando a restrição é só preferência pessoal (sem amparo legal)', () => {
     const snapshot = montarSnapshot({
-      coletaImportada: true,
       turmas: [turma({ id: 't1' })],
       professores: [professor({ id: 'p1', nome: 'Ana' })],
       slots: [slot({ id: 's1' })],
@@ -69,23 +66,8 @@ describe('RegraRestricaoViolada', () => {
     expect(conflitos[0].mensagem).toContain('Ana');
   });
 
-  it('não gera conflito quando a coleta do período ainda não foi importada', () => {
-    const snapshot = montarSnapshot({
-      coletaImportada: false,
-      turmas: [turma({ id: 't1' })],
-      professores: [professor({ id: 'p1' })],
-      slots: [slot({ id: 's1' })],
-      ofertas: [oferta({ id: 'o1', turmaId: 't1', professorIds: ['p1'] })],
-      alocacoes: [alocacao({ id: 'a1', ofertaId: 'o1', slotId: 's1' })],
-      restricoes: [[chaveProfessorSlot('p1', 's1'), true]],
-    });
-
-    expect(regra.avaliar(snapshot)).toEqual([]);
-  });
-
   it('dedup por oferta: aula geminada no mesmo slot restrito conta como um único conflito', () => {
     const snapshot = montarSnapshot({
-      coletaImportada: true,
       turmas: [turma({ id: 't1' })],
       professores: [professor({ id: 'p1' })],
       slots: [slot({ id: 's1' })],
@@ -108,7 +90,6 @@ describe('RegraRestricaoViolada', () => {
 
   it('detecta violação em codocência: qualquer professor restrito acende, mesmo que o outro não esteja', () => {
     const snapshot = montarSnapshot({
-      coletaImportada: true,
       turmas: [turma({ id: 't1' })],
       professores: [professor({ id: 'p1' }), professor({ id: 'p2' })],
       slots: [slot({ id: 's1' })],
@@ -135,7 +116,6 @@ describe('RegraRestricaoViolada', () => {
 
   it('não acusa restrição de um professor que não está alocado em nenhuma aula', () => {
     const snapshot = montarSnapshot({
-      coletaImportada: true,
       professores: [professor({ id: 'p1' })],
       slots: [slot({ id: 's1' })],
       restricoes: [[chaveProfessorSlot('p1', 's1'), true]],
@@ -146,8 +126,6 @@ describe('RegraRestricaoViolada', () => {
 
   it('lida com grade vazia', () => {
     expect(regra.avaliar(montarSnapshot({}))).toEqual([]);
-    expect(regra.avaliar(montarSnapshot({ coletaImportada: true }))).toEqual(
-      [],
-    );
+    expect(regra.avaliar(montarSnapshot({}))).toEqual([]);
   });
 });

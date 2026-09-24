@@ -63,7 +63,6 @@ export interface ProfessorCarga {
 
 export interface Grade {
   periodoLetivoId: string;
-  coletaImportada: boolean;
   aulas: Aula[];
   slots: Slot[];
   cursos: Curso[];

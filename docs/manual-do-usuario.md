@@ -112,7 +112,7 @@ Para iniciar o planejamento de um período, siga esta sequência. Reaproveite os
 2. **Cursos, Professores e Salas:** confira os dados básicos que serão utilizados.
 3. **Disciplinas e Turmas:** cadastre os componentes da matriz e as turmas de cada curso.
 4. **Ofertas:** vincule cada disciplina à turma, aos docentes e ao período, informando as aulas semanais.
-5. **Disponibilidades:** abra a coleta e registre os horários restritos de cada professor.
+5. **Disponibilidades:** registre os horários restritos de cada professor.
 6. **Planejamento de Horários:** distribua as aulas manualmente ou gere um rascunho inicial.
 7. **Revisão:** ajuste horários, defina salas e trate os conflitos de todas as turmas.
 8. **Publicação:** publique, confira a grade pública e compartilhe o endereço ou o PDF.
@@ -275,28 +275,25 @@ Entre as salas informadas na oferta, a específica (laboratório, quadra ou audi
 
 A tela **Disponibilidades** registra os horários em que o professor não pode ser alocado. Portanto, marque os horários restritos, e não os horários livres.
 
-### Abrir a coleta e registrar restrições
+### Registrar restrições
 
 1. Selecione o período a que as restrições pertencem.
-2. Acesse **Disponibilidades** e clique em **Abrir coleta**, se ainda não houver uma coleta aberta.
-3. Clique em **Adicionar**.
-4. Selecione o **Professor**.
-5. Marque um ou mais **Horários restritos** na tabela de dias e faixas horárias.
-6. Registre o **Motivo**, para facilitar a análise posterior.
-7. Marque **Restrição amparada por dispositivo legal** quando essa for a classificação definida pela instituição para o caso.
-8. Clique em **Salvar** e confira as restrições na lista.
+2. Acesse **Disponibilidades** e clique em **Adicionar**.
+3. Selecione o **Professor**.
+4. Marque um ou mais **Horários restritos** na tabela de dias e faixas horárias.
+5. Registre o **Motivo**, para facilitar a análise posterior.
+6. Marque **Restrição amparada por dispositivo legal** quando essa for a classificação definida pela instituição para o caso.
+7. Clique em **Salvar** e confira as restrições na lista.
 
 Uma seleção com vários horários gera registros correspondentes a esses horários. O sistema usa a classificação informada para avaliar conflitos: restrição marcada com amparo legal gera conflito forte quando violada; restrição pessoal gera conflito potencial.
 
-Sem uma coleta e sem restrições registradas, o sistema não tem esses dados para verificar indisponibilidades. A ausência de aviso não comprova a disponibilidade do professor.
+Sem restrições registradas, o sistema não tem esses dados para verificar indisponibilidades. A ausência de aviso não comprova a disponibilidade do professor.
 
-### Corrigir restrições e fechar a coleta
+### Corrigir restrições
 
 Para corrigir uma restrição, remova o registro incorreto pela lixeira e adicione o correto. A tela não oferece edição direta de uma restrição existente.
 
-**Atenção: “Fechar coleta” remove a coleta e todas as restrições lançadas para o período.** O botão não apenas encerra o recebimento de respostas. A confirmação informa a quantidade de restrições que será apagada, e essa ação não pode ser desfeita pela interface.
-
-Mantenha a coleta enquanto suas restrições precisarem participar da avaliação da grade. Na versão atual, esta tela também permite operações em períodos não correntes; confira o período antes de qualquer alteração.
+Na versão atual, esta tela também permite operações em períodos não correntes; confira o período antes de qualquer alteração.
 
 ## 9. Planejamento de horários
 
@@ -505,7 +502,6 @@ Para trocar a senha, preencha **Senha atual**, **Nova senha** e **Confirmar nova
 | Disciplina não aparece ao criar uma oferta | Escolha primeiro a turma e confira se a disciplina foi cadastrada no curso correspondente. |
 | Oferta não aparece em “A alocar” | Confira o período, o curso e a turma. A oferta pode já ter todas as aulas semanais distribuídas. |
 | Soma das proporções diferente de 100% | Revise as participações de todos os docentes da oferta e complete exatamente 100%. |
-| Não aparece a opção de adicionar restrição | Abra uma coleta para o período selecionado. |
 | Sala aparece como ocupada | Consulte a Grade por sala e escolha outro espaço ou horário. |
 | Não é possível publicar, mas a turma exibida não tem conflitos | Confira as outras turmas e cursos. A publicação verifica conflitos fortes no período inteiro. |
 | Alteração não aparece na grade pública ou no PDF | Atualize a publicação, recarregue a página pública e gere um novo PDF. |
@@ -542,7 +538,6 @@ Estas observações ajudam a interpretar corretamente os controles disponíveis:
 | Faixa horária | Intervalo de início e fim usado para posicionar uma aula na tabela. |
 | Codocência | Participação de mais de um professor em uma oferta, com divisão da carga. |
 | Restrição | Horário registrado como indisponível para um professor. |
-| Coleta | Conjunto de registros de restrições associado a um período. |
 | Conflito | Situação identificada pelas regras de verificação da grade. |
 | Aceite | Registro justificado de que a comissão decidiu manter um conflito aceitável. |
 | Grade publicada | Versão da grade salva para consulta pública na última publicação. |

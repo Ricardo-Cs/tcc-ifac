@@ -78,7 +78,6 @@ export interface ProfessorCargaView {
 
 export interface GradeView {
   periodoLetivoId: string;
-  coletaImportada: boolean;
   aulas: AulaView[];
   slots: SlotView[];
   cursos: CursoView[];
@@ -197,7 +196,6 @@ export function montarGradeView(resultado: ResultadoAvaliacao): GradeView {
   const { snapshot } = resultado;
   return {
     periodoLetivoId: resultado.periodoLetivoId,
-    coletaImportada: resultado.coletaImportada,
     aulas: snapshot.alocacoes.map((a) => montarAula(snapshot, a)),
     cursos: cursosDaGrade(snapshot),
     turmas: turmasDaGrade(snapshot),

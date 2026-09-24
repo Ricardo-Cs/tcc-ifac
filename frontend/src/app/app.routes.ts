@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { CursosComponent } from './features/cursos/cursos';
 import { DisciplinasComponent } from './features/disciplinas/disciplinas';
-import { EmConstrucaoComponent } from './features/em-construcao/em-construcao';
 import { PeriodosComponent } from './features/periodos/periodos';
 import { GradeComponent } from './features/grade/grade';
 import { GradeConsultaComponent } from './features/grade-consulta/grade-consulta';
@@ -88,7 +87,6 @@ export const routes: Routes = [
         canActivate: [escritaGuard],
         data: { titulo: 'Planejamento de Horários' },
       },
-      { path: 'horarios', component: EmConstrucaoComponent, data: { titulo: 'Grade da turma' } },
       {
         path: 'horarios-professor',
         component: GradeConsultaComponent,

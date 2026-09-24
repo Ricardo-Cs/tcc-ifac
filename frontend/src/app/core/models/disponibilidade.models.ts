@@ -1,12 +1,3 @@
-export interface ColetaRestricao {
-  id: string;
-  periodoLetivoId: string;
-  importadoEm: string;
-  importadoPorId: string;
-  importadoPorNome: string;
-  arquivoOrigem: string | null;
-}
-
 export interface RestricaoProfessor {
   id: string;
   professorId: string;
@@ -14,7 +5,6 @@ export interface RestricaoProfessor {
   slotHorarioId: string;
   slotHorarioCodigo: string;
   periodoLetivoId: string;
-  coletaId: string;
   motivo: string | null;
   amparoLegal: boolean;
 }

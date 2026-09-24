@@ -1,0 +1,85 @@
+\section{Casos de uso}
+\label{sub_cap_casos_uso}
+
+Com base nos requisitos funcionais apresentados na Seção~\ref{sub_cap_requis_func}, elaborou-se o modelo de casos de uso do Chronos, que descreve o sistema pela visão de quem o utiliza. O modelo reúne dezenove casos de uso, distribuídos em quatro diagramas UML segundo o momento de uso do sistema: acesso e usuários; cadastros, ofertas e restrições; planejamento da grade; e consultas e exportação.
+
+Cada caso de uso corresponde a um objetivo completo de um ator. Por isso não foram empregados os relacionamentos \textit{include} e \textit{extend}: a reavaliação de conflitos, comum aos casos de uso que alteram a grade, é executada pelo próprio sistema e não é objetivo de nenhum ator, e as demais variações de um mesmo objetivo foram tratadas como fluxos alternativos.
+
+% ------------------------------------------------------------
+\subsection{Atores}
+\label{sub_cap_casos_uso_atores}
+
+O modelo tem quatro atores, ligados por generalização na ordem Visitante, Consulta, Comissão e Administrador: cada um realiza tudo o que o ator que o precede realiza e acrescenta os seus próprios casos de uso. O \textbf{Visitante} é o usuário não autenticado. Ele não é um papel do sistema, e sim um ator previsto pelo RF27, com acesso apenas à grade publicada. Os demais correspondem aos papéis de usuário previstos no RF01: \textbf{Consulta}, atribuído a professores e demais servidores que desejem acompanhar a grade; \textbf{Comissão}, atribuído aos membros da comissão de horários; e \textbf{Administrador}, atribuído ao responsável pela gestão do sistema.
+
+Como cada usuário tem um único papel, o papel Administrador inclui, por definição, as permissões da Comissão, acrescidas da gestão de usuários.
+
+% ------------------------------------------------------------
+
+\subsection{Acesso e usuários}
+\label{sub_cap_casos_uso_acesso}
+
+A Figura~\ref{fig_uc_acesso} apresenta os casos de uso de entrada no sistema. Autenticar-se (UC01) e atualizar o próprio perfil e senha (UC02) estão associados ao ator Consulta e, por herança, alcançam os três papéis. Gerenciar usuários (UC03) é exclusivo do Administrador, conforme o RF03.
+
+\begin{figure}[H]
+\centering
+\caption{Casos de uso de acesso e usuários.}
+\label{fig_uc_acesso}
+\includegraphics[width=0.75\textwidth]{Figuras/diagramas/casos-uso-acesso.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Cadastros, ofertas e restrições}
+\label{sub_cap_casos_uso_cadastros}
+
+A Figura~\ref{fig_uc_cadastros} reúne os casos de uso que preparam os dados sobre os quais a grade é montada, todos sob responsabilidade da Comissão. Os casos de uso UC04 a UC06 e UC08 a UC10 são os cadastros básicos: períodos letivos, cursos, professores, disciplinas, turmas e salas. O UC07 complementa o cadastro de professores com a importação do quadro docente a partir de planilha.
+
+O caso de uso central do grupo é Gerenciar ofertas (UC11), que define, para o período letivo, quais disciplinas serão ministradas para quais turmas, por quais professores e com quantas aulas semanais; é ele que produz as aulas a alocar na etapa seguinte. Gerenciar restrições de professor (UC12) registra as indisponibilidades de horário informadas pelos professores. O levantamento junto a eles acontece fora do sistema, e a Comissão lança no Chronos cada restrição recebida, com motivo e indicação de amparo legal.
+
+\begin{figure}[H]
+\centering
+\caption{Casos de uso de cadastros, ofertas e restrições.}
+\label{fig_uc_cadastros}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{Figuras/diagramas/casos-uso-cadastros.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Planejamento da grade}
+\label{sub_cap_casos_uso_planejamento}
+
+A Figura~\ref{fig_uc_planejamento} apresenta o grupo que concentra a contribuição do trabalho. Montar a grade horária (UC13) é o caso de uso principal do sistema: a Comissão distribui as aulas das ofertas de uma turma nos dias e horários da semana, com o catálogo de ofertas pendentes ao lado da grade. Gerar rascunho inicial da grade (UC14) oferece uma primeira distribuição automática das aulas pendentes, que serve de ponto de partida para a montagem manual e permanece inteiramente editável.
+
+Ambos têm como pós-condição a reavaliação dos conflitos do período, exibidos com tipo, severidade, descrição e aulas envolvidas. Coerentemente com a RN01, o sistema não impede a alocação conflitante: quando a Comissão decide manter um conflito não forte, ela o assume por meio de Aceitar conflito com justificativa (UC15), cujo registro fica vinculado à identidade daquele conflito e deixa de valer quando a situação muda. Publicar grade (UC16) encerra o ciclo, salvando uma cópia da grade de trabalho como grade publicada, o que exige a ausência de conflitos fortes em todo o período letivo (RN21).
+
+\begin{figure}[H]
+\centering
+\caption{Casos de uso de planejamento da grade.}
+\label{fig_uc_planejamento}
+\includegraphics[width=0.62\textwidth,height=0.45\textheight,keepaspectratio]{Figuras/diagramas/casos-uso-planejamento.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+O Quadro~\ref{quadro_uc13} especifica o UC13, caso de uso principal do sistema.
+
+\input{Capitulos/3_proposta/3_6_2_casos_uso_especificacao}
+
+% ------------------------------------------------------------
+\subsection{Consultas e exportação}
+\label{sub_cap_casos_uso_consultas}
+
+A Figura~\ref{fig_uc_consultas} apresenta os casos de uso de leitura da grade. Consultar grade por professor ou por sala (UC17) atende ao acompanhamento durante a montagem, ainda com a grade em construção, e exibe também a carga horária letiva do professor no período. A visão por turma da grade em construção não compõe este caso de uso por coincidir com a própria tela de montagem (UC13), restrita à Comissão; para os demais perfis, ela fica disponível após a publicação (UC18). Consultar grade publicada (UC18) e Exportar grade publicada em PDF (UC19) atendem à divulgação do resultado e dispensam autenticação, conforme o RF27. A exportação abrange tanto uma grade individual quanto o lote de todas as turmas ou de todos os professores, e ambos os fluxos estão abertos ao Visitante e, pela generalização descrita na Seção~\ref{sub_cap_casos_uso_atores}, a todos os papéis autenticados.
+
+\begin{figure}[H]
+\centering
+\caption{Casos de uso de consultas e exportação.}
+\label{fig_uc_consultas}
+\includegraphics[width=0.85\textwidth]{Figuras/diagramas/casos-uso-consultas.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Rastreabilidade}
+\label{sub_cap_casos_uso_rastreabilidade}
+
+\input{Capitulos/3_proposta/3_6_1_casos_uso_rastreabilidade}

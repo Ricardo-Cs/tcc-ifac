@@ -32,7 +32,7 @@ Os requisitos funcionais estão agrupados por módulo do sistema. O Quadro~\ref{
 \modulo{Acesso e usuários}
 RF01 & Autenticar o usuário por e-mail e senha e liberar as funcionalidades conforme o seu papel (Administrador, Comissão ou Consulta). \\ \hline
 RF02 & Exigir a troca da senha provisória no primeiro acesso ou após a redefinição pelo administrador. \\ \hline
-RF03 & Gerenciar usuários, com cadastro, edição, remoção, atribuição de papéis e redefinição de senha, de forma restrita ao administrador. \\ \hline
+RF03 & Gerenciar usuários, com cadastro, edição, remoção, atribuição de papel e redefinição de senha, de forma restrita ao administrador. \\ \hline
 RF04 & Atualizar os dados de perfil e a senha do próprio usuário. \\ \hline
 \modulo{Cadastros}
 RF05 & Gerenciar períodos letivos (ano, semestre, datas e status) e definir o período corrente. \\ \hline
@@ -51,7 +51,7 @@ RF15 & Definir as salas previstas para a oferta, utilizando na alocação de nov
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
-O Quadro~\ref{quadro_rf_planejamento} reúne os módulos que operam sobre esses dados: coleta de restrições, montagem da grade, tratamento de conflitos, acompanhamento e publicação.
+O Quadro~\ref{quadro_rf_planejamento} reúne os módulos que operam sobre esses dados: registro de restrições, montagem da grade, tratamento de conflitos, acompanhamento e publicação.
 
 \begin{quadro}[H]
 \centering
@@ -63,24 +63,23 @@ O Quadro~\ref{quadro_rf_planejamento} reúne os módulos que operam sobre esses 
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
 \modulo{Restrições}
-RF16 & Abrir e fechar a coleta de restrições de horário de um período letivo. \\ \hline
-RF17 & Registrar restrições de horário dos professores, com motivo e indicação de amparo legal. \\ \hline
+RF16 & Registrar restrições de horário dos professores, com motivo e indicação de amparo legal. \\ \hline
 \modulo{Montagem da grade}
-RF18 & Exibir a grade horária por curso e turma, com o catálogo de ofertas que ainda têm aulas a alocar. \\ \hline
-RF19 & Alocar uma aula arrastando a oferta do catálogo para um dia e horário da grade. \\ \hline
-RF20 & Mover e remover aulas alocadas na grade, avisando quando a aula tiver sido alterada por outra pessoa desde o carregamento. \\ \hline
-RF21 & Definir a sala de cada aula, com indicação das salas já ocupadas no horário. \\ \hline
-RF22 & Gerar um rascunho inicial da grade a partir das aulas pendentes, editável pela comissão. \\ \hline
+RF17 & Exibir a grade horária por curso e turma, com o catálogo de ofertas que ainda têm aulas a alocar. \\ \hline
+RF18 & Alocar uma aula arrastando a oferta do catálogo para um dia e horário da grade. \\ \hline
+RF19 & Mover e remover aulas alocadas na grade, recusando a operação quando a aula tiver sido alterada por outra pessoa desde o carregamento. \\ \hline
+RF20 & Definir a sala de cada aula, com indicação das salas já ocupadas no horário. \\ \hline
+RF21 & Gerar um rascunho inicial da grade a partir das aulas pendentes, editável pela comissão. \\ \hline
 \modulo{Conflitos}
-RF23 & Avaliar e exibir os conflitos da grade a cada alteração, com tipo, severidade, descrição e aulas envolvidas. \\ \hline
-RF24 & Registrar o aceite de um conflito mediante justificativa da comissão. \\ \hline
+RF22 & Avaliar e exibir os conflitos da grade a cada alteração, com tipo, severidade, descrição e aulas envolvidas. \\ \hline
+RF23 & Registrar o aceite de um conflito mediante justificativa da comissão. \\ \hline
 \modulo{Acompanhamento}
-RF25 & Exibir a grade de trabalho por professor e por sala. \\ \hline
-RF26 & Exibir a carga horária letiva atual de cada professor no período. \\ \hline
+RF24 & Exibir a grade de trabalho por professor e por sala. \\ \hline
+RF25 & Exibir a carga horária letiva atual de cada professor no período. \\ \hline
 \modulo{Publicação}
-RF27 & Publicar a grade do período e atualizar uma publicação existente. \\ \hline
-RF28 & Disponibilizar a grade publicada para consulta sem autenticação, por turma ou por professor. \\ \hline
-RF29 & Exportar a grade publicada em PDF, individualmente ou para todas as turmas ou todos os professores. \\ \hline
+RF26 & Publicar a grade do período e atualizar uma publicação existente. \\ \hline
+RF27 & Disponibilizar a grade publicada para consulta sem autenticação, por turma ou por professor. \\ \hline
+RF28 & Exportar a grade publicada em PDF, individualmente ou para todas as turmas ou todos os professores. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}

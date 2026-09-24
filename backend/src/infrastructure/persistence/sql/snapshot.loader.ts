@@ -54,7 +54,6 @@ export class SqlSnapshotLoader implements SnapshotLoader {
       salasRows,
       slotsRows,
       restricoesRows,
-      coletaRows,
       ofertasAnuaisRows,
       alocacoesAnuaisRows,
       profOfertaAnuaisRows,
@@ -97,10 +96,6 @@ export class SqlSnapshotLoader implements SnapshotLoader {
         `SELECT professor_id, slot_horario_id, amparo_legal
            FROM restricao_professor
           WHERE periodo_letivo_id = $1`,
-        [periodoLetivoId],
-      ),
-      this.dataSource.query(
-        `SELECT 1 FROM coleta_restricao WHERE periodo_letivo_id = $1 LIMIT 1`,
         [periodoLetivoId],
       ),
       periodoAnteriorId
@@ -260,7 +255,6 @@ export class SqlSnapshotLoader implements SnapshotLoader {
       salas,
       slots,
       restricoes,
-      coletaImportada: coletaRows.length > 0,
     };
   }
 }

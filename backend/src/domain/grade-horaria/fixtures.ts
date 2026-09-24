@@ -124,7 +124,6 @@ export function montarSnapshot(entrada: {
   salas?: SalaSnapshot[];
   slots?: SlotSnapshot[];
   restricoes?: [string, boolean][];
-  coletaImportada?: boolean;
 }): GradeSnapshot {
   const dados: DadosSnapshot = {
     periodoLetivoId: entrada.periodoLetivoId ?? 'periodo-1',
@@ -137,7 +136,6 @@ export function montarSnapshot(entrada: {
     salas: indexar(entrada.salas ?? []),
     slots: indexar(entrada.slots ?? []),
     restricoes: new Map(entrada.restricoes ?? []),
-    coletaImportada: entrada.coletaImportada ?? false,
   };
   return construirSnapshot(dados);
 }

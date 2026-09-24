@@ -48,9 +48,6 @@ export class RestricaoProfessorResponseDto {
   @ApiProperty({ format: 'uuid' })
   periodoLetivoId: string;
 
-  @ApiProperty({ format: 'uuid' })
-  coletaId: string;
-
   @ApiProperty({ nullable: true })
   motivo: string | null;
 
@@ -65,7 +62,6 @@ export class RestricaoProfessorResponseDto {
     dto.slotHorarioId = r.slotHorarioId;
     dto.slotHorarioCodigo = r.slotHorarioCodigo;
     dto.periodoLetivoId = r.periodoLetivoId;
-    dto.coletaId = r.coletaId;
     dto.motivo = r.motivo;
     dto.amparoLegal = r.amparoLegal;
     return dto;
