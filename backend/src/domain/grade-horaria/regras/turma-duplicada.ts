@@ -11,8 +11,8 @@ import { Regra } from './regra';
  * Conta ofertas distintas, não alocações — simétrico à regra de professor.
  * Duas alocações da MESMA oferta no mesmo slot são a mesma aula gravada duas
  * vezes (duplicata de dados, clique duplo), não uma turma em duas disciplinas;
- * acusar TURMA_DUPLICADA aí seria diagnóstico errado. Esse excesso é sinalizado
- * por CARGA_OFERTA_INCOMPLETA (contagem de alocações != aulasSemana).
+ * acusar TURMA_DUPLICADA aí seria diagnóstico errado. Esse excesso a API já
+ * recusa na criação (contagem de alocações >= aulasSemana).
  *
  * Aulas geminadas não entram nesta conta: ocupam slots diferentes, logo caem em
  * buckets diferentes de `porTurmaSlot`.

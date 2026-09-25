@@ -7,10 +7,10 @@
  * dela na grade; o que falta é a diferença. Só entram no catálogo as ofertas com
  * falta > 0 — as já completas (ou excedidas) não têm o que oferecer.
  *
- * Conta LINHAS de alocação, não slots distintos — mesma contagem que
- * CARGA_OFERTA_INCOMPLETA usa. Uma oferta com mais alocações que `aulasSemana`
- * (excesso) dá falta negativa e sai do catálogo: excesso é problema daquela
- * regra, não deste catálogo, que só lista o que ainda cabe.
+ * Conta LINHAS de alocação, não slots distintos — mesma contagem com que a API
+ * recusa alocação além de `aulasSemana` (ver `SqlAlocacoesRepository.criar`).
+ * Uma oferta com excesso (ex.: `aulasSemana` reduzido depois de alocada) dá
+ * falta negativa e sai do catálogo, que só lista o que ainda cabe.
  */
 import { GradeSnapshot, Id } from './snapshot';
 

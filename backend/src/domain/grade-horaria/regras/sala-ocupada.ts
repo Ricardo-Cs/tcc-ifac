@@ -12,7 +12,7 @@ import { Regra } from './regra';
  * Conta ofertas distintas, não alocações — simétrico às regras de professor e
  * turma. Duas alocações da MESMA oferta na mesma sala/slot são a mesma aula
  * gravada duas vezes (duplicata de dados), não duas aulas disputando a sala;
- * isso é problema de CARGA_OFERTA_INCOMPLETA, não deste.
+ * a API já recusa alocação além de `aulasSemana`, e não é caso deste.
  *
  * Casos que NÃO são conflito, garantidos pela indexação:
  *  - Aulas SEM sala definida não entram em `porSalaSlot` — duas aulas sem sala

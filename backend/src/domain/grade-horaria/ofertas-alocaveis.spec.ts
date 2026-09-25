@@ -56,7 +56,7 @@ describe('ofertasAlocaveis', () => {
       ],
     });
 
-    // Excesso é diagnóstico de CARGA_OFERTA_INCOMPLETA, não item de catálogo.
+    // Oferta com excesso não tem o que oferecer ao catálogo.
     expect(ofertasAlocaveis(snapshot)).toEqual([]);
   });
 

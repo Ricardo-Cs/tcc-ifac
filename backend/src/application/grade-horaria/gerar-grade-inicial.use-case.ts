@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { ConflictException, Inject, Injectable } from '@nestjs/common';
 import {
   ALOCACOES_REPOSITORY,
   GERADOR_GRADE_INICIAL,
@@ -42,14 +42,23 @@ export class GerarGradeInicialUseCase {
     const { snapshot } = await this.avaliarGrade.avaliar(periodoLetivoId);
     const propostas = this.gerador.gerar(snapshot);
 
+    let criadas = 0;
     for (const proposta of propostas) {
-      await this.alocacoes.criar({
-        ofertaId: proposta.ofertaId,
-        slotHorarioId: proposta.slotHorarioId,
-        criadoPorId,
-      });
+      try {
+        await this.alocacoes.criar({
+          ofertaId: proposta.ofertaId,
+          slotHorarioId: proposta.slotHorarioId,
+          criadoPorId,
+        });
+        criadas++;
+      } catch (e) {
+        // Alguém completou a oferta entre a leitura do snapshot e esta
+        // gravação: a proposta ficou obsoleta, então só a pula.
+        if (e instanceof ConflictException) continue;
+        throw e;
+      }
     }
 
-    return { criadas: propostas.length };
+    return { criadas };
   }
 }

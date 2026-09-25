@@ -17,27 +17,53 @@ import {
 export class SqlAlocacoesRepository implements AlocacoesRepository {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
+  /**
+   * Uma oferta não passa de `aulas_semana` alocações. Diferente dos conflitos
+   * (estado válido, só sinalizado), aula a mais é erro de operação — aba
+   * desatualizada, clique duplo, dois usuários arrastando a última aula
+   * pendente. O `FOR UPDATE` na oferta serializa as inserções concorrentes da
+   * mesma oferta, então a contagem lida é a que vale no INSERT.
+   */
   async criar(input: CriarAlocacaoInput): Promise<AlocacaoAlterada> {
-    const rows = await this.dataSource.query(
-      `INSERT INTO alocacao_aula
-         (oferta_id, slot_horario_id, sala_id, periodo_letivo_id, grupo_bloco, observacoes, criado_por_id)
-       SELECT $1, $2, $3,
-              (SELECT periodo_letivo_id FROM oferta_disciplina WHERE id = $1),
-              $4, $5, $6
-       RETURNING id, periodo_letivo_id`,
-      [
-        input.ofertaId,
-        input.slotHorarioId,
-        input.salaId ?? null,
-        input.grupoBloco ?? null,
-        input.observacoes ?? null,
-        input.criadoPorId,
-      ],
-    );
-    if (rows.length === 0) {
-      throw new NotFoundException(`Oferta ${input.ofertaId} não encontrada.`);
-    }
-    return { id: rows[0].id, periodoLetivoId: rows[0].periodo_letivo_id };
+    return this.dataSource.transaction(async (em) => {
+      const [oferta] = await em.query(
+        `SELECT periodo_letivo_id, aulas_semana
+           FROM oferta_disciplina
+          WHERE id = $1
+          FOR UPDATE`,
+        [input.ofertaId],
+      );
+      if (!oferta) {
+        throw new NotFoundException(`Oferta ${input.ofertaId} não encontrada.`);
+      }
+
+      const [{ total }] = await em.query(
+        `SELECT count(*)::int AS total FROM alocacao_aula WHERE oferta_id = $1`,
+        [input.ofertaId],
+      );
+      if (total >= oferta.aulas_semana) {
+        throw new ConflictException(
+          `Esta oferta já tem todas as ${oferta.aulas_semana} aulas semanais alocadas. Recarregue a grade.`,
+        );
+      }
+
+      const rows = await em.query(
+        `INSERT INTO alocacao_aula
+           (oferta_id, slot_horario_id, sala_id, periodo_letivo_id, grupo_bloco, observacoes, criado_por_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING id, periodo_letivo_id`,
+        [
+          input.ofertaId,
+          input.slotHorarioId,
+          input.salaId ?? null,
+          oferta.periodo_letivo_id,
+          input.grupoBloco ?? null,
+          input.observacoes ?? null,
+          input.criadoPorId,
+        ],
+      );
+      return { id: rows[0].id, periodoLetivoId: rows[0].periodo_letivo_id };
+    });
   }
 
   async mover(
