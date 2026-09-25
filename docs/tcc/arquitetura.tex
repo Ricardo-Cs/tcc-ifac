@@ -28,6 +28,19 @@ A avaliação de conflitos é a parte central do domínio. A cada alteração da
 Os conflitos não são gravados no banco: são sempre calculados a partir da grade atual (RNF04). Para que um aceite continue valendo entre uma avaliação e outra, cada conflito recebe uma chave formada por tipo, ofertas, horários e sala envolvidos. O aceite fica ligado a essa chave e deixa de valer quando a situação muda (RN19).
 
 % ------------------------------------------------------------
+
+\subsection{Geração de rascunho inicial}
+\label{sub_cap_geracao_rascunho}
+
+Apesar de não gerar a grade horária automaticamente, deixando as decisões com a comissão de horários, o Chronos oferece um gerador de rascunho inicial (UC14, RF21), que dá à comissão um ponto de partida para a montagem. O gerador não entrega a grade final e não decide pela comissão; ele apenas poupa o trabalho repetitivo de arrastar as aulas que se encaixam. As aulas do rascunho são gravadas como aulas comuns, podem ser movidas ou removidas e são avaliadas pelo motor de conflitos como qualquer alocação manual (Seção~\ref{sub_cap_arquitetura_conflitos}).
+
+O gerador considera apenas as ofertas com aulas pendentes, as mesmas exibidas no catálogo, e trabalha sobre a estrutura em memória usada na avaliação de conflitos. Sua estratégia é gulosa, ou seja, a cada passo, escolhe o horário que parece melhor naquele momento, sem rever as escolhas anteriores. Por isso, não busca a melhor grade possível, e as aulas que não encontram horário permanecem no catálogo.
+
+Duas heurísticas orientam essas escolhas. Primeiro, as ofertas mais restritas, isto é, com menos horários livres em relação às aulas que faltam, são alocadas antes das demais, para não ficarem sem espaço ao final, critério semelhante ao grau de urgência usado por \citeonline[p.~413]{sousa2008}; os empates seguem uma ordem fixa, de modo que a mesma entrada produz sempre o mesmo rascunho. Segundo, as aulas de cada oferta são distribuídas em blocos de até duas aulas seguidas, cada bloco em um dia diferente e no turno do curso; quando isso não é possível, a aula ocupa o primeiro horário livre, mesmo que em outro turno.
+
+Um horário só é usado se a turma e os professores da oferta estiverem livres e se nenhum professor tiver restrição nele, o que evita, já no rascunho, as situações das RN10, RN11 e RN13. As regras de jornada (RN14 a RN17) não são verificadas, e a sala fica em branco, para ser atribuída pela comissão; os conflitos de jornada que surgirem são apontados pelo motor, como em qualquer outra alteração da grade. O gerador fica na camada de domínio, atrás de uma interface, de modo que o algoritmo pode ser substituído sem alterar o restante do sistema.
+
+
 \subsection{Modelo de dados}
 \label{sub_cap_arquitetura_dados}
 
