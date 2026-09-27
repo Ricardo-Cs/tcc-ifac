@@ -64,7 +64,7 @@ describe('RegraCargaDiariaExcedida', () => {
     expect(regra.avaliar(snapshotCom(noveSlots))).toEqual([]);
   });
 
-  it('acende FORTE com 10 aulas no dia (8h20)', () => {
+  it('acende POTENCIAL com 10 aulas no dia (8h20)', () => {
     const dezSlots = [
       'm1',
       'm2',
@@ -82,7 +82,7 @@ describe('RegraCargaDiariaExcedida', () => {
 
     expect(conflitos).toHaveLength(1);
     expect(conflitos[0].tipo).toBe(TipoConflito.CARGA_DIARIA_EXCEDIDA);
-    expect(conflitos[0].severidade).toBe(SeveridadeConflito.FORTE);
+    expect(conflitos[0].severidade).toBe(SeveridadeConflito.POTENCIAL);
     expect(conflitos[0].mensagem).toContain('10 aulas');
     expect(conflitos[0].mensagem).toContain('8h20');
   });

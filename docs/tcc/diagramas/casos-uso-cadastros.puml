@@ -1,6 +1,6 @@
 @startuml casos-uso-cadastros
 ' ---------------------------------------------------------------
-' Diagrama 2 — Cadastros, ofertas e restrições (UC04–UC12)
+' Diagrama 2 — Cadastros, ofertas e restrições (UC04–UC13)
 ' Renderizar: plantuml -tpdf casos-uso-cadastros.puml   (requer graphviz)
 ' ---------------------------------------------------------------
 
@@ -12,21 +12,23 @@ skinparam actorStyle awesome
 skinparam packageStyle rectangle
 left to right direction
 
+actor "Administrador" as administrador
 actor "Comissão" as comissao
 
 rectangle "Chronos" {
 
-  usecase "UC04\nGerenciar períodos letivos" as UC04
-  usecase "UC05\nGerenciar cursos" as UC05
-  usecase "UC06\nGerenciar professores" as UC06
-  usecase "UC07\nImportar professores\nde planilha" as UC07
-  usecase "UC08\nGerenciar disciplinas" as UC08
-  usecase "UC09\nGerenciar turmas" as UC09
-  usecase "UC10\nGerenciar salas" as UC10
-  usecase "UC11\nGerenciar ofertas" as UC11
-  usecase "UC12\nGerenciar restrições\nde professor" as UC12
+  usecase "UC04\nGerenciar matriz\nde horários" as UC04
+  usecase "UC05\nGerenciar períodos letivos" as UC05
+  usecase "UC06\nGerenciar cursos" as UC06
+  usecase "UC07\nGerenciar professores" as UC07
+  usecase "UC08\nImportar professores\nde planilha" as UC08
+  usecase "UC09\nGerenciar disciplinas" as UC09
+  usecase "UC10\nGerenciar turmas" as UC10
+  usecase "UC11\nGerenciar salas" as UC11
+  usecase "UC12\nGerenciar ofertas" as UC12
+  usecase "UC13\nGerenciar restrições\nde professor" as UC13
 
-  comissao -- UC04
+  administrador -- UC04
   comissao -- UC05
   comissao -- UC06
   comissao -- UC07
@@ -34,9 +36,10 @@ rectangle "Chronos" {
   comissao -- UC09
   comissao -- UC10
   comissao -- UC11
+  comissao -- UC12
   ' Não há ator Professor: o levantamento das indisponibilidades acontece fora
   ' do sistema (formulário ou e-mail) e a comissão as registra no Chronos.
-  comissao -- UC12
+  comissao -- UC13
 }
 
 @enduml

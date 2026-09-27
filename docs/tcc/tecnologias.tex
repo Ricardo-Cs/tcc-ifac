@@ -1,7 +1,7 @@
 \section{Tecnologias}
 \label{sub_cap_tecnologias}
 
-O Chronos foi desenvolvido inteiramente em TypeScript \cite{typescript2026}, linguagem usada tanto na API quanto na interface, o que permitiu manter uma só linguagem em todo o projeto. O Quadro~\ref{quadro_tecnologias} apresenta as principais tecnologias e a parte da arquitetura descrita na Seção~\ref{sub_cap_arquitetura} em que cada uma é usada.
+O Chronos foi desenvolvido inteiramente em TypeScript \cite{typescript2026}, linguagem usada tanto na \ac{api} quanto na interface, o que permitiu manter uma só linguagem em todo o projeto. A escolha dessa linguagem e dos \textit{frameworks} NestJS e Angular deve-se à familiaridade do autor com essas ferramentas. Além disso, a injeção de dependências do NestJS facilita a organização em camadas descrita na Seção~\ref{sub_cap_arquitetura_api}. O Quadro~\ref{quadro_tecnologias} apresenta as principais tecnologias e a parte da arquitetura descrita na Seção~\ref{sub_cap_arquitetura} em que cada uma é usada.
 
 \begin{quadro}[H]
 \centering
@@ -9,18 +9,18 @@ O Chronos foi desenvolvido inteiramente em TypeScript \cite{typescript2026}, lin
 \renewcommand{\arraystretch}{1.25}
 \caption{Principais tecnologias utilizadas.}
 \label{quadro_tecnologias}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{3.6cm}|X|}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{3.2cm}|X|}
 \hline
 \textbf{Tecnologia} & \textbf{Uso no Chronos} \\ \hline
-Node.js 24 \cite{nodejs2026} & Ambiente de execução da API. \\ \hline
-NestJS 11 \cite{nestjs2026} & \textit{Framework} da API: rotas, validação dos dados de entrada, injeção de dependências e documentação no padrão OpenAPI (RNF08). \\ \hline
-TypeORM 1 \cite{typeorm2026} & Mapeamento entre as classes da camada de infraestrutura e as tabelas do banco. \\ \hline
-PostgreSQL 17 \cite{postgresql2026} & Banco de dados relacional. \\ \hline
-JSON Web Token \cite{rfc7519} & Formato do \textit{token} de autenticação (RNF02). \\ \hline
-Angular 22 \cite{angular2026} & \textit{Framework} da interface, construída como aplicação de página única. \\ \hline
-Docker \cite{docker2026} & Empacotamento do banco, da API e da interface em contêineres, orquestrados pelo Docker Compose (RNF10). \\ \hline
+Node.js 24 & Ambiente de execução da \ac{api} \cite{nodejs2026}. \\ \hline
+NestJS 11 & \textit{Framework} da \ac{api}: rotas, validação dos dados de entrada, injeção de dependências e documentação no padrão OpenAPI (RNF08) \cite{nestjs2026}. \\ \hline
+TypeORM 1 & Mapeamento entre as classes da camada de infraestrutura e as tabelas do banco \cite{typeorm2026}. \\ \hline
+PostgreSQL 17 & Banco de dados relacional, que oferece o tipo nativo JSONB, usado na cópia da grade publicada (RN23) \cite{postgresql2026}. \\ \hline
+JSON Web Token & Formato do \textit{token} de autenticação (RNF02) \cite{rfc7519}. \\ \hline
+Angular 22 & \textit{Framework} da interface, construída como aplicação de página única \cite{angular2026}. \\ \hline
+Docker & Empacotamento do banco, da \ac{api} e da interface em contêineres, orquestrados pelo Docker Compose (RNF10) \cite{docker2026}. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
-Além dessas, foram usadas bibliotecas de apoio: bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF09); jsPDF, para a exportação da grade em PDF (RF28); e Jest e Vitest, para os testes automatizados da API e da interface.
+Além dessas, foram usadas bibliotecas de apoio, que não são referenciadas por não definirem a arquitetura: Angular CDK, para arrastar as ofertas do catálogo para a grade (RF19); bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF09); jsPDF, para a exportação da grade em \ac{pdf} (RF29); e Jest e Vitest, para os testes automatizados da \ac{api} e da interface.

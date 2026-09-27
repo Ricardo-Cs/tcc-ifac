@@ -20,13 +20,13 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
    Consulta realiza, e o Administrador realiza tudo o que a Comissão realiza,
    acrescido da gestão de usuários. O **Visitante** é o usuário não
    autenticado: não é um papel do sistema (RF01), e sim um ator previsto pelo
-   RF27, que abre a grade publicada à consulta pública. O perfil Consulta
+   RF28, que abre a grade publicada à consulta pública. O perfil Consulta
    generaliza o Visitante, de modo que todo usuário autenticado realiza também
    o que o anônimo realiza.
 5. **Comportamento automático do sistema não é caso de uso.** A avaliação de
-   conflitos (RF22, RN10–RN17) é disparada pelo próprio sistema a cada alteração
+   conflitos (RF23, RN11–RN18) é disparada pelo próprio sistema a cada alteração
    da grade, sem ator que a invoque; ela está registrada como **pós-condição**
-   dos casos de uso que alteram a grade (UC13, UC14 e UC15).
+   dos casos de uso que alteram a grade (UC14, UC15 e UC16).
 
 ---
 
@@ -57,50 +57,50 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
 
 ## Diagrama 2 — Cadastros, ofertas e restrições
 
-### UC04 — Gerenciar períodos letivos
+### UC05 — Gerenciar períodos letivos
 - **Ator primário:** Comissão
 - **Objetivo:** manter os períodos letivos e indicar qual deles está corrente.
 - **Fluxos internos:** cadastrar, editar, listar e remover período; definir o
   período corrente.
-- **RF:** RF05 — **RN:** RN02
+- **RF:** RF06 — **RN:** RN02
 
-### UC05 — Gerenciar cursos
+### UC06 — Gerenciar cursos
 - **Ator primário:** Comissão
 - **Objetivo:** manter os cursos do campus, com modalidade e turno padrão.
-- **RF:** RF06 — **RN:** RN03
+- **RF:** RF07 — **RN:** RN04
 
-### UC06 — Gerenciar professores
+### UC07 — Gerenciar professores
 - **Ator primário:** Comissão
 - **Objetivo:** manter o quadro de professores, com o grupo de regime de
   trabalho e os ajustes de carga horária.
-- **RF:** RF07 — **RN:** RN06
+- **RF:** RF08 — **RN:** RN07
 
-### UC07 — Importar professores de planilha
+### UC08 — Importar professores de planilha
 - **Ator primário:** Comissão
 - **Objetivo:** carregar em lote o quadro de professores a partir de uma
   planilha CSV ou XLSX.
 - **Pré-condição:** existir arquivo com as colunas esperadas.
 - **Fluxo principal:** enviar o arquivo, examinar a pré-visualização das linhas
   a criar, a atualizar e com erro, e confirmar a importação.
-- **RF:** RF08 — **RN:** —
+- **RF:** RF09 — **RN:** —
 
-### UC08 — Gerenciar disciplinas
+### UC09 — Gerenciar disciplinas
 - **Ator primário:** Comissão
 - **Objetivo:** manter as disciplinas, com código, carga horária, fase da matriz
   e tipo de sala exigido.
-- **RF:** RF09 — **RN:** —
-
-### UC09 — Gerenciar turmas
-- **Ator primário:** Comissão
-- **Objetivo:** manter as turmas vinculadas a cada curso.
 - **RF:** RF10 — **RN:** —
 
-### UC10 — Gerenciar salas
+### UC10 — Gerenciar turmas
 - **Ator primário:** Comissão
-- **Objetivo:** manter as salas do campus, com tipo e capacidade.
+- **Objetivo:** manter as turmas vinculadas a cada curso.
 - **RF:** RF11 — **RN:** —
 
-### UC11 — Gerenciar ofertas
+### UC11 — Gerenciar salas
+- **Ator primário:** Comissão
+- **Objetivo:** manter as salas do campus, com tipo e capacidade.
+- **RF:** RF12 — **RN:** —
+
+### UC12 — Gerenciar ofertas
 - **Ator primário:** Comissão
 - **Objetivo:** definir, para o período letivo, quais disciplinas serão
   ministradas para quais turmas, por quais professores e com quantas aulas
@@ -109,14 +109,14 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
   codocência com a proporção de carga de cada professor; aceitar ou ajustar a
   quantidade de aulas semanais sugerida pelo sistema; definir as salas previstas
   para a oferta.
-- **RF:** RF12, RF13, RF14, RF15 — **RN:** RN03, RN04, RN05, RN07, RN08
+- **RF:** RF13, RF14, RF15, RF16 — **RN:** RN04, RN05, RN06, RN08, RN09
 
-### UC12 — Gerenciar restrições de professor
+### UC13 — Gerenciar restrições de professor
 - **Ator primário:** Comissão
 - **Objetivo:** registrar as indisponibilidades de horário dos professores no
   período letivo, com motivo e indicação de amparo legal.
 - **Fluxos internos:** lançar, listar e remover restrição.
-- **RF:** RF16 — **RN:** RN09
+- **RF:** RF17 — **RN:** RN10
 - **Observação:** não há ator Professor no modelo. O levantamento das
   indisponibilidades acontece fora do sistema (formulário ou e-mail) e a
   comissão as registra no Chronos.
@@ -125,7 +125,7 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
 
 ## Diagrama 3 — Planejamento da grade
 
-### UC13 — Montar a grade horária
+### UC14 — Montar a grade horária
 - **Ator primário:** Comissão
 - **Objetivo:** distribuir as aulas das ofertas de uma turma nos dias e horários
   da semana até que a grade do período esteja completa.
@@ -139,63 +139,63 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
   carregamento, o sistema avisa e a comissão recarrega a grade antes de repetir
   a operação.
 - **Pós-condição:** a cada alteração da grade, o sistema reavalia os conflitos
-  do período e exibe tipo, severidade, descrição e aulas envolvidas (RF22,
-  RN10–RN17). O sistema não impede a alocação conflitante (RN01).
-- **RF:** RF17, RF18, RF19, RF20, RF22 — **RN:** RN01, RN02, RN08, RN10–RN17
+  do período e exibe tipo, severidade, descrição e aulas envolvidas (RF23,
+  RN11–RN18). O sistema não impede a alocação conflitante (RN01).
+- **RF:** RF18, RF19, RF20, RF21, RF23 — **RN:** RN01, RN02, RN09, RN11–RN18
 
-### UC14 — Gerar rascunho inicial da grade
+### UC15 — Gerar rascunho inicial da grade
 - **Ator primário:** Comissão
 - **Objetivo:** obter uma primeira distribuição automática das aulas pendentes,
   para servir de ponto de partida à montagem manual.
 - **Pós-condição:** o rascunho fica gravado como grade editável e os conflitos
-  resultantes são reavaliados e exibidos (RF22, RN10–RN17).
-- **RF:** RF21 — **RN:** RN01, RN02, RN08, RN10–RN17
+  resultantes são reavaliados e exibidos (RF23, RN11–RN18).
+- **RF:** RF22 — **RN:** RN01, RN02, RN09, RN11–RN18
 
-### UC15 — Aceitar conflito com justificativa
+### UC16 — Aceitar conflito com justificativa
 - **Ator primário:** Comissão
 - **Objetivo:** assumir formalmente um conflito que a comissão avaliou e decidiu
   manter na grade, registrando a justificativa.
-- **Pré-condição:** o conflito existe na avaliação corrente e não é forte (RN18).
+- **Pré-condição:** o conflito existe na avaliação corrente e não é forte (RN19).
 - **Pós-condição:** o aceite fica vinculado à identidade do conflito e deixa de
   valer quando essa situação muda ou quando a severidade passa a forte
-  (RN19, RN20).
-- **RF:** RF23 — **RN:** RN02, RN18, RN19, RN20
+  (RN20, RN21).
+- **RF:** RF24 — **RN:** RN02, RN19, RN20, RN21
 
-### UC16 — Publicar grade
+### UC17 — Publicar grade
 - **Ator primário:** Comissão
 - **Objetivo:** tornar pública a versão corrente da grade do período letivo.
-- **Pré-condição:** ausência de conflitos fortes em todo o período (RN21).
+- **Pré-condição:** ausência de conflitos fortes em todo o período (RN22).
 - **Fluxo alternativo:** havendo publicação anterior, a operação a substitui,
   atualizando a versão pública.
 - **Pós-condição:** a grade publicada é uma versão salva; alterações posteriores
-  só se tornam públicas após nova publicação (RN22).
-- **RF:** RF26 — **RN:** RN21, RN22
+  só se tornam públicas após nova publicação (RN23).
+- **RF:** RF27 — **RN:** RN22, RN23
 
 ---
 
 ## Diagrama 4 — Consultas e exportação
 
-### UC17 — Consultar grade por professor ou por sala
+### UC18 — Consultar grade por professor ou por sala
 - **Ator primário:** Consulta (herdado por Comissão e Administrador)
 - **Objetivo:** acompanhar a grade de trabalho em construção sob a ótica de um
   professor ou de uma sala.
 - **Fluxos internos:** escolher a dimensão (professor ou sala) e o item; quando a
   dimensão é professor, o sistema exibe também a carga horária letiva atual dele
   no período.
-- **RF:** RF24, RF25 — **RN:** RN06
+- **RF:** RF25, RF26 — **RN:** RN07
 
-### UC18 — Consultar grade publicada
+### UC19 — Consultar grade publicada
 - **Ator primário:** Visitante (usuário não autenticado; também realizado pelos
   usuários autenticados)
 - **Objetivo:** consultar, sem autenticação, o horário publicado de uma turma ou
   de um professor.
-- **RF:** RF27 — **RN:** RN22
+- **RF:** RF28 — **RN:** RN23
 
-### UC19 — Exportar grade publicada em PDF
+### UC20 — Exportar grade publicada em PDF
 - **Ator primário:** Visitante (herdado pelos papéis autenticados)
 - **Objetivo:** obter em PDF a grade publicada, para impressão ou divulgação.
 - **Fluxos internos:** exportar uma grade individual; exportar em lote todas as
   turmas ou todos os professores.
-- **RF:** RF28 — **RN:** RN22
+- **RF:** RF29 — **RN:** RN23
 - **Observação:** os dois fluxos, individual e em lote, estão abertos ao
-  Visitante, pois a grade publicada é pública (RF27).
+  Visitante, pois a grade publicada é pública (RF28).
