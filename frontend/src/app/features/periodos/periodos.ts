@@ -216,6 +216,7 @@ export class PeriodosComponent {
     requisicao.subscribe({
       next: (periodo) => {
         this.carregar();
+        this.periodoState.recarregar();
         this.toast.sucesso(`${periodo.codigo} ${alvo ? 'atualizado' : 'cadastrado'}`);
         this.salvando.set(false);
         this.fecharDialog();
@@ -242,6 +243,7 @@ export class PeriodosComponent {
     this.api.remover(alvo.id).subscribe({
       next: () => {
         this.periodos.update((lista) => lista.filter((p) => p.id !== alvo.id));
+        this.periodoState.recarregar();
         this.toast.sucesso(`${alvo.codigo} removido`);
         this.salvando.set(false);
         this.removendo.set(null);

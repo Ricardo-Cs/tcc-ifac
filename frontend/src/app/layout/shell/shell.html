@@ -109,7 +109,7 @@
         </hlm-select>
         }
 
-        @if (!periodo.editavel()) {
+        @if (periodo.carregado() && !periodo.editavel()) {
         <span
           class="hidden items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-700 sm:inline-flex dark:bg-amber-500/15 dark:text-amber-400">
           <ng-icon name="lucideHistory" size="0.85rem" />
