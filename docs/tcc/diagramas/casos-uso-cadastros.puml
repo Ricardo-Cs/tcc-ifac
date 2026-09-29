@@ -15,7 +15,7 @@ left to right direction
 actor "Administrador" as administrador
 actor "Comissão" as comissao
 
-rectangle "Chronos" {
+rectangle "SIGHORA" {
 
   usecase "UC04\nGerenciar matriz\nde horários" as UC04
   usecase "UC05\nGerenciar períodos letivos" as UC05
@@ -38,7 +38,7 @@ rectangle "Chronos" {
   comissao -- UC11
   comissao -- UC12
   ' Não há ator Professor: o levantamento das indisponibilidades acontece fora
-  ' do sistema (formulário ou e-mail) e a comissão as registra no Chronos.
+  ' do sistema (formulário ou e-mail) e a comissão as registra no SIGHORA.
   comissao -- UC13
 }
 

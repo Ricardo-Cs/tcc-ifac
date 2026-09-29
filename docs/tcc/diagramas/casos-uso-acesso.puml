@@ -6,7 +6,7 @@
 
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Arial
+skinparam defaultFontName Times
 skinparam defaultFontSize 13
 skinparam actorStyle awesome
 skinparam packageStyle rectangle
@@ -22,7 +22,7 @@ actor "Consulta" as consulta
 admin --|> comissao
 comissao --|> consulta
 
-rectangle "Chronos" {
+rectangle "SIGHORA" {
 
   usecase "UC01\nAutenticar-se no sistema" as UC01
   usecase "UC02\nAtualizar perfil e senha" as UC02
