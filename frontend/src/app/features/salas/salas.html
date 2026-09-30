@@ -51,15 +51,9 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideDoorOpen" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="sala-nome"
-        >Nome</label
-      >
+      <label class="text-sm font-medium" for="sala-nome">Nome</label>
       <input
         hlmInput
         id="sala-nome"
@@ -72,9 +66,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          >Tipo</label
-        >
+        <label class="text-sm font-medium">Tipo</label>
         <hlm-select
           [ngModel]="rascunho().tipo"
           name="tipo"
@@ -93,9 +85,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="sala-capacidade"
+        <label class="text-sm font-medium" for="sala-capacidade"
           >Capacidade <span class="normal-case text-muted-foreground/70">(opcional)</span></label
         >
         <input

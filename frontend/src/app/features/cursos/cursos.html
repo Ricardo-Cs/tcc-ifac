@@ -57,15 +57,9 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideSchool" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="curso-nome"
-        >Nome</label
-      >
+      <label class="text-sm font-medium" for="curso-nome">Nome</label>
       <input
         hlmInput
         id="curso-nome"
@@ -78,11 +72,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="curso-sigla"
-          >Sigla</label
-        >
+        <label class="text-sm font-medium" for="curso-sigla">Sigla</label>
         <input
           hlmInput
           id="curso-sigla"
@@ -95,9 +85,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          >Turno padrão</label
-        >
+        <label class="text-sm font-medium">Turno padrão</label>
         <hlm-select
           [ngModel]="rascunho().turnoPadrao"
           name="turno"
@@ -117,9 +105,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        >Modalidade</label
-      >
+      <label class="text-sm font-medium">Modalidade</label>
       <hlm-select
         [ngModel]="rascunho().modalidade"
         name="modalidade"

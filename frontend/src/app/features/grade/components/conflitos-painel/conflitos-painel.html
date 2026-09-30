@@ -10,13 +10,13 @@
     <p class="text-sm text-sucesso">
       @switch (escopo().nivel) {
         @case ('turma') {
-          Nenhum conflito nesta turma. Grade limpa. ✓
+          Nenhum conflito nesta turma.
         }
         @case ('curso') {
-          Nenhum conflito neste curso. Grade limpa. ✓
+          Nenhum conflito neste curso.
         }
         @default {
-          Nenhum conflito. Grade limpa. ✓
+          Nenhum conflito.
         }
       }
     </p>
@@ -31,7 +31,7 @@
     >
       <div class="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span
-          class="rounded px-1.5 py-0.5 text-[0.62rem] font-bold tracking-wide uppercase"
+          class="rounded px-1.5 py-0.5 text-xs font-medium"
           [class]="pillSeveridade(item.conflito.severidade)"
         >{{ rotuloSeveridade(item.conflito.severidade) }}</span>
         <span class="text-[0.7rem] text-muted-foreground" [title]="item.conflito.tipo">

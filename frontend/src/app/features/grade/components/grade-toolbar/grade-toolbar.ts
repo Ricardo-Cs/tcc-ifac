@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideGlobe, lucideSend, lucideWandSparkles } from '@ng-icons/lucide';
+import { lucideCalendarPlus, lucideGlobe, lucideSend } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { Curso, Periodo, Severidade, Turma } from '../../../../core/models/grade.models';
 import { OpcaoBusca, SelectBuscaComponent } from '../../../../shared/select-busca/select-busca';
@@ -11,7 +11,7 @@ import { TODAS_AS_TURMAS } from '../../grade.view';
 @Component({
   selector: 'app-grade-toolbar',
   imports: [RouterLink, NgIcon, HlmButton, SelectBuscaComponent],
-  providers: [provideIcons({ lucideGlobe, lucideSend, lucideWandSparkles })],
+  providers: [provideIcons({ lucideCalendarPlus, lucideGlobe, lucideSend })],
   templateUrl: './grade-toolbar.html',
 })
 export class GradeToolbarComponent {

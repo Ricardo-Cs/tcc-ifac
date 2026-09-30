@@ -1,13 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  lucideLoaderCircle,
-  lucidePencil,
-  lucideTrash2,
-  lucideUpload,
-  lucideUsers,
-} from '@ng-icons/lucide';
+import { lucideLoaderCircle, lucidePencil, lucideTrash2, lucideUpload } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
@@ -66,9 +60,7 @@ const RASCUNHO_VAZIO: RascunhoProfessor = {
     ListagemLinhaDirective,
     ...HlmSelectImports,
   ],
-  providers: [
-    provideIcons({ lucideLoaderCircle, lucidePencil, lucideTrash2, lucideUpload, lucideUsers }),
-  ],
+  providers: [provideIcons({ lucideLoaderCircle, lucidePencil, lucideTrash2, lucideUpload })],
   templateUrl: './professores.html',
 })
 export class ProfessoresComponent {

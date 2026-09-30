@@ -53,13 +53,9 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideCalendarOff" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        >Professor</label
-      >
+      <label class="text-sm font-medium">Professor</label>
       <app-select-busca
         [opcoes]="opcoesProfessor()"
         [valor]="rascunho().professorId"
@@ -70,9 +66,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        >Horários restritos</label
-      >
+      <label class="text-sm font-medium">Horários restritos</label>
       <div class="max-h-64 overflow-auto rounded-md border">
         <table class="w-full text-xs">
           <thead>
@@ -117,11 +111,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="restricao-motivo"
-        >Motivo</label
-      >
+      <label class="text-sm font-medium" for="restricao-motivo">Motivo</label>
       <textarea
         hlmInput
         id="restricao-motivo"

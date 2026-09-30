@@ -61,17 +61,16 @@
 <app-form-dialog [aberto]="dialogAberto()" [titulo]="tituloDialog()"
   descricao="Oferta de uma disciplina para uma turma no período em foco, com a codocência." larguraClasse="sm:max-w-lg"
   [salvando]="salvando()" [erro]="erroForm()" (fechar)="fecharDialog()" (salvar)="salvar()">
-  <ng-icon formDialogIcone name="lucideLayers" size="1.15rem" />
 
   <form class="grid max-h-[65vh] gap-4 overflow-y-auto pe-1" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Turma</label>
+      <label class="text-sm font-medium">Turma</label>
       <app-select-busca [opcoes]="opcoesTurma()" [valor]="rascunho().turmaId" placeholder="Busque a turma"
         vazio="Nenhuma turma encontrada." (valorChange)="atualizar('turmaId', $event)" />
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Disciplina</label>
+      <label class="text-sm font-medium">Disciplina</label>
       <app-select-busca [opcoes]="opcoesDisciplina()" [valor]="rascunho().disciplinaId"
         [desabilitado]="!turmaEscolhida()"
         [placeholder]="turmaEscolhida() ? 'Busque a disciplina' : 'Escolha a turma primeiro'"
@@ -87,7 +86,7 @@
 
     <div class="grid grid-cols-2 gap-4">
       <div class="grid gap-1.5">
-        <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Regime</label>
+        <label class="text-sm font-medium">Regime</label>
         <div
           class="flex h-7 items-center rounded-md border border-input bg-muted/30 px-2 text-xs text-muted-foreground">
           {{ regimeEscolhido() ? rotuloRegime(regimeEscolhido()!) : 'Escolha a turma' }}
@@ -95,7 +94,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
+        <label class="text-sm font-medium"
           for="oferta-aulas">Aulas por semana</label>
         <input hlmInput id="oferta-aulas" type="number" min="1" step="1" [ngModel]="rascunho().aulasSemana"
           name="aulasSemana" (ngModelChange)="atualizar('aulasSemana', $event)" placeholder="Ex.: 2" />
@@ -117,7 +116,7 @@
     }
 
     <div class="grid gap-2">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Salas <span
+      <label class="text-sm font-medium">Salas <span
           class="normal-case text-muted-foreground/70">(opcional)</span></label>
 
       @for (salaId of rascunho().salaIds; track $index) {
@@ -144,7 +143,7 @@
 
     <div class="grid gap-2">
       <div class="flex items-center justify-between">
-        <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">Professor</label>
+        <label class="text-sm font-medium">Professor</label>
         @if (codocencia()) {
         <span class="text-xs" [class.text-destructive]="somaProporcoes() !== 100"
           [class.text-muted-foreground]="somaProporcoes() === 100">
@@ -178,7 +177,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
+      <label class="text-sm font-medium"
         for="oferta-obs">Observações <span class="normal-case text-muted-foreground/70">(opcional)</span></label>
       <input hlmInput id="oferta-obs" [ngModel]="rascunho().observacoes" name="observacoes"
         (ngModelChange)="atualizar('observacoes', $event)" placeholder="Anotações da comissão" />

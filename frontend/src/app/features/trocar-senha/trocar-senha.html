@@ -5,14 +5,9 @@
 
   <div
     class="flex flex-1 items-center justify-center bg-muted p-4"
-    style="background-image: radial-gradient(circle, color-mix(in srgb, var(--muted-foreground) 35%, transparent) 1px, transparent 1px); background-size: 26px 26px;"
   >
     <div class="w-full max-w-sm rounded-lg border border-border bg-card p-6 sm:p-11">
-      <div class="flex items-center gap-2">
-        <img src="logo-alter.svg" alt="" class="size-5 -translate-y-0.75" />
-        <span class="text-[0.7rem] font-extrabold uppercase tracking-widest text-primary">SIGHORA · IFAC</span>
-      </div>
-      <div class="mt-2.5 h-px w-full bg-border"></div>
+      <img src="logo-alter.svg" alt="SIGHORA" class="size-7" />
 
       <h1 class="mt-5 text-xl font-bold text-foreground">Troque sua senha</h1>
       <p class="mt-1 text-sm text-muted-foreground">
@@ -30,7 +25,7 @@
         }
 
         <div class="grid gap-1.5">
-          <label class="text-[0.7rem] font-bold uppercase tracking-wide" for="senha-atual"
+          <label class="text-sm font-medium" for="senha-atual"
             >Senha atual</label
           >
           <input
@@ -46,7 +41,7 @@
         </div>
 
         <div class="grid gap-1.5">
-          <label class="text-[0.7rem] font-bold uppercase tracking-wide" for="nova-senha"
+          <label class="text-sm font-medium" for="nova-senha"
             >Nova senha</label
           >
           <div class="relative">
@@ -87,7 +82,7 @@
         </div>
 
         <div class="grid gap-1.5">
-          <label class="text-[0.7rem] font-bold uppercase tracking-wide" for="confirmacao"
+          <label class="text-sm font-medium" for="confirmacao"
             >Confirmar nova senha</label
           >
           <input

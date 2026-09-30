@@ -10,7 +10,7 @@
 
   @if (vazio()) {
   <p class="text-sm text-sucesso">
-    Todas as ofertas já estão na grade. ✓
+    Todas as ofertas já estão na grade.
   </p>
   }
 
@@ -27,7 +27,7 @@
           {{ item.oferta.disciplina?.nome ?? 'Disciplina sem nome' }}
         </span>
         <span
-          class="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-[0.62rem] font-bold tracking-wide text-primary uppercase"
+          class="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
           [title]="item.oferta.aulasAlocadas + ' de ' + item.oferta.aulasSemana + ' aulas já na grade'">
           faltam {{ item.oferta.aulasRestantes }}
         </span>

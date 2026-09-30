@@ -87,16 +87,10 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideCalendarRange" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="periodo-ano"
-          >Ano</label
-        >
+        <label class="text-sm font-medium" for="periodo-ano">Ano</label>
         <input
           hlmInput
           id="periodo-ano"
@@ -109,11 +103,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="periodo-semestre"
-          >Semestre</label
-        >
+        <label class="text-sm font-medium" for="periodo-semestre">Semestre</label>
         <input
           hlmInput
           id="periodo-semestre"
@@ -130,11 +120,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="periodo-data-inicio"
-          >Data de início</label
-        >
+        <label class="text-sm font-medium" for="periodo-data-inicio">Data de início</label>
         <input
           hlmInput
           id="periodo-data-inicio"
@@ -149,11 +135,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="periodo-data-fim"
-          >Data de fim</label
-        >
+        <label class="text-sm font-medium" for="periodo-data-fim">Data de fim</label>
         <input
           hlmInput
           id="periodo-data-fim"
@@ -169,11 +151,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="periodo-descricao"
-        >Descrição</label
-      >
+      <label class="text-sm font-medium" for="periodo-descricao">Descrição</label>
       <input
         hlmInput
         id="periodo-descricao"
@@ -185,9 +163,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        >Status</label
-      >
+      <label class="text-sm font-medium">Status</label>
       <hlm-select
         [ngModel]="rascunho().status"
         name="status"

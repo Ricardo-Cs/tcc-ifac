@@ -69,13 +69,9 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideBookOpen" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase"
-        >Curso</label
-      >
+      <label class="text-sm font-medium">Curso</label>
       <app-select-busca
         [opcoes]="opcoesCurso()"
         [valor]="rascunho().cursoId"
@@ -87,11 +83,7 @@
 
     <div class="grid gap-4 sm:grid-cols-[1fr_140px]">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="disc-codigo"
-          >Código</label
-        >
+        <label class="text-sm font-medium" for="disc-codigo">Código</label>
         <input
           hlmInput
           id="disc-codigo"
@@ -104,11 +96,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="disc-carga"
-          >Carga (h)</label
-        >
+        <label class="text-sm font-medium" for="disc-carga">Carga (h)</label>
         <input
           hlmInput
           id="disc-carga"
@@ -124,9 +112,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="disc-fase"
+      <label class="text-sm font-medium" for="disc-fase"
         >Fase da matriz <span class="normal-case text-muted-foreground/70">(opcional)</span></label
       >
       <input
@@ -143,11 +129,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="disc-nome"
-        >Nome</label
-      >
+      <label class="text-sm font-medium" for="disc-nome">Nome</label>
       <input
         hlmInput
         id="disc-nome"
@@ -159,9 +141,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        >Tipo de sala exigido</label
-      >
+      <label class="text-sm font-medium">Tipo de sala exigido</label>
       <hlm-select
         [ngModel]="rascunho().tipoSalaRequerido"
         name="tipoSala"

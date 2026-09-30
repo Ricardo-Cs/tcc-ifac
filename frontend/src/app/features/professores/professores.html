@@ -76,15 +76,9 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideUsers" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="prof-nome"
-        >Nome</label
-      >
+      <label class="text-sm font-medium" for="prof-nome">Nome</label>
       <input
         hlmInput
         id="prof-nome"
@@ -97,11 +91,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="prof-identificador"
-          >Identificador</label
-        >
+        <label class="text-sm font-medium" for="prof-identificador">Identificador</label>
         <input
           hlmInput
           id="prof-identificador"
@@ -113,9 +103,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          >Regime (opcional)</label
-        >
+        <label class="text-sm font-medium">Regime (opcional)</label>
         <hlm-select
           [ngModel]="rascunho().grupoRegime"
           name="grupoRegime"
@@ -136,9 +124,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="prof-email"
+        <label class="text-sm font-medium" for="prof-email"
           >E-mail <span class="normal-case text-muted-foreground/70">(opcional)</span></label
         >
         <input
@@ -153,9 +139,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="prof-titulacao"
+        <label class="text-sm font-medium" for="prof-titulacao"
           >Titulação <span class="normal-case text-muted-foreground/70">(opcional)</span></label
         >
         <input
@@ -182,15 +166,9 @@
   (fechar)="fecharImportar()"
   (salvar)="confirmarImportar()"
 >
-  <ng-icon formDialogIcone name="lucideUpload" size="1.15rem" />
-
   <div class="grid gap-4">
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="prof-importar-arquivo"
-        >Arquivo</label
-      >
+      <label class="text-sm font-medium" for="prof-importar-arquivo">Arquivo</label>
       <input
         id="prof-importar-arquivo"
         type="file"

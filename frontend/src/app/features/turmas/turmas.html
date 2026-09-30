@@ -57,13 +57,9 @@
   (fechar)="fecharDialog()"
   (salvar)="salvar()"
 >
-  <ng-icon formDialogIcone name="lucideGraduationCap" size="1.15rem" />
-
   <form class="grid gap-4" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
-      <label class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        >Curso</label
-      >
+      <label class="text-sm font-medium">Curso</label>
       <app-select-busca
         [opcoes]="opcoesCurso()"
         [valor]="rascunho().cursoId"
@@ -74,11 +70,7 @@
     </div>
 
     <div class="grid gap-1.5">
-      <label
-        class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-        for="turma-nome"
-        >Nome</label
-      >
+      <label class="text-sm font-medium" for="turma-nome">Nome</label>
       <input
         hlmInput
         id="turma-nome"
@@ -91,11 +83,7 @@
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="turma-ingresso"
-          >Semestre de ingresso</label
-        >
+        <label class="text-sm font-medium" for="turma-ingresso">Semestre de ingresso</label>
         <input
           hlmInput
           id="turma-ingresso"
@@ -107,9 +95,7 @@
       </div>
 
       <div class="grid gap-1.5">
-        <label
-          class="text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground"
-          for="turma-alunos"
+        <label class="text-sm font-medium" for="turma-alunos"
           >Alunos <span class="normal-case text-muted-foreground/70">(opcional)</span></label
         >
         <input
