@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
-import { DataSource } from 'typeorm';
+import { DataSource, EntityManager } from 'typeorm';
 import {
   AlocacaoAlterada,
   AlocacoesRepository,
@@ -17,13 +17,6 @@ import {
 export class SqlAlocacoesRepository implements AlocacoesRepository {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
-  /**
-   * Uma oferta não passa de `aulas_semana` alocações. Diferente dos conflitos
-   * (estado válido, só sinalizado), aula a mais é erro de operação — aba
-   * desatualizada, clique duplo, dois usuários arrastando a última aula
-   * pendente. O `FOR UPDATE` na oferta serializa as inserções concorrentes da
-   * mesma oferta, então a contagem lida é a que vale no INSERT.
-   */
   async criar(input: CriarAlocacaoInput): Promise<AlocacaoAlterada> {
     return this.dataSource.transaction(async (em) => {
       const [oferta] = await em.query(
@@ -46,6 +39,12 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
           `Esta oferta já tem todas as ${oferta.aulas_semana} aulas semanais alocadas. Recarregue a grade.`,
         );
       }
+
+      await this.recusarMesmaOfertaNoSlot(
+        em,
+        input.ofertaId,
+        input.slotHorarioId,
+      );
 
       const rows = await em.query(
         `INSERT INTO alocacao_aula
@@ -70,6 +69,53 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     id: string,
     input: MoverAlocacaoInput,
   ): Promise<AlocacaoAlterada> {
+    return this.dataSource.transaction(async (em) => {
+      if (input.slotHorarioId !== undefined) {
+        const [alocacao] = await em.query(
+          `SELECT oferta_id FROM alocacao_aula WHERE id = $1`,
+          [id],
+        );
+        if (alocacao) {
+          await em.query(
+            `SELECT 1 FROM oferta_disciplina WHERE id = $1 FOR UPDATE`,
+            [alocacao.oferta_id],
+          );
+          await this.recusarMesmaOfertaNoSlot(
+            em,
+            alocacao.oferta_id,
+            input.slotHorarioId,
+            id,
+          );
+        }
+      }
+      return this.atualizarAlocacao(em, id, input);
+    });
+  }
+
+  private async recusarMesmaOfertaNoSlot(
+    em: EntityManager,
+    ofertaId: string,
+    slotHorarioId: string,
+    ignorarAlocacaoId?: string,
+  ): Promise<void> {
+    const existentes = await em.query(
+      `SELECT 1 FROM alocacao_aula
+        WHERE oferta_id = $1
+          AND slot_horario_id = $2
+          AND id IS DISTINCT FROM $3
+        LIMIT 1`,
+      [ofertaId, slotHorarioId, ignorarAlocacaoId ?? null],
+    );
+    if (existentes.length > 0) {
+      throw new ConflictException('Esta oferta já tem uma aula neste horário.');
+    }
+  }
+
+  private async atualizarAlocacao(
+    em: EntityManager,
+    id: string,
+    input: MoverAlocacaoInput,
+  ): Promise<AlocacaoAlterada> {
     const sets: string[] = [`version = version + 1`];
     const params: unknown[] = [id];
     if (input.slotHorarioId !== undefined) {
@@ -83,7 +129,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     sets.push(`atualizado_em = now()`);
 
     const guarda = this.guardaDeVersao(input.versaoBase, params);
-    const resultado = await this.dataSource.query(
+    const resultado = await em.query(
       `UPDATE alocacao_aula SET ${sets.join(', ')}
         WHERE id = $1${guarda}
        RETURNING id, periodo_letivo_id`,
