@@ -13,14 +13,14 @@ O \ac{sighora} foi desenvolvido inteiramente em TypeScript \cite{typescript2026}
 \hline
 \textbf{Tecnologia} & \textbf{Uso no \ac{sighora}} \\ \hline
 Node.js 24 & Ambiente de execução da \ac{api} \cite{nodejs2026}. \\ \hline
-NestJS 11 & \textit{Framework} da \ac{api}: rotas, validação dos dados de entrada, injeção de dependências e documentação no padrão OpenAPI (RNF08) \cite{nestjs2026}. \\ \hline
+NestJS 11 & \textit{Framework} da \ac{api}: rotas, validação dos dados de entrada, injeção de dependências e documentação no padrão OpenAPI (RNF07) \cite{nestjs2026}. \\ \hline
 TypeORM 1 & Mapeamento entre as classes da camada de infraestrutura e as tabelas do banco \cite{typeorm2026}. \\ \hline
 PostgreSQL 17 & Banco de dados relacional, que oferece o tipo nativo JSONB, usado na cópia da grade publicada (RN23) \cite{postgresql2026}. \\ \hline
 JSON Web Token & Formato do \textit{token} de autenticação (RNF02) \cite{rfc7519}. \\ \hline
 Angular 22 & \textit{Framework} da interface, construída como aplicação de página única \cite{angular2026}. \\ \hline
-Docker & Empacotamento do banco, da \ac{api} e da interface em contêineres, orquestrados pelo Docker Compose (RNF10) \cite{docker2026}. \\ \hline
+Docker & Empacotamento do banco, da \ac{api} e da interface em contêineres, orquestrados pelo Docker Compose (RNF09) \cite{docker2026}. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
-Além dessas, foram usadas bibliotecas de apoio, que não são referenciadas por não definirem a arquitetura: Angular CDK, para arrastar as ofertas do catálogo para a grade (RF19); bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF09); jsPDF, para a exportação da grade em \ac{pdf} (RF29); e Jest e Vitest, para os testes automatizados da \ac{api} e da interface.
+Além dessas, foram usadas bibliotecas de apoio, que não são referenciadas por não definirem a arquitetura: Angular CDK, para arrastar as ofertas do catálogo para a grade (RF19); bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF08); jsPDF, para a exportação da grade em \ac{pdf} (RF29); e Jest e Vitest, para os testes automatizados da \ac{api} e da interface, respectivamente.

@@ -28,8 +28,9 @@
  *  - professor com restrição de horário naquele slot (legal OU pessoal — o
  *    gerador é conservador por padrão; a comissão decide caso a caso se quer
  *    sobrepor uma restrição pessoal manualmente).
- * Sala fica sempre NULA (mesma decisão do arrasto-do-catálogo): não mistura
- * geração com SALA_OCUPADA; a comissão atribui sala depois.
+ * Sala fica sempre NULA, ao contrário do arrasto do catálogo, que usa a sala
+ * prevista da oferta: o gerador não checa sala, e usar a prevista poderia
+ * acender SALA_OCUPADA; a comissão atribui sala depois.
  */
 import { Modalidade, Turno } from '../academico/enums';
 import { ofertasAlocaveis } from './ofertas-alocaveis';

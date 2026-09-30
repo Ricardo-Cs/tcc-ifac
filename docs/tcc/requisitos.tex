@@ -18,7 +18,7 @@ Os requisitos do \ac{sighora} foram organizados em três grupos: requisitos func
 \subsection{Requisitos funcionais}
 \label{sub_cap_requis_func}
 
-Os requisitos funcionais estão agrupados por módulo do sistema. O Quadro~\ref{quadro_rf_cadastros} reúne os módulos de acesso, cadastros e ofertas, que estruturam os dados utilizados na montagem da grade. A matriz de horários do câmpus, que define os turnos, as faixas de horário das aulas e a duração da aula, é cadastrada pelo administrador (RF05) e serve de base às regras RN15 a RN18.
+Os requisitos funcionais estão agrupados por módulo do sistema. O Quadro~\ref{quadro_rf_cadastros} reúne os módulos de acesso, cadastros e ofertas, que estruturam os dados utilizados na montagem da grade. A matriz de horários do câmpus, que define as faixas de horário das aulas de cada turno, é cadastrada pelo Administrador (RF05) e serve de base às regras RN15 a RN18.
 
 \begin{quadro}[H]
 \centering
@@ -31,11 +31,11 @@ Os requisitos funcionais estão agrupados por módulo do sistema. O Quadro~\ref{
 \textbf{ID} & \textbf{Descrição} \\ \hline
 \modulo{Acesso e usuários}
 RF01 & Autenticar o usuário por e-mail e senha e liberar as funcionalidades conforme o seu papel (Administrador, Comissão ou Consulta). \\ \hline
-RF02 & Exigir a troca da senha provisória no primeiro acesso ou após a redefinição pelo administrador. \\ \hline
-RF03 & Gerenciar usuários, com cadastro, edição, remoção, atribuição de papel e redefinição de senha, de forma restrita ao administrador. \\ \hline
+RF02 & Exigir a troca da senha provisória no primeiro acesso ou após a redefinição pelo Administrador. \\ \hline
+RF03 & Gerenciar usuários, com cadastro, edição, remoção, atribuição de papel e redefinição de senha, de forma restrita ao Administrador. \\ \hline
 RF04 & Atualizar os dados de perfil e a senha do próprio usuário. \\ \hline
 \modulo{Cadastros}
-RF05 & Gerenciar a matriz de horários do câmpus, com os turnos, o início e a quantidade de aulas de cada turno, os intervalos e a duração da aula, a partir dos quais o sistema gera as faixas de horário, de forma restrita ao administrador. \\ \hline
+RF05 & Gerenciar a matriz de horários do câmpus, com o início e o fim de cada aula dos turnos, de forma restrita ao Administrador. \\ \hline
 RF06 & Gerenciar períodos letivos (ano, semestre, datas e status) e definir o período corrente. \\ \hline
 RF07 & Gerenciar cursos, com modalidade e turno padrão. \\ \hline
 RF08 & Gerenciar professores, com identificador, grupo de regime de trabalho e ajustes de carga horária. \\ \hline
@@ -47,7 +47,7 @@ RF12 & Gerenciar salas, com tipo e capacidade. \\ \hline
 RF13 & Gerenciar ofertas, vinculando disciplina, turma, período letivo, professores e quantidade de aulas semanais. \\ \hline
 RF14 & Registrar codocência, com a distribuição da proporção da carga da oferta entre os professores. \\ \hline
 RF15 & Sugerir a quantidade de aulas semanais da oferta a partir da carga horária da disciplina e do regime. \\ \hline
-RF16 & Definir as salas previstas para a oferta, utilizando na alocação de novas aulas a sala específica (laboratório, quadra ou auditório) e a sala comum quando for a única prevista. \\ \hline
+RF16 & Definir as salas previstas para a oferta, utilizando na alocação de aulas pelo catálogo a sala específica (laboratório, quadra ou auditório) e a sala comum quando for a única prevista. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -68,11 +68,11 @@ RF17 & Registrar restrições de horário dos professores, com motivo e indicaç
 \modulo{Montagem da grade}
 RF18 & Exibir a grade horária por curso e turma, com o catálogo de ofertas que ainda têm aulas a alocar. \\ \hline
 RF19 & Alocar uma aula arrastando a oferta do catálogo para um dia e horário da grade. \\ \hline
-RF20 & Mover e remover aulas alocadas na grade, recusando a operação quando a aula tiver sido alterada por outra pessoa desde o carregamento. \\ \hline
+RF20 & Mover e remover aulas alocadas na grade, recusando a operação quando a aula tiver sido alterada por outra pessoa desde o carregamento, e remover de uma vez, mediante confirmação, todas as aulas das turmas exibidas. \\ \hline
 RF21 & Definir a sala de cada aula, com indicação das salas já ocupadas no horário. \\ \hline
 RF22 & Gerar um rascunho inicial da grade a partir das aulas pendentes, editável pela comissão. \\ \hline
 \modulo{Conflitos}
-RF23 & Avaliar e exibir os conflitos da grade a cada alteração, com tipo, severidade, descrição e aulas envolvidas. \\ \hline
+RF23 & Avaliar e exibir os conflitos de todo o período letivo a cada alteração da grade, com tipo, severidade, descrição e aulas envolvidas. \\ \hline
 RF24 & Registrar o aceite de um conflito mediante justificativa da comissão. \\ \hline
 \modulo{Acompanhamento}
 RF25 & Exibir a grade de trabalho por professor e por sala. \\ \hline
@@ -80,7 +80,7 @@ RF26 & Exibir a carga horária letiva atual de cada professor no período. \\ \h
 \modulo{Publicação}
 RF27 & Publicar a grade do período e atualizar uma publicação existente. \\ \hline
 RF28 & Disponibilizar a grade publicada para consulta sem autenticação, por turma ou por professor. \\ \hline
-RF29 & Exportar a grade publicada em \ac{pdf}, individualmente ou para todas as turmas ou todos os professores. \\ \hline
+RF29 & Exportar a grade publicada em \ac{pdf}, sem autenticação, individualmente ou para todas as turmas ou todos os professores. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -89,7 +89,7 @@ RF29 & Exportar a grade publicada em \ac{pdf}, individualmente ou para todas as 
 \subsection{Requisitos não funcionais}
 \label{sub_cap_requis_nao_func}
 
-Os requisitos não funcionais, apresentados no Quadro~\ref{quadro_rnf}, tratam da plataforma e da interface (RNF01 e RNF09), da segurança (RNF02 e RNF03), do desempenho e da consistência dos dados (RNF04 a RNF06), da arquitetura e da \ac{api} (RNF07 e RNF08) e da implantação (RNF10).
+Os requisitos não funcionais, apresentados no Quadro~\ref{quadro_rnf}, tratam da plataforma e da interface (RNF01 e RNF08), da segurança (RNF02 e RNF03), da consistência dos dados (RNF04 e RNF05), da arquitetura e da \ac{api} (RNF06 e RNF07) e da implantação (RNF09).
 
 \begin{quadro}[H]
 \centering
@@ -104,12 +104,11 @@ RNF01 & O sistema deve ser uma aplicação web, acessível por navegador, sem in
 RNF02 & O sistema deve proteger as funcionalidades internas por autenticação baseada em \ac{jwt}, sem estado de sessão no servidor. \\ \hline
 RNF03 & O sistema deve armazenar apenas o \textit{hash} das senhas, gerado com bcrypt, e nunca a senha em texto claro. \\ \hline
 RNF04 & O sistema deve derivar os conflitos do estado atual da grade a cada avaliação, sem armazená-los no banco de dados. \\ \hline
-RNF05 & O sistema deve reavaliar os conflitos de um período letivo completo em até um segundo a cada alteração da grade. \\ \hline
-RNF06 & O sistema deve detectar alterações simultâneas na mesma aula por controle de concorrência otimista baseado em versão. \\ \hline
-RNF07 & O sistema deve implementar as regras de negócio em camada de domínio independente de \textit{framework} e de banco de dados, testável de forma isolada. \\ \hline
-RNF08 & O sistema deve validar os dados de entrada da \ac{api} e documentá-la no padrão OpenAPI. \\ \hline
-RNF09 & O sistema deve adaptar a interface a telas de computadores e de dispositivos móveis. \\ \hline
-RNF10 & O sistema deve ser implantado por meio de contêineres Docker. \\ \hline
+RNF05 & O sistema deve detectar alterações simultâneas na mesma aula por controle de concorrência otimista baseado em versão. \\ \hline
+RNF06 & O sistema deve implementar as regras de negócio em camada de domínio independente de \textit{framework} e de banco de dados, testável de forma isolada. \\ \hline
+RNF07 & O sistema deve validar os dados de entrada da \ac{api} e documentá-la no padrão OpenAPI. \\ \hline
+RNF08 & O sistema deve adaptar a interface a telas de computadores e de dispositivos móveis. \\ \hline
+RNF09 & O sistema deve ser implantado por meio de contêineres Docker. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -131,16 +130,16 @@ O Quadro~\ref{quadro_rn_organizacao} apresenta as regras de organização do per
 \begin{tabularx}{\textwidth}{|I|X|}
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
-RN01 & Durante a montagem, nenhuma alocação é impedida por conflito: os conflitos são sinalizados e a decisão cabe à comissão de horários. O único bloqueio decorrente de conflitos é a publicação de grade com conflito forte (RN22). \\ \hline
+RN01 & Durante a montagem, nenhuma alocação é impedida por conflito: os conflitos são sinalizados e a decisão cabe à comissão de horários. O único bloqueio decorrente de conflitos é a publicação de grade com conflito forte (RN22). A alocação só é recusada quando ultrapassa os limites da própria oferta: o número de aulas semanais e uma aula por horário. \\ \hline
 RN02 & Apenas um período letivo pode ser o corrente, e somente nele a grade pode ser editada. \\ \hline
-RN03 & A alteração da matriz de horários é recusada enquanto houver aula alocada ou restrição de professor em faixa de horário afetada pela mudança. \\ \hline
+RN03 & A remoção de uma faixa de horário da matriz é recusada enquanto houver aula alocada ou restrição de professor nela; a alteração do seu início ou fim é permitida, e os conflitos passam a considerar o novo horário. \\ \hline
 RN04 & O regime da oferta é definido pela modalidade do curso: anual para o técnico integrado e semestral para o superior e o subsequente. \\ \hline
 RN05 & Não pode existir mais de uma oferta da mesma disciplina para a mesma turma no mesmo período letivo. \\ \hline
 RN06 & Em ofertas com codocência, as proporções de carga dos professores devem somar 100\%. \\ \hline
-RN07 & A carga horária é contada em horas de 60 minutos, de modo que cada aula corresponde à fração de hora dada pela sua duração na matriz (5/6 de hora na duração padrão, de 50 minutos); a aula é apenas a unidade de alocação na grade. \\ \hline
-RN08 & A sugestão de aulas semanais é dada por $\mathit{CH} \times 60/d \div s$, em que $\mathit{CH}$ é a carga horária da disciplina, $d$ é a duração da aula em minutos e $s$ é o número de semanas (18 no regime semestral e 36 no anual). O resultado é arredondado para o inteiro mais próximo, com o mínimo de uma aula semanal, e é ajustável pela comissão. \\ \hline
-RN09 & Ofertas anuais iniciadas no primeiro semestre devem ser consideradas também na avaliação da grade do segundo semestre do mesmo ano. \\ \hline
-RN10 & A restrição registrada declara a indisponibilidade do professor no horário; a alocação em horário restrito caracteriza conflito, como descrito em RN14. \\ \hline
+RN07 & A carga horária é contada em horas de 60 minutos, de modo que cada aula corresponde à fração de hora dada pela sua duração na matriz (5/6 de hora em uma aula de 50 minutos); a aula é apenas a unidade de alocação na grade. \\ \hline
+RN08 & A sugestão de aulas semanais é dada por $\frac{\mathit{CH} \times 60}{d \times s}$, em que $\mathit{CH}$ é a carga horária da disciplina, $d$ é a duração média, em minutos, das aulas do turno do curso na matriz e $s$ é o número de semanas (18 no regime semestral e 36 no anual). O resultado é arredondado para o inteiro mais próximo, com o mínimo de uma aula semanal, e é ajustável pela comissão. \\ \hline
+RN09 & Ofertas anuais iniciadas no primeiro semestre devem ser consideradas também na avaliação da grade do segundo semestre do mesmo ano, no qual são exibidas sem possibilidade de edição. \\ \hline
+RN10 & A restrição registrada declara a indisponibilidade do professor no horário; a alocação em horário restrito caracteriza conflito, como descrito na RN14. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -180,7 +179,7 @@ Por fim, o Quadro~\ref{quadro_rn_publicacao} trata do aceite de conflitos pela c
 \begin{tabularx}{\textwidth}{|I|X|}
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
-RN19 & Somente conflitos não fortes podem ser aceitos, e todo aceite exige justificativa. \\ \hline
+RN19 & Somente conflitos potenciais podem ser aceitos, e todo aceite exige justificativa. \\ \hline
 RN20 & O aceite é vinculado à identidade do conflito (tipo, ofertas, horários e sala envolvidos) e deixa de valer quando essa situação muda. \\ \hline
 RN21 & Um aceite não cobre um conflito cuja severidade atual seja forte, ainda que tenha sido registrado quando o conflito era potencial. \\ \hline
 RN22 & A publicação da grade exige a ausência de conflitos fortes em todo o período letivo. \\ \hline
