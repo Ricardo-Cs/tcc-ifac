@@ -7,10 +7,12 @@ import {
   Inject,
   NotFoundException,
   Param,
+  ParseUUIDPipe,
   Patch,
   Post,
   Query,
 } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import { AvaliarGradeUseCase } from '@application/grade-horaria/avaliar-grade.use-case';
 import { AlterarAlocacaoUseCase } from '@application/grade-horaria/alterar-alocacao.use-case';
 import { AceitarConflitoUseCase } from '@application/grade-horaria/aceitar-conflito.use-case';
@@ -44,8 +46,11 @@ interface CriarAlocacaoBody {
 interface MoverAlocacaoBody {
   slotHorarioId?: string;
   salaId?: string | null;
-  /** Versão que a interface viu — concorrência otimista (ver AlocacaoAulaEntity). */
   versao?: number;
+}
+
+interface LimparGradeBody {
+  turmaIds?: string[];
 }
 
 interface AceitarConflitoBody {
@@ -54,12 +59,6 @@ interface AceitarConflitoBody {
   justificativa?: string;
 }
 
-/**
- * Endpoints da grade. O laço central do sistema: as rotas de ESCRITA registram a
- * decisão da comissão e devolvem a grade JÁ RECALCULADA — os conflitos que
- * acenderam (ou apagaram) voltam na mesma resposta, sem o cliente precisar
- * refazer um GET. É o feedback de conflito "em tempo real" pelo lado do servidor.
- */
 @Controller()
 export class GradeController {
   constructor(
@@ -72,11 +71,6 @@ export class GradeController {
     private readonly periodos: PeriodosRepository,
   ) {}
 
-  /**
-   * Atalho de demonstração: a grade do período ativo, sem precisar do UUID.
-   * Declarado ANTES de `:periodoId` para o roteador casar a rota estática antes
-   * do parâmetro.
-   */
   @Get('grade/atual')
   async gradeAtual(): Promise<GradeView> {
     return this.gradeDoPeriodo(await this.resolverPeriodoAtivo());
@@ -87,25 +81,12 @@ export class GradeController {
     return this.gradeDoPeriodo(periodoId);
   }
 
-  /**
-   * Consulta pública, sem autenticação: períodos com grade publicada, do mais
-   * recente para o mais antigo. Declarada ANTES de `grade-publica/:codigo` para
-   * o roteador casar a rota estática primeiro.
-   */
   @Publico()
   @Get('grade-publica/periodos')
   async periodosPublicados(): Promise<PeriodoPublicadoResumo[]> {
     return this.periodos.listarPublicados();
   }
 
-  /**
-   * A grade de um período PUBLICADO, sem autenticação — é o link compartilhável.
-   * Devolve o SNAPSHOT gravado no momento em que alguém apertou "Publicar", não a
-   * grade recalculada agora: mudanças na grade depois de publicar só aparecem
-   * aqui quando o período for publicado de novo (ver `PeriodosLetivosService`).
-   * 404 tanto para código inexistente quanto para período ainda não publicado,
-   * para não vazar pela mensagem de erro se a grade existe mas está em rascunho.
-   */
   @Publico()
   @Get('grade-publica/:codigo')
   async gradePublica(@Param('codigo') codigo: string): Promise<GradeView> {
@@ -116,21 +97,11 @@ export class GradeController {
     return snapshot as unknown as GradeView;
   }
 
-  /**
-   * Catálogo do período ativo — as ofertas com aula a alocar. Atalho de
-   * demonstração, gêmeo de `grade/atual`; declarado ANTES da rota paramétrica
-   * para o roteador casar o segmento estático `atual` primeiro.
-   */
   @Get('grade/atual/ofertas-alocaveis')
   async ofertasAlocaveisAtual(): Promise<OfertaAlocavelView[]> {
     return this.ofertasAlocaveisDoPeriodo(await this.resolverPeriodoAtivo());
   }
 
-  /**
-   * As ofertas do período que ainda têm aula a pôr na grade — o catálogo do qual
-   * a interface arrasta uma disciplina para uma célula vazia (o POST /alocacoes
-   * grava a aula nova). Só leitura; não recalcula conflito.
-   */
   @Get('grade/:periodoId/ofertas-alocaveis')
   async ofertasAlocaveis(
     @Param('periodoId') periodoId: string,
@@ -184,7 +155,6 @@ export class GradeController {
     @Param('id') id: string,
     @Query('versao') versao?: string,
   ): Promise<GradeView> {
-    // DELETE não carrega corpo por convenção — a versão vem como query param.
     const { periodoLetivoId } = await this.alterarAlocacao.remover(
       id,
       versao !== undefined ? Number(versao) : undefined,
@@ -192,18 +162,31 @@ export class GradeController {
     return this.gradeDoPeriodo(periodoLetivoId);
   }
 
-  /**
-   * Rascunho inicial: encaixa as ofertas alocáveis do período nos primeiros
-   * slots livres, uma alocação comum por vez (ver `gerarGradeInicial`, no
-   * domínio). Não é geração autoritativa — o resultado é só ponto de partida,
-   * totalmente editável/removível como qualquer alocação manual.
-   */
   @Post('grade/:periodoId/gerar-inicial')
   async gerarInicial(
     @Param('periodoId') periodoId: string,
     @UsuarioAtual() usuario: PayloadToken,
   ): Promise<GradeView> {
     await this.gerarGradeInicial.executar(periodoId, usuario.sub);
+    return this.gradeDoPeriodo(periodoId);
+  }
+
+  @Post('grade/:periodoId/limpar')
+  async limpar(
+    @Param('periodoId', ParseUUIDPipe) periodoId: string,
+    @Body() body: LimparGradeBody,
+  ): Promise<GradeView> {
+    const turmaIds = body?.turmaIds;
+    if (
+      !Array.isArray(turmaIds) ||
+      turmaIds.length === 0 ||
+      !turmaIds.every((id) => typeof id === 'string' && isUUID(id))
+    ) {
+      throw new BadRequestException(
+        'turmaIds deve ser uma lista não vazia de ids de turma.',
+      );
+    }
+    await this.alterarAlocacao.limpar(periodoId, turmaIds);
     return this.gradeDoPeriodo(periodoId);
   }
 

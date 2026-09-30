@@ -1,7 +1,5 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideDoorOpen } from '@ng-icons/lucide';
 import { Sala } from '../../../../core/models/academico.models';
 import { rotuloTipoSala, salasElegiveis } from '../../../../core/salas';
 import { Aula } from '../../../../core/models/grade.models';
@@ -12,8 +10,7 @@ export const SEM_SALA = '__sem-sala__';
 
 @Component({
   selector: 'app-sala-dialog',
-  imports: [FormsModule, NgIcon, FormDialogComponent, SelectBuscaComponent],
-  providers: [provideIcons({ lucideDoorOpen })],
+  imports: [FormsModule, FormDialogComponent, SelectBuscaComponent],
   templateUrl: './sala-dialog.html',
 })
 export class SalaDialogComponent {

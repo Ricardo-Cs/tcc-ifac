@@ -49,6 +49,11 @@ export class AlterarAlocacaoUseCase {
     return this.alocacoes.remover(id, versaoBase);
   }
 
+  async limpar(periodoLetivoId: string, turmaIds: string[]): Promise<number> {
+    await this.periodoEditavel.garantir(periodoLetivoId);
+    return this.alocacoes.limpar(periodoLetivoId, turmaIds);
+  }
+
   private async garantirCorrente(id: string): Promise<void> {
     const periodoId = await this.alocacoes.periodoDaAlocacao(id);
     if (!periodoId) {

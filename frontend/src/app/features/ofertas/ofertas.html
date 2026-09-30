@@ -35,12 +35,19 @@
           <span class="text-xs text-muted-foreground">{{ o.disciplinaCodigo }}</span>
         </div>
       </td>
-      <td class="px-4 py-3 text-muted-foreground">{{ rotuloRegime(o.regime) }}</td>
+      <td class="px-4 py-3 text-muted-foreground">
+        <div class="flex flex-col">
+          <span>{{ rotuloRegime(o.regime) }}</span>
+          @if (herdada(o)) {
+          <span class="text-xs" title="Oferta anual cadastrada no 1º semestre; vale para o ano todo.">de {{ o.periodoCodigo }}</span>
+          }
+        </div>
+      </td>
       <td class="px-4 py-3 text-muted-foreground">{{ o.aulasSemana }}</td>
       <td class="px-4 py-3 text-muted-foreground">{{ resumoSalas(o) }}</td>
       <td class="px-4 py-3 text-muted-foreground">{{ resumoProfessores(o) }}</td>
       <td class="px-4 py-3">
-        @if (editavel()) {
+        @if (editavel() && !herdada(o)) {
         <div class="flex items-center justify-end gap-0.5">
           <button hlmBtn variant="ghost" size="icon-sm" type="button" title="Editar" (click)="editar(o)">
             <ng-icon name="lucidePencil" size="1rem" />

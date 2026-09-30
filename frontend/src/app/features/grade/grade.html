@@ -8,10 +8,12 @@
     [periodo]="periodo.selecionado()"
     [editavel]="periodo.editavel()"
     [gerando]="gerandoInicial()"
+    [podeLimpar]="podeLimpar()"
     (cursoChange)="selecionarCurso($event)"
     (turmaChange)="selecionarTurma($event)"
     (publicar)="pedirPublicacao()"
     (gerarInicial)="gerarInicial()"
+    (limpar)="pedirLimpeza()"
   />
 
   @if (erro()) {
@@ -73,6 +75,20 @@
   (fechar)="fecharSala()"
   (confirmar)="confirmarSala($event)"
 />
+
+<app-confirm-dialog
+  [aberto]="confirmandoLimpeza()"
+  titulo="Limpar grade"
+  rotuloConfirmar="Limpar"
+  rotuloProcessando="Limpando…"
+  [processando]="limpando()"
+  (fechar)="cancelarLimpeza()"
+  (confirmar)="confirmarLimpeza()"
+>
+  Remover todas as aulas de <strong>{{ alvoLimpeza() }}</strong> em
+  <strong>{{ periodo.selecionado()?.codigo }}</strong
+  >? As aulas voltam para o catálogo de ofertas. Esta ação não pode ser desfeita.
+</app-confirm-dialog>
 
 <app-confirm-dialog
   [aberto]="confirmandoPublicacao()"

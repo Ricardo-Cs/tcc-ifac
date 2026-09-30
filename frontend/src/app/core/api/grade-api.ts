@@ -36,6 +36,10 @@ export class GradeApi {
     return this.http.post<Grade>(`${BASE}/grade/${periodoId}/gerar-inicial`, {});
   }
 
+  limpar(periodoId: string, turmaIds: string[]): Observable<Grade> {
+    return this.http.post<Grade>(`${BASE}/grade/${periodoId}/limpar`, { turmaIds });
+  }
+
   criar(ofertaId: string, slotHorarioId: string): Observable<Grade> {
     return this.http.post<Grade>(`${BASE}/alocacoes`, {
       ofertaId,

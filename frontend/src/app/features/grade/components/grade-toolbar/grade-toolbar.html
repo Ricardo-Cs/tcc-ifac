@@ -54,6 +54,18 @@
         size="sm"
         class="gap-1.5"
         type="button"
+        [disabled]="!podeLimpar()"
+        (click)="limpar.emit()"
+      >
+        <ng-icon name="lucideEraser" size="1rem" />
+        Limpar grade
+      </button>
+      <button
+        hlmBtn
+        variant="outline"
+        size="sm"
+        class="gap-1.5"
+        type="button"
         [disabled]="gerando()"
         (click)="gerarInicial.emit()"
       >

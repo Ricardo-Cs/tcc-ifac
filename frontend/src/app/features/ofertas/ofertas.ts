@@ -221,6 +221,10 @@ export class OfertasComponent {
     return juntar(o.cursoSigla, restoAposPrefixo(o.turmaNome, o.cursoSigla));
   }
 
+  herdada(o: Oferta): boolean {
+    return o.periodoLetivoId !== this.periodoState.selecionado()?.id;
+  }
+
   resumoSalas(o: Oferta): string {
     if (o.salas.length === 0) return '—';
     return o.salas.map((s) => s.salaNome).join(', ');

@@ -4,7 +4,8 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { EntityManager, In, Repository } from 'typeorm';
+import { EntityManager, FindOptionsWhere, In, Repository } from 'typeorm';
+import { RegimeOferta } from '@domain/academico/enums';
 import {
   AtualizarOfertaInput,
   CriarOfertaInput,
@@ -39,7 +40,7 @@ export class TypeormOfertasRepository implements OfertasRepository {
 
   async listar(periodoLetivoId?: string): Promise<Oferta[]> {
     const linhas = await this.ofertas.find({
-      where: periodoLetivoId ? { periodoLetivo: { id: periodoLetivoId } } : {},
+      where: periodoLetivoId ? await this.filtroDoPeriodo(periodoLetivoId) : {},
       relations: RELACOES,
     });
     const ids = linhas.map((o) => o.id);
@@ -52,6 +53,25 @@ export class TypeormOfertasRepository implements OfertasRepository {
         toModel(o, porOferta.get(o.id) ?? [], salasPorOferta.get(o.id) ?? []),
       )
       .sort(ordenar);
+  }
+
+  private async filtroDoPeriodo(
+    periodoLetivoId: string,
+  ): Promise<FindOptionsWhere<OfertaDisciplinaEntity>[]> {
+    const doPeriodo = { periodoLetivo: { id: periodoLetivoId } };
+    const [anterior]: { id: string }[] = await this.ofertas.query(
+      `SELECT anterior.id
+         FROM periodo_letivo atual
+         JOIN periodo_letivo anterior
+           ON anterior.ano = atual.ano AND anterior.semestre = 1
+        WHERE atual.id = $1 AND atual.semestre = 2`,
+      [periodoLetivoId],
+    );
+    if (!anterior) return [doPeriodo];
+    return [
+      doPeriodo,
+      { periodoLetivo: { id: anterior.id }, regime: RegimeOferta.ANUAL },
+    ];
   }
 
   async buscarPorId(id: string): Promise<Oferta | null> {

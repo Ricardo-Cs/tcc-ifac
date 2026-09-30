@@ -208,6 +208,19 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     };
   }
 
+  async limpar(periodoLetivoId: string, turmaIds: string[]): Promise<number> {
+    const resultado = await this.dataSource.query(
+      `DELETE FROM alocacao_aula a
+        USING oferta_disciplina o
+        WHERE a.oferta_id = o.id
+          AND a.periodo_letivo_id = $1
+          AND o.turma_id = ANY($2::uuid[])
+       RETURNING a.id`,
+      [periodoLetivoId, turmaIds],
+    );
+    return linhasComRetorno(resultado).length;
+  }
+
   async periodoDaAlocacao(id: string): Promise<string | null> {
     const rows = await this.dataSource.query(
       `SELECT periodo_letivo_id FROM alocacao_aula WHERE id = $1`,

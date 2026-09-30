@@ -101,6 +101,9 @@ export class GradeComponent {
 
   readonly gerandoInicial = signal(false);
 
+  readonly confirmandoLimpeza = signal(false);
+  readonly limpando = signal(false);
+
   readonly cursos = computed<Curso[]>(() => this.grade()?.cursos ?? []);
 
   private readonly cursoAtual = computed<Curso | null>(() => {
@@ -120,6 +123,19 @@ export class GradeComponent {
     return this.turmasDoCurso().find((t) => t.id === id) ?? null;
   });
 
+  private readonly turmaIdsVisiveis = computed<string[]>(() => {
+    const turma = this.turmaSelecionada();
+    if (turma && turma !== this.TODAS) return [turma];
+    return this.turmasDoCurso().map((t) => t.id);
+  });
+
+  readonly alvoLimpeza = computed(() => {
+    const turma = this.turmaAtual();
+    if (turma) return turma.nome;
+    const curso = this.cursoAtual();
+    return curso ? `todas as turmas de ${curso.sigla}` : 'todas as turmas';
+  });
+
   readonly vendoVariasTurmas = computed(() => this.turmaSelecionada() === this.TODAS);
 
   private readonly aulasVisiveis = computed<Aula[]>(() => {
@@ -130,6 +146,10 @@ export class GradeComponent {
     if (!curso) return todas;
     return todas.filter((a) => a.cursoId === curso);
   });
+
+  readonly podeLimpar = computed(
+    () => this.aulasVisiveis().length > 0 && this.turmaIdsVisiveis().length > 0,
+  );
 
   readonly ofertasCatalogo = computed<OfertaAlocavel[]>(() => {
     const todas = this.catalogo();
@@ -362,6 +382,36 @@ export class GradeComponent {
         );
         this.publicando.set(false);
         this.confirmandoPublicacao.set(false);
+      },
+    });
+  }
+
+  pedirLimpeza(): void {
+    this.confirmandoLimpeza.set(true);
+  }
+
+  cancelarLimpeza(): void {
+    this.confirmandoLimpeza.set(false);
+  }
+
+  confirmarLimpeza(): void {
+    const periodoId = this.periodo.selecionado()?.id;
+    const turmaIds = this.turmaIdsVisiveis();
+    if (!periodoId || turmaIds.length === 0) return;
+    const alvo = this.alvoLimpeza();
+    this.limpando.set(true);
+    this.erro.set(null);
+    this.api.limpar(periodoId, turmaIds).subscribe({
+      next: (g) => {
+        this.aplicarGrade(g);
+        this.limpando.set(false);
+        this.confirmandoLimpeza.set(false);
+        this.toast.sucesso('Grade limpa', alvo);
+      },
+      error: (e) => {
+        this.limpando.set(false);
+        this.confirmandoLimpeza.set(false);
+        this.aoFalharEscrita(e);
       },
     });
   }

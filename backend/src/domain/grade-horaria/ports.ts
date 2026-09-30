@@ -51,6 +51,7 @@ export interface AlocacoesRepository {
   remover(id: string, versaoBase?: number): Promise<AlocacaoAlterada>;
   ofertaParaAlocacao(ofertaId: string): Promise<OfertaParaAlocacao | null>;
   periodoDaAlocacao(id: string): Promise<string | null>;
+  limpar(periodoLetivoId: string, turmaIds: string[]): Promise<number>;
 }
 
 export interface PeriodoPublicadoResumo {
