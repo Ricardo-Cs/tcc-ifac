@@ -17,6 +17,7 @@ import { SalaEntity } from '../entities/academico/sala.entity';
 import { SlotHorarioEntity } from '../entities/academico/slot-horario.entity';
 import { TurmaEntity } from '../entities/academico/turma.entity';
 import { OfertaDisciplinaEntity } from '../entities/academico/oferta-disciplina.entity';
+import { OfertaSalaEntity } from '../entities/academico/oferta-sala.entity';
 import { ProfessorOfertaEntity } from '../entities/academico/professor-oferta.entity';
 import { AlocacaoAulaEntity } from '../entities/grade-horaria/alocacao-aula.entity';
 import {
@@ -26,26 +27,6 @@ import {
   TipoSala,
   Turno,
 } from '../entities/academico/enums';
-
-/**
- * Seed do período 2026.2 com TRÊS modalidades ao mesmo tempo — o cenário que dá
- * sentido ao Chronos (superior, integrado e subsequente na mesma comissão).
- *
- * A grade de SI é a REAL do campus, transcrita dos horários publicados: 2º, 4º e
- * 6º períodos correndo juntos à tarde. INFO (manhã) e REDES (noite) seguem
- * plausíveis, gerados por `distribuir`.
- *
- * Como cada modalidade ocupa um turno distinto, elas não colidem entre si. O que
- * colide é dentro de SI: **Flávio Farias aparece na sexta às 15:10 em dois
- * lugares** — ES1 do 2º período e LDS2 do 6º. Não é erro de transcrição: na
- * grade publicada a sexta de LDS2 é do Marlon e a terça é do Flávio, mas o
- * modelo prende o professor à OFERTA, não à aula. Os dois entram como codocentes
- * e o motor devolve um POTENCIAL — exatamente o caso que a comissão resolve
- * internamente e registra como conflito aceito.
- *
- * Idempotente: entidades de referência via get-or-create por chave natural; as
- * alocações do período são reescritas do zero a cada execução.
- */
 
 const ORDEM = (ordem: number, inicio: string, fim: string) => ({
   ordem,
@@ -153,7 +134,6 @@ const PROFESSORES: ProfessorSeed[] = [
     nome: 'Diego Alves',
     grupoRegime: GrupoRegime.G2,
   },
-  // Os que aparecem na grade real de SI (4º e 6º períodos).
   {
     identificador: '10000012',
     nome: 'Marlon Teixeira',
@@ -194,9 +174,6 @@ const PROFESSORES: ProfessorSeed[] = [
     nome: 'Cristiane Nogueira',
     grupoRegime: GrupoRegime.G1,
   },
-  // Professores das OFERTAS SOLTAS (as que nascem no catálogo, sem aula posta).
-  // Sem nenhuma outra alocação de propósito: arrastar a oferta deles para uma
-  // célula não acende PROFESSOR_DUPLICADO, deixando o teste do arraste limpo.
   {
     identificador: '10000020',
     nome: 'Sônia Duarte',
@@ -233,7 +210,6 @@ const SALAS: SalaSeed[] = [
   { nome: 'LAB 5', tipo: TipoSala.LABORATORIO, capacidade: 30 },
   { nome: 'SALA 1', tipo: TipoSala.COMUM, capacidade: 40 },
   { nome: 'SALA 2', tipo: TipoSala.COMUM, capacidade: 40 },
-  // Salas do bloco B — as que a grade de SI usa quando a aula não é de laboratório.
   { nome: 'Sala B-208', tipo: TipoSala.COMUM, capacidade: 40 },
   { nome: 'Sala B-209', tipo: TipoSala.COMUM, capacidade: 40 },
   { nome: 'Sala B-210', tipo: TipoSala.COMUM, capacidade: 40 },
@@ -245,50 +221,25 @@ interface DisciplinaSeed {
   nome: string;
   cargaHoraria: number;
   tipoSala: TipoSala;
-  /**
-   * Identificadores dos professores da oferta. Mais de um = codocência — e é ela que faz
-   * o motor rebaixar `PROFESSOR_DUPLICADO` de FORTE para POTENCIAL, porque a
-   * comissão pode resolver internamente quem entra em cada aula.
-   */
   professores: string[];
-  /** Sala padrão da disciplina (usada pelo gerador de grade). */
   sala: string;
-  /** Tamanhos dos blocos semanais (ex.: [2,2] = duas geminadas). Usado só
-   *  quando o curso não traz uma grade explícita. */
   blocos?: number[];
-  /**
-   * Carga semanal EXPLÍCITA da oferta, em nº de aulas. Quando presente, sobrepõe
-   * a contagem derivada da grade. Serve para semear OFERTAS SOLTAS: uma
-   * disciplina sem grade nem blocos fica com zero alocações e `aulasSemana` aqui
-   * — a oferta nasce inteira no catálogo de "a alocar", para testar o arraste do
-   * catálogo para uma célula vazia (criar aula).
-   */
   aulasSemana?: number;
 }
 
-// Uma disciplina ocupando um bloco contíguo de ordens num dia. Blocos com mais
-// de uma ordem viram aulas geminadas (mesmo grupoBloco).
 interface BlocoGrade {
-  disciplina: string; // codigo
-  dia: number; // 1=Segunda … 5=Sexta
+  disciplina: string;
+  dia: number;
   ordens: number[];
   sala: string;
 }
 
-/**
- * Uma turma é o que de fato TEM uma grade. Um curso roda várias ao mesmo tempo
- * — SI tem 2º, 4º e 6º períodos simultâneos, todos à tarde — e é entre elas que
- * moram os conflitos que interessam: o professor que dá aula em duas, o
- * laboratório disputado.
- */
 interface TurmaSeed {
   nome: string;
   semestreEntrada: string;
   quantidadeAlunos: number;
-  /** Período (fase) do curso que esta turma cursa em 2026.2. */
   periodoCurso: number;
   disciplinas: DisciplinaSeed[];
-  /** Grade fixa (célula a célula). Se ausente, é gerada por `distribuir`. */
   grade?: BlocoGrade[];
 }
 
@@ -301,12 +252,6 @@ interface CursoSeed {
   turmas: TurmaSeed[];
 }
 
-/**
- * Distribui as disciplinas nas células livres do turno, dia a dia, sem colisão:
- * caminha SEG→SEX preenchendo as ordens em sequência e pulando para o próximo
- * dia quando o bloco não cabe no que resta. Determinístico — a mesma entrada
- * gera sempre a mesma grade limpa.
- */
 function distribuir(
   disciplinas: DisciplinaSeed[],
   ordens: { ordem: number }[],
@@ -343,8 +288,6 @@ function distribuir(
 }
 
 const CURSOS: CursoSeed[] = [
-  // ── Superior — tarde. As TRÊS grades reais de SI em 2026.2, transcritas dos
-  //    horários publicados pelo campus: 2º, 4º e 6º períodos correndo juntos.
   {
     sigla: 'SI',
     nome: 'Sistemas para Internet',
@@ -406,7 +349,6 @@ const CURSOS: CursoSeed[] = [
             professores: ['10000005'],
             sala: 'LAB 5',
           },
-          // Oferta SOLTA (catálogo "a alocar") — não entra na `grade` abaixo.
           {
             codigo: 'OPT',
             nome: 'Optativa: Tópicos em Programação',
@@ -515,9 +457,6 @@ const CURSOS: CursoSeed[] = [
             professores: ['10000018'],
             sala: 'LAB 5',
           },
-          // Terça é do Flávio, sexta é do Marlon. O modelo prende o professor à
-          // OFERTA, não à aula, então os dois entram como codocentes — e é isso
-          // que rebaixa para POTENCIAL o choque de sexta com ES1 do 2º período.
           {
             codigo: 'LDS2',
             nome: 'Laboratório de Desenvolvimento de Software II',
@@ -559,15 +498,12 @@ const CURSOS: CursoSeed[] = [
           { disciplina: 'DDM2', dia: 3, ordens: [4, 5], sala: 'LAB 5' },
           { disciplina: 'LIB', dia: 4, ordens: [1, 2, 3], sala: 'Sala B-210' },
           { disciplina: 'GTI', dia: 4, ordens: [4, 5], sala: 'Sala B-210' },
-          // Na grade publicada esta aula ocupa LAB 3 E LAB 4 (a turma se divide);
-          // o modelo tem uma sala por alocação, então fica registrada em LAB 3.
           { disciplina: 'LDS2', dia: 5, ordens: [1, 2, 3], sala: 'LAB 3' },
         ],
       },
     ],
   },
 
-  // ── Técnico integrado ao médio — manhã ─────────────────────────────────────
   {
     sigla: 'INFO',
     nome: 'Técnico em Informática (Integrado)',
@@ -658,7 +594,6 @@ const CURSOS: CursoSeed[] = [
     ],
   },
 
-  // ── Técnico subsequente — noite ────────────────────────────────────────────
   {
     sigla: 'REDES',
     nome: 'Técnico em Redes de Computadores (Subsequente)',
@@ -717,7 +652,6 @@ const CURSOS: CursoSeed[] = [
             sala: 'SALA 2',
             blocos: [1, 1],
           },
-          // Oferta SOLTA (catálogo "a alocar") — sem blocos, fica fora da grade gerada.
           {
             codigo: 'ING',
             nome: 'Inglês Técnico',
@@ -747,7 +681,6 @@ async function getOrCreate<T extends ObjectLiteral>(
 
 export async function seedGrade2026(dataSource: DataSource): Promise<void> {
   await dataSource.transaction(async (manager) => {
-    // 1. Usuário responsável pelas alocações (criadoPor).
     const admin = await getOrCreate(
       manager,
       UsuarioEntity,
@@ -761,7 +694,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
       },
     );
 
-    // 2. Período letivo 2026.2 (ativo).
     const periodo = await getOrCreate(
       manager,
       PeriodoLetivoEntity,
@@ -777,7 +709,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
       },
     );
 
-    // 3. Professores (globais).
     const professoresPorIdentificador = new Map<string, ProfessorEntity>();
     for (const p of PROFESSORES) {
       const prof = await getOrCreate(
@@ -794,7 +725,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
       professoresPorIdentificador.set(p.identificador, prof);
     }
 
-    // 4. Salas (globais).
     const salasPorNome = new Map<string, SalaEntity>();
     for (const s of SALAS) {
       const sala = await getOrCreate(
@@ -806,8 +736,7 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
       salasPorNome.set(s.nome, sala);
     }
 
-    // 5. Slots de horário: manhã, tarde e noite × Segunda a Sexta.
-    const slotsPorChave = new Map<string, SlotHorarioEntity>(); // "dia-turno-ordem"
+    const slotsPorChave = new Map<string, SlotHorarioEntity>();
     for (const dia of DIAS) {
       for (const t of TURNOS) {
         for (const o of t.ordens) {
@@ -830,7 +759,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
       }
     }
 
-    // 6. Alocações do período: reescreve do zero (a tabela não tem chave natural).
     const alocacaoRepo = manager.getRepository(AlocacaoAulaEntity);
     await alocacaoRepo.delete({ periodoLetivo: { id: periodo.id } });
 
@@ -840,7 +768,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
     let totalTurmas = 0;
 
     for (const c of CURSOS) {
-      // 6a. Curso.
       const curso = await getOrCreate(
         manager,
         CursoEntity,
@@ -854,8 +781,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
         },
       );
 
-      // Uma passada por turma: cada uma tem sua grade, e é entre elas que os
-      // conflitos do mesmo curso aparecem.
       for (const t of c.turmas) {
         const turma = await getOrCreate(
           manager,
@@ -871,7 +796,6 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
         );
         totalTurmas++;
 
-        // 6b. Disciplinas da matriz do curso, na fase que esta turma cursa.
         const disciplinasPorCodigo = new Map<string, DisciplinaEntity>();
         for (const d of t.disciplinas) {
           const disc = await getOrCreate(
@@ -891,12 +815,9 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
         }
         totalDisciplinas += t.disciplinas.length;
 
-        // 6c. Grade: explícita ou gerada.
         const ordens = ORDENS_POR_TURNO.get(c.turno)!;
         const grade = t.grade ?? distribuir(t.disciplinas, ordens);
 
-        // 6d. Ofertas (turma+disciplina+período) + vínculo com os professores.
-        //     aulasSemana derivada da contagem de slots na grade.
         const aulasPorDisciplina = new Map<string, number>();
         for (const b of grade) {
           aulasPorDisciplina.set(
@@ -921,16 +842,30 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
               disciplina: disc,
               periodoLetivo: periodo,
               regime: c.regime,
-              // Oferta solta (sem grade) usa a carga explícita; as demais derivam
-              // da contagem de slots na grade.
               aulasSemana:
                 d.aulasSemana ?? aulasPorDisciplina.get(d.codigo) ?? 0,
             },
           );
           ofertasPorDisciplina.set(d.codigo, oferta);
 
-          // Codocência divide a carga em partes iguais — a proporção não é usada
-          // pelo motor hoje, mas a linha precisa existir para cada professor.
+          const nomesSalas = [
+            ...new Set([
+              d.sala,
+              ...grade
+                .filter((b) => b.disciplina === d.codigo)
+                .map((b) => b.sala),
+            ]),
+          ];
+          for (const [ordem, nome] of nomesSalas.entries()) {
+            const sala = salasPorNome.get(nome)!;
+            await getOrCreate(
+              manager,
+              OfertaSalaEntity,
+              { oferta: { id: oferta.id }, sala: { id: sala.id } } as never,
+              { oferta, sala, ordem },
+            );
+          }
+
           const proporcaoCarga = Math.round(100 / d.professores.length);
           for (const identificador of d.professores) {
             const professor = professoresPorIdentificador.get(identificador)!;
@@ -946,11 +881,9 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
           }
         }
 
-        // 6e. Alocações de aula.
         for (const b of grade) {
           const oferta = ofertasPorDisciplina.get(b.disciplina)!;
           const sala = salasPorNome.get(b.sala)!;
-          // Bloco com mais de uma ordem => aula geminada (mesmo grupoBloco).
           const grupoBloco = b.ordens.length > 1 ? randomUUID() : null;
           for (const ordem of b.ordens) {
             const slot = slotsPorChave.get(`${b.dia}-${c.turno}-${ordem}`)!;
