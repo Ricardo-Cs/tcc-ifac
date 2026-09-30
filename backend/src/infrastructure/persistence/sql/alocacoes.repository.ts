@@ -6,6 +6,10 @@ import {
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, EntityManager } from 'typeorm';
 import {
+  garantirHorarioLivreNaOferta,
+  garantirVagaNaOferta,
+} from '@domain/grade-horaria/limites-da-oferta';
+import {
   AlocacaoAlterada,
   AlocacoesRepository,
   CriarAlocacaoInput,
@@ -34,11 +38,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
         `SELECT count(*)::int AS total FROM alocacao_aula WHERE oferta_id = $1`,
         [input.ofertaId],
       );
-      if (total >= oferta.aulas_semana) {
-        throw new ConflictException(
-          `Esta oferta já tem todas as ${oferta.aulas_semana} aulas semanais alocadas. Recarregue a grade.`,
-        );
-      }
+      garantirVagaNaOferta(Number(total), Number(oferta.aulas_semana));
 
       await this.recusarMesmaOfertaNoSlot(
         em,
@@ -106,9 +106,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
         LIMIT 1`,
       [ofertaId, slotHorarioId, ignorarAlocacaoId ?? null],
     );
-    if (existentes.length > 0) {
-      throw new ConflictException('Esta oferta já tem uma aula neste horário.');
-    }
+    garantirHorarioLivreNaOferta(existentes.length > 0);
   }
 
   private async atualizarAlocacao(

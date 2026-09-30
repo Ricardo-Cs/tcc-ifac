@@ -8,7 +8,7 @@
  * falta > 0 — as já completas (ou excedidas) não têm o que oferecer.
  *
  * Conta LINHAS de alocação, não slots distintos — mesma contagem com que a API
- * recusa alocação além de `aulasSemana` (ver `SqlAlocacoesRepository.criar`).
+ * recusa alocação além de `aulasSemana` (ver `limites-da-oferta.ts`).
  * Uma oferta com excesso (ex.: `aulasSemana` reduzido depois de alocada) dá
  * falta negativa e sai do catálogo, que só lista o que ainda cabe.
  */

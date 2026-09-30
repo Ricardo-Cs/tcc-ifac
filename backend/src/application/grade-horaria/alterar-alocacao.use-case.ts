@@ -1,4 +1,10 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { LimiteDaOfertaError } from '@domain/grade-horaria/limites-da-oferta';
 import {
   ALOCACOES_REPOSITORY,
   AlocacaoAlterada,
@@ -33,7 +39,9 @@ export class AlterarAlocacaoUseCase {
     const salaId =
       comando.salaId === undefined ? oferta.salaPadraoId : comando.salaId;
 
-    return this.alocacoes.criar({ ...comando, salaId, criadoPorId });
+    return traduzirLimite(() =>
+      this.alocacoes.criar({ ...comando, salaId, criadoPorId }),
+    );
   }
 
   async mover(
@@ -41,7 +49,7 @@ export class AlterarAlocacaoUseCase {
     input: MoverAlocacaoInput,
   ): Promise<AlocacaoAlterada> {
     await this.garantirCorrente(id);
-    return this.alocacoes.mover(id, input);
+    return traduzirLimite(() => this.alocacoes.mover(id, input));
   }
 
   async remover(id: string, versaoBase?: number): Promise<AlocacaoAlterada> {
@@ -60,5 +68,17 @@ export class AlterarAlocacaoUseCase {
       throw new NotFoundException(`Alocação ${id} não encontrada.`);
     }
     await this.periodoEditavel.garantir(periodoId);
+  }
+}
+
+/** Traduz a recusa por limite da oferta (RN01) para `409 Conflict`. */
+async function traduzirLimite<T>(escrita: () => Promise<T>): Promise<T> {
+  try {
+    return await escrita();
+  } catch (erro) {
+    if (erro instanceof LimiteDaOfertaError) {
+      throw new ConflictException(erro.message);
+    }
+    throw erro;
   }
 }

@@ -1,4 +1,5 @@
-import { ConflictException, Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { LimiteDaOfertaError } from '@domain/grade-horaria/limites-da-oferta';
 import {
   ALOCACOES_REPOSITORY,
   GERADOR_GRADE_INICIAL,
@@ -54,7 +55,7 @@ export class GerarGradeInicialUseCase {
       } catch (e) {
         // Alguém completou a oferta entre a leitura do snapshot e esta
         // gravação: a proposta ficou obsoleta, então só a pula.
-        if (e instanceof ConflictException) continue;
+        if (e instanceof LimiteDaOfertaError) continue;
         throw e;
       }
     }
