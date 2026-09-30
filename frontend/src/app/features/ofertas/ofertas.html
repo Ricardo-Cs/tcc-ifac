@@ -118,7 +118,7 @@
     @if (sugestao(); as s) {
     <div class="-mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
       <span>
-        {{ numero(cargaHorariaEscolhida() ?? 0) }}h × 6/5 = {{ numero(s.aulasNoPeriodo) }} aulas ÷
+        {{ numero(cargaHorariaEscolhida() ?? 0) }}h × 60/{{ numero(s.minutosPorAula) }} = {{ numero(s.aulasNoPeriodo) }} aulas ÷
         {{ s.semanas }} semanas = <strong>{{ numero(s.exato) }}</strong> por semana
       </span>
       @if (divergeDaSugestao()) {

@@ -73,7 +73,7 @@ export const routes: Routes = [
       {
         path: 'horarios',
         component: HorariosComponent,
-        canActivate: [escritaGuard],
+        canActivate: [adminGuard],
         data: { titulo: 'Horário de funcionamento' },
       },
       {

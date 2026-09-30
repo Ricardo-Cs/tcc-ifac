@@ -1,4 +1,3 @@
-export const MINUTOS_POR_AULA = 50;
 export const MINUTOS_POR_HORA = 60;
 export const MINUTOS_POR_DIA = 24 * MINUTOS_POR_HORA;
 
@@ -7,12 +6,11 @@ export function emMinutos(hora: string): number {
   return Number(h) * MINUTOS_POR_HORA + Number(m);
 }
 
-export function aulasParaHoras(aulas: number): number {
-  return (aulas * MINUTOS_POR_AULA) / MINUTOS_POR_HORA;
-}
-
-export function horasParaAulas(horas: number): number {
-  return (horas * MINUTOS_POR_HORA) / MINUTOS_POR_AULA;
+export function duracaoEmMinutos(aula: {
+  horaInicio: string;
+  horaFim: string;
+}): number {
+  return emMinutos(aula.horaFim) - emMinutos(aula.horaInicio);
 }
 
 export function formatarDuracao(minutos: number): string {

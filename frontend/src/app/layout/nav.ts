@@ -28,7 +28,7 @@ export const NAV: readonly GrupoNav[] = [
         rota: '/horarios',
         rotulo: 'Horário de funcionamento',
         icone: 'lucideClock',
-        papeis: ESCRITA,
+        papeis: ['ADMIN'],
       },
       { rota: '/cursos', rotulo: 'Cursos', icone: 'lucideSchool', papeis: ESCRITA },
       { rota: '/disciplinas', rotulo: 'Disciplinas', icone: 'lucideBookOpen', papeis: ESCRITA },

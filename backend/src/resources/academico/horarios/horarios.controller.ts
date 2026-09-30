@@ -15,7 +15,9 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { HorariosService } from '@application/academico/horarios.service';
+import { PapelUsuario } from '@domain/comum/enums';
 import { Turno } from '@domain/academico/enums';
+import { Papeis } from '@resources/auth/papeis.decorator';
 import { HorarioTurnoResponseDto, SubstituirTurnoDto } from './horarios.dto';
 
 @ApiTags('horarios')
@@ -34,6 +36,7 @@ export class HorariosController {
   }
 
   @Put(':turno')
+  @Papeis(PapelUsuario.ADMIN)
   @ApiOperation({
     summary:
       'Substitui as aulas de um turno, aplicando os horários a todos os dias.',

@@ -6,10 +6,13 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { AcademicoApi } from '../../core/api/academico-api';
+import { HorariosApi } from '../../core/api/horarios-api';
 import { mensagemErro } from '../../core/api/erro-http';
 import {
   CriarOferta,
+  Curso,
   Disciplina,
+  HorarioTurno,
   Oferta,
   Professor,
   RegimeOferta,
@@ -24,7 +27,12 @@ import { FormDialogComponent } from '../../shared/form-dialog/form-dialog';
 import { ColunaListagem, FiltroListagem, ListagemComponent } from '../../shared/listagem/listagem';
 import { ListagemLinhaDirective } from '../../shared/listagem/listagem-linha';
 import { OpcaoBusca, SelectBuscaComponent } from '../../shared/select-busca/select-busca';
-import { SugestaoAulasSemana, regimeDaModalidade, sugerirAulasSemana } from './carga';
+import {
+  SugestaoAulasSemana,
+  minutosPorAulaDoTurno,
+  regimeDaModalidade,
+  sugerirAulasSemana,
+} from './carga';
 
 const REGIMES = [
   { valor: 'SEMESTRAL', rotulo: 'Semestral' },
@@ -112,6 +120,7 @@ const rascunhoVazio = (): RascunhoOferta => ({
 })
 export class OfertasComponent {
   private readonly api = inject(AcademicoApi);
+  private readonly horariosApi = inject(HorariosApi);
   private readonly toast = inject(ToastService);
   readonly periodoState = inject(PeriodoState);
 
@@ -120,6 +129,8 @@ export class OfertasComponent {
   readonly disciplinas = signal<Disciplina[]>([]);
   readonly professores = signal<Professor[]>([]);
   readonly salas = signal<Sala[]>([]);
+  readonly cursos = signal<Curso[]>([]);
+  readonly horarios = signal<HorarioTurno[]>([]);
   readonly salvando = signal(false);
 
   readonly editavel = this.periodoState.editavel;
@@ -184,6 +195,14 @@ export class OfertasComponent {
     this.api.listarSalas().subscribe({
       next: (s) => this.salas.set(s),
       error: () => this.salas.set([]),
+    });
+    this.api.listarCursos().subscribe({
+      next: (c) => this.cursos.set(c),
+      error: () => this.cursos.set([]),
+    });
+    this.horariosApi.listar().subscribe({
+      next: (h) => this.horarios.set(h),
+      error: () => this.horarios.set([]),
     });
   }
 
@@ -329,8 +348,17 @@ export class OfertasComponent {
     }));
   }
 
+  private minutosPorAulaDa(turma: Turma | null | undefined): number | null {
+    const turno = this.cursos().find((c) => c.id === turma?.cursoId)?.turnoPadrao;
+    return minutosPorAulaDoTurno(this.horarios(), turno);
+  }
+
   readonly sugestao = computed<SugestaoAulasSemana | null>(() =>
-    sugerirAulasSemana(this.cargaHorariaEscolhida(), this.regimeEscolhido() ?? ''),
+    sugerirAulasSemana(
+      this.cargaHorariaEscolhida(),
+      this.regimeEscolhido() ?? '',
+      this.minutosPorAulaDa(this.turmaEscolhida()),
+    ),
   );
 
   readonly divergeDaSugestao = computed(() => {
@@ -377,6 +405,7 @@ export class OfertasComponent {
         const sugestao = sugerirAulasSemana(
           this.disciplinas().find((d) => d.id === proximo.disciplinaId)?.cargaHoraria ?? null,
           regime,
+          this.minutosPorAulaDa(turma),
         );
         if (sugestao && !this.aulasSemanaEditado()) {
           proximo.aulasSemana = sugestao.aulasSemana;

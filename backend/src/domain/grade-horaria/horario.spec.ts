@@ -1,9 +1,4 @@
-import {
-  aulasParaHoras,
-  emMinutos,
-  formatarDuracao,
-  horasParaAulas,
-} from './horario';
+import { duracaoEmMinutos, emMinutos, formatarDuracao } from './horario';
 
 describe('horario', () => {
   it('converte "HH:MM:SS" em minutos desde a meia-noite', () => {
@@ -12,15 +7,13 @@ describe('horario', () => {
     expect(emMinutos('00:00:00')).toBe(0);
   });
 
-  it('converte aulas de 50 minutos em horas de relógio', () => {
-    expect(aulasParaHoras(18)).toBe(15);
-    expect(aulasParaHoras(9)).toBe(7.5);
-    expect(aulasParaHoras(10)).toBeCloseTo(8.3333, 3);
-  });
-
-  it('converte horas de relógio em aulas de 50 minutos', () => {
-    expect(horasParaAulas(15)).toBe(18);
-    expect(horasParaAulas(10)).toBe(12);
+  it('calcula a duração da aula pelo início e fim na matriz', () => {
+    expect(
+      duracaoEmMinutos({ horaInicio: '07:30:00', horaFim: '08:20:00' }),
+    ).toBe(50);
+    expect(
+      duracaoEmMinutos({ horaInicio: '19:00:00', horaFim: '19:45:00' }),
+    ).toBe(45);
   });
 
   it('formata a duração em horas e minutos', () => {

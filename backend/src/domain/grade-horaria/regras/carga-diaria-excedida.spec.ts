@@ -22,7 +22,7 @@ function somarMinutos(hora: string, minutos: number): string {
   return `${hh}:${mm}:00`;
 }
 
-function slotsDoDia(): SlotSnapshot[] {
+function slotsDoDia(minutosPorAula = 50): SlotSnapshot[] {
   const monta = (inicios: string[], turno: Turno, prefixo: string) =>
     inicios.map((inicio, i) =>
       slot({
@@ -31,7 +31,7 @@ function slotsDoDia(): SlotSnapshot[] {
         turno,
         ordem: i + 1,
         horaInicio: `${inicio}:00`,
-        horaFim: somarMinutos(inicio, 50),
+        horaFim: somarMinutos(inicio, minutosPorAula),
       }),
     );
   return [...monta(MANHA, Turno.MANHA, 'm'), ...monta(TARDE, Turno.TARDE, 't')];
@@ -40,6 +40,7 @@ function slotsDoDia(): SlotSnapshot[] {
 function snapshotCom(
   slotIds: string[],
   participacoes?: ParticipacaoProfessor[],
+  minutosPorAula?: number,
 ) {
   return montarSnapshot({
     professores: [
@@ -47,7 +48,7 @@ function snapshotCom(
       professor({ id: 'p2' }),
     ],
     turmas: [turma({ id: 't1' })],
-    slots: slotsDoDia(),
+    slots: slotsDoDia(minutosPorAula),
     ofertas: [
       oferta({
         id: 'o1',
@@ -82,6 +83,10 @@ describe('RegraCargaDiariaExcedida', () => {
     expect(conflitos[0].severidade).toBe(SeveridadeConflito.FORTE);
     expect(conflitos[0].mensagem).toContain('10 aulas');
     expect(conflitos[0].mensagem).toContain('8h20');
+  });
+
+  it('usa a duração das aulas na matriz: 10 aulas de 45min (7h30) não acendem', () => {
+    expect(regra.avaliar(snapshotCom(dezSlots, undefined, 45))).toEqual([]);
   });
 
   it('rebaixa para POTENCIAL quando a oferta tem codocência', () => {
