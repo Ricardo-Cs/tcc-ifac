@@ -8,18 +8,18 @@
 \small
 \renewcommand{\arraystretch}{1.25}
 \caption{Especificação do caso de uso UC14 -- Montar a grade horária.}
-\label{quadro_uc13}
+\label{quadro_uc14}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{2.8cm}|X|}
 \hline
 \textbf{Ator} & Comissão. \\ \hline
 \textbf{Pré-condição} & O período letivo selecionado é o corrente (RN02). \\ \hline
 \textbf{Fluxo principal} &
-1. A Comissão seleciona a turma.\newline
-2. O sistema exibe a grade da turma e o catálogo de ofertas com aulas pendentes (RF18).\newline
+1. A Comissão seleciona o curso e uma de suas turmas, ou todas.\newline
+2. O sistema exibe a grade das turmas selecionadas e o catálogo de ofertas com aulas pendentes (RF18).\newline
 3. A Comissão arrasta uma oferta do catálogo para um dia e horário (RF19).\newline
 4. O sistema grava a aula com a sala prevista na oferta, quando houver (RF16), reavalia os conflitos do período e exibe os que houver, sem impedir a alocação (RF23, RN01).\newline
 5. A Comissão pode trocar a sala da aula, com as salas ocupadas no horário sinalizadas (RF21).\newline
-6. Os passos 3 a 5 se repetem até que a Comissão encerre a montagem da turma. \\ \hline
+6. Os passos 3 a 5 se repetem até que a Comissão encerre a montagem. \\ \hline
 \textbf{Fluxos alternativos} &
 \textbf{A1 -- Mover aula (passo 3).} A Comissão arrasta uma aula já alocada para outro horário; a aula mantém a sala atual e o sistema reavalia os conflitos (RF20).\newline
 \textbf{A2 -- Remover aula (passo 3).} A Comissão remove uma aula alocada, que volta ao catálogo, e o sistema reavalia os conflitos (RF20).\newline

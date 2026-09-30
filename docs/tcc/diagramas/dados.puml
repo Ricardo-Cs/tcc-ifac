@@ -1,0 +1,72 @@
+@startuml dados
+' Modelo de dados reduzido: núcleo do planejamento (Seção 3.7.4)
+' Renderizar: plantuml -tpdf dados.puml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Times
+skinparam defaultFontSize 13
+hide circle
+skinparam linetype ortho
+left to right direction
+
+entity periodo_letivo {
+  * id
+  --
+  ano
+  semestre
+  status
+  grade_publicada (json)
+}
+
+entity oferta_disciplina {
+  * id
+  --
+  turma_id (FK)
+  disciplina_id (FK)
+  periodo_letivo_id (FK)
+  regime
+  aulas_semana
+}
+
+entity professor_oferta {
+  * id
+  --
+  professor_id (FK)
+  oferta_id (FK)
+  proporcao_carga
+}
+
+entity slot_horario {
+  * id
+  --
+  dia_semana
+  turno
+  ordem
+  hora_inicio
+  hora_fim
+}
+
+entity alocacao_aula {
+  * id
+  --
+  oferta_id (FK)
+  slot_horario_id (FK)
+  sala_id (FK, opcional)
+  periodo_letivo_id (FK)
+  version
+}
+
+entity conflito_aceito {
+  * id
+  --
+  chave (única)
+  alocacao_id (FK)
+  justificativa
+}
+
+periodo_letivo    ||--o{ oferta_disciplina
+oferta_disciplina ||--o{ professor_oferta
+oferta_disciplina ||--o{ alocacao_aula
+slot_horario      ||--o{ alocacao_aula
+alocacao_aula     ||--o{ conflito_aceito
+@enduml

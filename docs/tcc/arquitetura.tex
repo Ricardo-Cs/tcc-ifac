@@ -23,9 +23,9 @@ Diferentemente desse modelo, em que o domínio usa os serviços da infraestrutur
 \subsection{Avaliação de conflitos}
 \label{sub_cap_arquitetura_conflitos}
 
-A avaliação de conflitos é a parte central do domínio. A cada alteração da grade, o sistema carrega o estado do período letivo em uma estrutura em memória, indexada por horário, professor, turma e sala, e a submete a oito regras: professor em duas aulas, turma em duas aulas, sala ocupada, restrição violada, interjornada, intrajornada, três turnos no dia e carga diária excedida. Cada regra é uma função que recebe esse estado e devolve os conflitos encontrados, já com a severidade. Por fim, são retirados da lista os conflitos que a comissão aceitou.
+A avaliação de conflitos é a parte central do domínio. A cada alteração da grade, o sistema carrega o estado do período letivo em uma estrutura em memória, indexada por horário, professor, turma e sala, e a submete a oito regras: professor em duas aulas, turma em duas aulas, sala ocupada, restrição violada, interjornada, intrajornada, três turnos no dia e carga diária excedida. No 2º semestre, esse estado inclui também as aulas das ofertas anuais do 1º (RN09). Cada regra é uma função que recebe esse estado e devolve os conflitos encontrados, já com a severidade. Por fim, são retirados da lista os conflitos potenciais que foram aceitos (RN21).
 
-Os conflitos não são gravados no banco: são sempre calculados a partir da grade atual (RNF04). Para que um aceite continue valendo entre uma avaliação e outra, cada conflito recebe uma chave formada por tipo, ofertas, horários e sala envolvidos. O aceite fica ligado a essa chave e deixa de valer quando a situação muda (RN20).
+Os conflitos não são gravados no banco: são sempre calculados a partir da grade atual (RNF04). Para que um aceite continue valendo entre uma avaliação e outra, cada conflito recebe uma chave formada por tipo, ofertas e horários envolvidos e pela sala, quando o conflito é de sala. O aceite fica ligado a essa chave e deixa de valer quando a situação muda (RN20).
 
 % ------------------------------------------------------------
 
@@ -36,17 +36,27 @@ O \ac{sighora} oferece um gerador de rascunho inicial (UC15, RF22), que dá à c
 
 O gerador considera apenas as ofertas com aulas pendentes, as mesmas exibidas no catálogo, e trabalha sobre a estrutura em memória usada na avaliação de conflitos. Sua estratégia é gulosa, ou seja, a cada passo, escolhe o horário que parece melhor naquele momento, sem rever as escolhas anteriores. Por isso, não busca a melhor grade possível, e as aulas que não encontram horário permanecem no catálogo.
 
-Duas heurísticas orientam essas escolhas. Primeiro, as ofertas mais restritas, isto é, com menos horários livres em relação às aulas que faltam, são alocadas antes das demais, para não ficarem sem espaço ao final, critério semelhante ao grau de urgência usado por \citeonline[p.~413]{sousa2008}; os empates seguem uma ordem fixa, de modo que a mesma entrada produz sempre o mesmo rascunho. Segundo, as aulas de cada oferta são distribuídas em blocos de até duas aulas seguidas, cada bloco em um dia diferente e no turno do curso; quando isso não é possível, a aula ocupa o primeiro horário livre, mesmo que em outro turno.
+Duas heurísticas orientam essas escolhas. Primeiro, as ofertas mais restritas, isto é, com menos horários livres em relação às aulas que faltam, são alocadas antes das demais, para não ficarem sem espaço ao final, critério semelhante ao grau de urgência usado por \citeonline[p.~413]{sousa2008}; os empates seguem uma ordem fixa, de modo que a mesma entrada produz sempre o mesmo rascunho. Segundo, as aulas de cada oferta são distribuídas em blocos de até duas aulas seguidas, cada bloco em um dia diferente e no turno do curso; quando isso não é possível, a aula ocupa o primeiro horário livre, mesmo que em outro turno. Nenhuma regra de conflito sinaliza essa situação, o que é uma limitação do sistema: cabe à comissão identificar as aulas fora do turno.
 
-Um horário só é usado se a turma e os professores da oferta estiverem livres e se nenhum professor tiver restrição nele, o que evita, já no rascunho, as situações das RN11, RN12 e RN14. As regras de jornada (RN15 a RN18) não são verificadas, e a sala fica em branco, para ser atribuída pela comissão; os conflitos de jornada que surgirem são apontados pela avaliação de conflitos, como em qualquer outra alteração da grade. O gerador fica na camada de domínio, atrás de uma interface, de modo que o algoritmo pode ser substituído sem alterar o restante do sistema.
+Um horário só é usado se a turma e os professores da oferta estiverem livres e se nenhum professor tiver restrição nele, o que evita, já no rascunho, as situações das RN11, RN12 e RN14. As regras de jornada (RN15 a RN18) não são verificadas; os conflitos de jornada que surgirem são apontados pela avaliação de conflitos, como em qualquer outra alteração da grade. A sala fica em branco, ao contrário da alocação pelo catálogo (RF16), para que o rascunho não nasça com conflitos de sala ocupada (RN13); ela é atribuída depois pela comissão. O gerador fica na camada de domínio, atrás de uma interface, de modo que o algoritmo pode ser substituído sem alterar o restante do sistema.
 
 
 \subsection{Modelo de dados}
 \label{sub_cap_arquitetura_dados}
 
-O banco guarda os cadastros (períodos letivos, cursos, turmas, disciplinas, professores, salas e matriz de horários), as ofertas com seus professores e salas previstas, as restrições dos professores, as aulas alocadas, os conflitos aceitos e os usuários. A tabela de aulas alocadas tem uma linha por horário ocupado e, coerentemente com a RN01, não impõe unicidade de professor, turma ou sala por horário: uma alocação conflitante é um estado válido, que o sistema registra e sinaliza.
+O banco guarda os cadastros (períodos letivos, cursos, turmas, disciplinas, professores, salas e matriz de horários), as ofertas com seus professores e salas previstas, as restrições dos professores, as aulas alocadas, os conflitos aceitos e os usuários. A tabela de aulas alocadas tem uma linha por horário ocupado e, coerentemente com a RN01, não impõe unicidade de professor, turma ou sala por horário: uma alocação conflitante é um estado válido, que o sistema registra e sinaliza. Os limites da própria oferta (RN01) são regras do domínio, verificadas pela \ac{api} dentro da transação que grava a aula, com a oferta travada para que duas alocações simultâneas não ultrapassem o número de aulas semanais; o banco não impõe unicidade nem em (oferta, horário).
 
 Cada aula alocada tem um número de versão, incrementado a cada alteração. Quem move ou remove uma aula envia a versão que viu; se ela mudou nesse meio-tempo, a operação é recusada (RNF05). Na publicação, o sistema grava no período letivo uma cópia da grade em formato \ac{json}, e é essa cópia que a consulta pública exibe (RN23).
+
+A Figura~\ref{fig_modelo_dados} apresenta as tabelas do núcleo do planejamento da grade.
+
+\begin{figure}[H]
+\centering
+\caption{Modelo de dados reduzido: núcleo do planejamento da grade.}
+\label{fig_modelo_dados}
+\includegraphics[width=\textwidth]{Figuras/diagramas/dados.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
 
 % ------------------------------------------------------------
 \subsection{Segurança e interface}
@@ -54,4 +64,4 @@ Cada aula alocada tem um número de versão, incrementado a cada alteração. Qu
 
 Ao autenticar-se, o usuário recebe um \textit{token} \ac{jwt}, enviado em todas as requisições seguintes, de modo que o servidor não mantém sessão (RNF02). A \ac{api} verifica o \textit{token} e o papel do usuário: o papel Consulta tem acesso apenas às operações de leitura, e a gestão de usuários é restrita ao Administrador. As rotas da grade publicada dispensam autenticação (RF28).
 
-A interface é uma aplicação de página única, organizada por funcionalidade (login, cadastros, planejamento, consultas e grade pública). Ela esconde do usuário as telas que o seu papel não permite usar, mas o controle de acesso efetivo é feito pela \ac{api}.
+A interface é uma aplicação de página única, organizada por funcionalidade (login, cadastros, planejamento, consultas e grade pública). Ela esconde do usuário as telas que o seu papel não permite usar, mas o controle de acesso efetivo é feito pela \ac{api}. Ao escolher a sala da oferta ou da aula, a interface lista apenas as salas do tipo exigido pela disciplina (RF10) e as salas comuns; a capacidade da sala (RF12) é apenas informativa, pois a turma não registra número de alunos.

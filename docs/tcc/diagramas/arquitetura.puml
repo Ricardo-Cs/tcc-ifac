@@ -16,6 +16,7 @@ node "Navegador" {
 }
 
 node "Servidor (contêineres)" {
+  component "Servidor web" as web
   package "API REST" {
     component "Apresentação\n(resources)" as res
     component "Aplicação\n(application)" as app
@@ -25,6 +26,7 @@ node "Servidor (contêineres)" {
   database "Banco de dados\nrelacional" as db
 }
 
+web --> spa : entrega os\narquivos da SPA
 spa --> res : HTTP/JSON\n+ token JWT
 res --> app
 app --> dom

@@ -1,14 +1,3 @@
-% ============================================================
-% Acrescentar no preâmbulo, logo após \usepackage{array}:
-%
-% \usepackage{tabularx}
-% \renewcommand{\tabularxcolumn}[1]{m{#1}}   % centraliza verticalmente as colunas X
-% \newcolumntype{I}{>{\centering\arraybackslash}m{1.3cm}}  % coluna de ID
-% \newcommand{\modulo}[1]{\multicolumn{2}{|l|}{\textit{#1}} \\ \hline}
-%
-% O pacote float já está carregado no preâmbulo; os quadros usam [H].
-% ============================================================
-
 \section{Requisitos}
 \label{sub_cap_requis}
 
@@ -47,7 +36,7 @@ RF12 & Gerenciar salas, com tipo e capacidade. \\ \hline
 RF13 & Gerenciar ofertas, vinculando disciplina, turma, período letivo, professores e quantidade de aulas semanais. \\ \hline
 RF14 & Registrar codocência, com a distribuição da proporção da carga da oferta entre os professores. \\ \hline
 RF15 & Sugerir a quantidade de aulas semanais da oferta a partir da carga horária da disciplina e do regime. \\ \hline
-RF16 & Definir as salas previstas para a oferta, utilizando na alocação de aulas pelo catálogo a sala específica (laboratório, quadra ou auditório) e a sala comum quando for a única prevista. \\ \hline
+RF16 & Definir as salas previstas para a oferta. Ao alocar uma aula pelo catálogo, o sistema atribui a sala específica prevista (laboratório, quadra ou auditório) ou, na falta dela, a sala comum prevista. \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -68,7 +57,7 @@ RF17 & Registrar restrições de horário dos professores, com motivo e indicaç
 \modulo{Montagem da grade}
 RF18 & Exibir a grade horária por curso e turma, com o catálogo de ofertas que ainda têm aulas a alocar. \\ \hline
 RF19 & Alocar uma aula arrastando a oferta do catálogo para um dia e horário da grade. \\ \hline
-RF20 & Mover e remover aulas alocadas na grade, recusando a operação quando a aula tiver sido alterada por outra pessoa desde o carregamento, e remover de uma vez, mediante confirmação, todas as aulas das turmas exibidas. \\ \hline
+RF20 & Mover e remover aulas alocadas na grade, recusando a operação quando a aula tiver sido alterada por outra pessoa desde o carregamento. Remover de uma vez, mediante confirmação, todas as aulas das turmas exibidas. \\ \hline
 RF21 & Definir a sala de cada aula, com indicação das salas já ocupadas no horário. \\ \hline
 RF22 & Gerar um rascunho inicial da grade a partir das aulas pendentes, editável pela comissão. \\ \hline
 \modulo{Conflitos}
@@ -130,7 +119,7 @@ O Quadro~\ref{quadro_rn_organizacao} apresenta as regras de organização do per
 \begin{tabularx}{\textwidth}{|I|X|}
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
-RN01 & Durante a montagem, nenhuma alocação é impedida por conflito: os conflitos são sinalizados e a decisão cabe à comissão de horários. O único bloqueio decorrente de conflitos é a publicação de grade com conflito forte (RN22). A alocação só é recusada quando ultrapassa os limites da própria oferta: o número de aulas semanais e uma aula por horário. \\ \hline
+RN01 & Durante a montagem, nenhuma alocação é impedida por conflito: os conflitos são sinalizados e a decisão cabe à comissão de horários. O único bloqueio decorrente de conflitos é a publicação de grade com conflito forte (RN22). A alocação só é recusada quando ultrapassa os limites da própria oferta: o número de aulas semanais e a proibição de ocupar duas vezes o mesmo horário. \\ \hline
 RN02 & Apenas um período letivo pode ser o corrente, e somente nele a grade pode ser editada. \\ \hline
 RN03 & A remoção de uma faixa de horário da matriz é recusada enquanto houver aula alocada ou restrição de professor nela; a alteração do seu início ou fim é permitida, e os conflitos passam a considerar o novo horário. \\ \hline
 RN04 & O regime da oferta é definido pela modalidade do curso: anual para o técnico integrado e semestral para o superior e o subsequente. \\ \hline
@@ -144,7 +133,7 @@ RN10 & A restrição registrada declara a indisponibilidade do professor no hor�
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
-As regras de conflito são apresentadas no Quadro~\ref{quadro_rn_conflitos}, que indica, para cada tipo de conflito, a severidade atribuída e, quando houver, a base normativa. As regras RN15 a RN17 tratam da jornada docente e derivam da \ac{rad}; a RN18 deriva do limite de oito horas diárias fixado no Art.~19 da Lei nº 8.112/1990 \cite{brasil1990lei8112}. Como a aula é apenas parte da jornada, ultrapassar oito horas de aula em um dia implica ultrapassar a jornada, e por isso a RN18 tem a mesma severidade das RN15 a RN17.
+As regras de conflito são apresentadas no Quadro~\ref{quadro_rn_conflitos}, que indica, para cada tipo de conflito, a severidade atribuída e, quando houver, a base normativa. As regras RN15 a RN17 tratam da jornada docente e derivam da \ac{rad}; a RN18 deriva do limite de oito horas diárias fixado no Art.~19 da Lei nº 8.112/1990 \cite{brasil1990lei8112}. Como a aula é apenas parte da jornada, o que as regras detectam nas aulas vale também para a jornada: um intervalo entre aulas abaixo do limite implica um intervalo entre jornadas também abaixo, e aulas em três turnos ou acima de oito horas no dia implicam uma jornada nas mesmas condições. Por isso, as quatro regras têm a mesma severidade.
 
 \begin{quadro}[H]
 \centering
@@ -180,7 +169,7 @@ Por fim, o Quadro~\ref{quadro_rn_publicacao} trata do aceite de conflitos pela c
 \hline
 \textbf{ID} & \textbf{Descrição} \\ \hline
 RN19 & Somente conflitos potenciais podem ser aceitos, e todo aceite exige justificativa. \\ \hline
-RN20 & O aceite é vinculado à identidade do conflito (tipo, ofertas, horários e sala envolvidos) e deixa de valer quando essa situação muda. \\ \hline
+RN20 & O aceite é vinculado à identidade do conflito (tipo, ofertas e horários envolvidos e, nos conflitos de sala, a sala) e deixa de valer quando essa situação muda. \\ \hline
 RN21 & Um aceite não cobre um conflito cuja severidade atual seja forte, ainda que tenha sido registrado quando o conflito era potencial. \\ \hline
 RN22 & A publicação da grade exige a ausência de conflitos fortes em todo o período letivo. \\ \hline
 RN23 & A grade publicada é uma versão salva: alterações posteriores só se tornam públicas após nova publicação. \\ \hline
