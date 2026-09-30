@@ -1,4 +1,4 @@
-import { Conflito, SeveridadeConflito, TipoConflito } from '../conflito';
+import { Conflito, TipoConflito } from '../conflito';
 import { MINUTOS_POR_AULA, aulasParaHoras, formatarDuracao } from '../horario';
 import { GradeSnapshot } from '../snapshot';
 import {
@@ -7,6 +7,7 @@ import {
   nomeDia,
   nomeProfessor,
   participantesDe,
+  severidadeDaJornada,
 } from './jornada';
 import { Regra } from './regra';
 
@@ -26,7 +27,7 @@ export class RegraCargaDiariaExcedida implements Regra {
       const duracao = formatarDuracao(slots.size * MINUTOS_POR_AULA);
       conflitos.push({
         tipo: TipoConflito.CARGA_DIARIA_EXCEDIDA,
-        severidade: SeveridadeConflito.POTENCIAL,
+        severidade: severidadeDaJornada(snapshot, professorId, aulas),
         participantes: participantesDe(aulas),
         contexto: [professorId, `dia-${dia}`],
         alocacoesEnvolvidas: alocacoesDe(aulas),

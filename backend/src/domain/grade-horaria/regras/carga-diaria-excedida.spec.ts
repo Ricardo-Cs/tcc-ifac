@@ -1,6 +1,6 @@
 import { Turno } from '../../academico/enums';
 import { SeveridadeConflito, TipoConflito } from '../conflito';
-import { SlotSnapshot } from '../snapshot';
+import { ParticipacaoProfessor, SlotSnapshot } from '../snapshot';
 import {
   alocacao,
   montarSnapshot,
@@ -37,16 +37,24 @@ function slotsDoDia(): SlotSnapshot[] {
   return [...monta(MANHA, Turno.MANHA, 'm'), ...monta(TARDE, Turno.TARDE, 't')];
 }
 
-function snapshotCom(slotIds: string[], professores?: string[]) {
+function snapshotCom(
+  slotIds: string[],
+  participacoes?: ParticipacaoProfessor[],
+) {
   return montarSnapshot({
-    professores: [professor({ id: 'p1', nome: 'Jonas' })],
+    professores: [
+      professor({ id: 'p1', nome: 'Jonas' }),
+      professor({ id: 'p2' }),
+    ],
     turmas: [turma({ id: 't1' })],
     slots: slotsDoDia(),
     ofertas: [
       oferta({
         id: 'o1',
         turmaId: 't1',
-        professorIds: professores ?? ['p1'],
+        professores: participacoes ?? [
+          { professorId: 'p1', proporcaoCarga: 100 },
+        ],
       }),
     ],
     alocacoes: slotIds.map((slotId, i) =>
@@ -64,27 +72,30 @@ describe('RegraCargaDiariaExcedida', () => {
     expect(regra.avaliar(snapshotCom(noveSlots))).toEqual([]);
   });
 
-  it('acende POTENCIAL com 10 aulas no dia (8h20)', () => {
-    const dezSlots = [
-      'm1',
-      'm2',
-      'm3',
-      'm4',
-      'm5',
-      't1',
-      't2',
-      't3',
-      't4',
-      't5',
-    ];
+  const dezSlots = ['m1', 'm2', 'm3', 'm4', 'm5', 't1', 't2', 't3', 't4', 't5'];
 
+  it('acende FORTE com 10 aulas no dia (8h20)', () => {
     const conflitos = regra.avaliar(snapshotCom(dezSlots));
 
     expect(conflitos).toHaveLength(1);
     expect(conflitos[0].tipo).toBe(TipoConflito.CARGA_DIARIA_EXCEDIDA);
-    expect(conflitos[0].severidade).toBe(SeveridadeConflito.POTENCIAL);
+    expect(conflitos[0].severidade).toBe(SeveridadeConflito.FORTE);
     expect(conflitos[0].mensagem).toContain('10 aulas');
     expect(conflitos[0].mensagem).toContain('8h20');
+  });
+
+  it('rebaixa para POTENCIAL quando a oferta tem codocência', () => {
+    const conflitos = regra
+      .avaliar(
+        snapshotCom(dezSlots, [
+          { professorId: 'p1', proporcaoCarga: 70 },
+          { professorId: 'p2', proporcaoCarga: 30 },
+        ]),
+      )
+      .filter((c) => c.contexto[0] === 'p1');
+
+    expect(conflitos).toHaveLength(1);
+    expect(conflitos[0].severidade).toBe(SeveridadeConflito.POTENCIAL);
   });
 
   it('conta o slot uma vez só quando duas ofertas o ocupam', () => {

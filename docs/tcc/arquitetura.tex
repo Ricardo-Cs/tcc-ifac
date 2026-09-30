@@ -1,11 +1,11 @@
 \section{Arquitetura}
 \label{sub_cap_arquitetura}
 
-O SIGHORA é uma aplicação web (RNF01) composta por três partes: uma interface executada no navegador, uma \ac{api} no estilo \ac{rest} que concentra as regras do sistema e um banco de dados relacional. A interface comunica-se com a \ac{api} por \ac{http}, trocando dados em \ac{json}, e a \ac{api} é a única parte que acessa o banco. A Figura~\ref{fig_arquitetura} apresenta essa organização.
+O \ac{sighora} é uma aplicação web (RNF01) composta por três partes: uma interface executada no navegador, uma \ac{api} no estilo \ac{rest} que concentra as regras do sistema e um banco de dados relacional. A interface comunica-se com a \ac{api} por \ac{http}, trocando dados em \ac{json}, e a \ac{api} é a única parte que acessa o banco. A Figura~\ref{fig_arquitetura} apresenta essa organização.
 
 \begin{figure}[H]
 \centering
-\caption{Visão geral da arquitetura do SIGHORA.}
+\caption{Visão geral da arquitetura do \ac{sighora}.}
 \label{fig_arquitetura}
 \includegraphics[width=\textwidth]{Figuras/diagramas/arquitetura.pdf}
 \fonte{Elaborado pelo autor (2026).}
@@ -32,7 +32,7 @@ Os conflitos não são gravados no banco: são sempre calculados a partir da gra
 \subsection{Geração de rascunho inicial}
 \label{sub_cap_geracao_rascunho}
 
-Apesar de não gerar a grade horária automaticamente, deixando as decisões com a comissão de horários, o SIGHORA oferece um gerador de rascunho inicial (UC15, RF22), que dá à comissão um ponto de partida para a montagem. O gerador não entrega a grade final e não decide pela comissão; ele apenas poupa o trabalho repetitivo de arrastar as aulas que se encaixam. As aulas do rascunho são gravadas como aulas comuns, podem ser movidas ou removidas e são avaliadas pelo motor de conflitos como qualquer alocação manual (Seção~\ref{sub_cap_arquitetura_conflitos}).
+Apesar de não gerar a grade horária automaticamente, deixando as decisões com a comissão de horários, o \ac{sighora} oferece um gerador de rascunho inicial (UC15, RF22), que dá à comissão um ponto de partida para a montagem. O gerador não entrega a grade final e não decide pela comissão; ele apenas poupa o trabalho repetitivo de arrastar as aulas que se encaixam. As aulas do rascunho são gravadas como aulas comuns, podem ser movidas ou removidas e são avaliadas pelo motor de conflitos como qualquer alocação manual (Seção~\ref{sub_cap_arquitetura_conflitos}).
 
 O gerador considera apenas as ofertas com aulas pendentes, as mesmas exibidas no catálogo, e trabalha sobre a estrutura em memória usada na avaliação de conflitos. Sua estratégia é gulosa, ou seja, a cada passo, escolhe o horário que parece melhor naquele momento, sem rever as escolhas anteriores. Por isso, não busca a melhor grade possível, e as aulas que não encontram horário permanecem no catálogo.
 
