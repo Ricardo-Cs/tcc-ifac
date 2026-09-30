@@ -34,6 +34,7 @@ const COR = {
 
 const MARGEM = { esquerda: 12, direita: 12, topo: 28, rodape: 18 };
 const AUTOR = 'Ricardo Costa da Silva';
+const GITHUB = 'github.com/Ricardo-Cs';
 const LARGURA_HORARIO = 22;
 const RAIO_TABELA = 2.6;
 const RAIO_CARTAO = 1.3;
@@ -244,14 +245,26 @@ function desenharRodapes(doc: jsPDF, geradoEm: string, larguraTabela: number): v
 
     fonte(doc, 'normal', 5.6, COR.suave);
     const prefixo = 'Sistema desenvolvido por ';
+    const separador = ' · ';
     const larguraPrefixo = doc.getTextWidth(prefixo);
+    const larguraSeparador = doc.getTextWidth(separador);
     fonte(doc, 'bold', 5.6, COR.marca);
     const larguraAutor = doc.getTextWidth(AUTOR);
-    const inicio = x + (larguraTabela - larguraPrefixo - larguraAutor) / 2;
+    fonte(doc, 'normal', 5.6, COR.marca);
+    const larguraGithub = doc.getTextWidth(GITHUB);
+    const inicio =
+      x + (larguraTabela - larguraPrefixo - larguraAutor - larguraSeparador - larguraGithub) / 2;
+    const base = altura - 6.5;
     fonte(doc, 'normal', 5.6, COR.suave);
-    doc.text(prefixo, inicio, altura - 6.5);
+    doc.text(prefixo, inicio, base);
     fonte(doc, 'bold', 5.6, COR.marca);
-    doc.text(AUTOR, inicio + larguraPrefixo, altura - 6.5);
+    doc.text(AUTOR, inicio + larguraPrefixo, base);
+    fonte(doc, 'normal', 5.6, COR.suave);
+    doc.text(separador, inicio + larguraPrefixo + larguraAutor, base);
+    fonte(doc, 'normal', 5.6, COR.marca);
+    doc.textWithLink(GITHUB, inicio + larguraPrefixo + larguraAutor + larguraSeparador, base, {
+      url: `https://${GITHUB}`,
+    });
   }
 }
 
