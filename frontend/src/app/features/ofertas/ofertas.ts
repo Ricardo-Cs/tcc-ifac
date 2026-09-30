@@ -44,15 +44,16 @@ const restoAposPrefixo = (texto: string, prefixo: string): string => {
 
 const juntar = (...partes: string[]): string => partes.filter((p) => p).join(' \u00b7 ');
 
-const rotuloDaTurma = (turma: Turma): string => {
+const rotuloDoCurso = (turma: Turma): string => {
   const sigla = turma.cursoSigla.trim();
   const curso = turma.cursoNome.trim();
-  const cabecalho =
-    curso && curso.toLocaleLowerCase() !== sigla.toLocaleLowerCase()
-      ? `${sigla} \u2014 ${curso}`
-      : sigla;
-  return juntar(cabecalho, restoAposPrefixo(turma.nome, sigla));
+  return curso && curso.toLocaleLowerCase() !== sigla.toLocaleLowerCase()
+    ? `${sigla} \u2014 ${curso}`
+    : sigla;
 };
+
+const rotuloDaTurma = (turma: Turma): string =>
+  restoAposPrefixo(turma.nome, turma.cursoSigla) || turma.nome;
 
 const rotuloDaDisciplina = (disciplina: Disciplina): string => {
   const codigo = disciplina.codigo.trim();
@@ -68,6 +69,7 @@ interface RascunhoVinculo {
 }
 
 interface RascunhoOferta {
+  cursoId: string;
   turmaId: string;
   disciplinaId: string;
   aulasSemana: number | null;
@@ -82,6 +84,7 @@ const vinculoVazio = (): RascunhoVinculo => ({
 });
 
 const rascunhoVazio = (): RascunhoOferta => ({
+  cursoId: '',
   turmaId: '',
   disciplinaId: '',
   aulasSemana: null,
@@ -187,9 +190,20 @@ export class OfertasComponent {
   readonly rotuloRegime = (valor: string): string =>
     REGIMES.find((r) => r.valor === valor)?.rotulo ?? valor;
 
-  readonly opcoesTurma = computed<OpcaoBusca[]>(() =>
-    this.turmas().map((t) => ({ valor: t.id, rotulo: rotuloDaTurma(t) })),
-  );
+  readonly opcoesCurso = computed<OpcaoBusca[]>(() => {
+    const porCurso = new Map<string, Turma>();
+    for (const t of this.turmas()) if (!porCurso.has(t.cursoId)) porCurso.set(t.cursoId, t);
+    return [...porCurso.values()]
+      .map((t) => ({ valor: t.cursoId, rotulo: rotuloDoCurso(t) }))
+      .sort((a, b) => a.rotulo.localeCompare(b.rotulo, 'pt-BR'));
+  });
+
+  readonly opcoesTurma = computed<OpcaoBusca[]>(() => {
+    const cursoId = this.rascunho().cursoId;
+    return this.turmas()
+      .filter((t) => t.cursoId === cursoId)
+      .map((t) => ({ valor: t.id, rotulo: rotuloDaTurma(t) }));
+  });
 
   readonly opcoesProfessor = computed<OpcaoBusca[]>(() =>
     this.professores().map((p) => ({
@@ -338,7 +352,14 @@ export class OfertasComponent {
     this.rascunho.update((r) => {
       const proximo = { ...r, [campo]: valor };
 
-      if (campo === 'turmaId') {
+      if (campo === 'cursoId') {
+        const turma = this.turmas().find((t) => t.id === proximo.turmaId);
+        if (turma && turma.cursoId !== proximo.cursoId) {
+          proximo.turmaId = '';
+        }
+      }
+
+      if (campo === 'cursoId' || campo === 'turmaId') {
         const curso = this.turmas().find((t) => t.id === proximo.turmaId)?.cursoId;
         const disciplina = this.disciplinas().find((d) => d.id === proximo.disciplinaId);
         if (disciplina && disciplina.cursoId !== curso) {
@@ -346,7 +367,7 @@ export class OfertasComponent {
         }
       }
 
-      if (campo === 'turmaId' || campo === 'disciplinaId') {
+      if (campo === 'cursoId' || campo === 'turmaId' || campo === 'disciplinaId') {
         const turma = this.turmas().find((t) => t.id === proximo.turmaId);
         const regime = turma ? regimeDaModalidade(turma.cursoModalidade) : '';
         const sugestao = sugerirAulasSemana(
@@ -402,6 +423,7 @@ export class OfertasComponent {
   editar(oferta: Oferta): void {
     this.editando.set(oferta);
     this.rascunho.set({
+      cursoId: this.turmas().find((t) => t.id === oferta.turmaId)?.cursoId ?? '',
       turmaId: oferta.turmaId,
       disciplinaId: oferta.disciplinaId,
       aulasSemana: oferta.aulasSemana,

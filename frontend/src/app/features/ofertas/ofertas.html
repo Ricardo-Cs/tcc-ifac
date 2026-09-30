@@ -64,8 +64,15 @@
 
   <form class="grid max-h-[65vh] gap-4 overflow-y-auto pe-1" (ngSubmit)="salvar()">
     <div class="grid gap-1.5">
+      <label class="text-sm font-medium">Curso</label>
+      <app-select-busca [opcoes]="opcoesCurso()" [valor]="rascunho().cursoId" placeholder="Busque o curso"
+        vazio="Nenhum curso encontrado." (valorChange)="atualizar('cursoId', $event)" />
+    </div>
+
+    <div class="grid gap-1.5">
       <label class="text-sm font-medium">Turma</label>
-      <app-select-busca [opcoes]="opcoesTurma()" [valor]="rascunho().turmaId" placeholder="Busque a turma"
+      <app-select-busca [opcoes]="opcoesTurma()" [valor]="rascunho().turmaId" [desabilitado]="!rascunho().cursoId"
+        [placeholder]="rascunho().cursoId ? 'Busque a turma' : 'Escolha o curso primeiro'"
         vazio="Nenhuma turma encontrada." (valorChange)="atualizar('turmaId', $event)" />
     </div>
 
