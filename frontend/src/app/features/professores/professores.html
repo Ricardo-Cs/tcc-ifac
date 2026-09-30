@@ -253,7 +253,7 @@
         </div>
         @if (resultado.erros.length > 0) {
           <ul
-            class="max-h-40 overflow-y-auto rounded border border-destructive/30 bg-destructive/5"
+            class="max-h-40 overflow-y-auto rounded-md border border-destructive/30 bg-destructive/5"
           >
             @for (erro of resultado.erros; track erro.linha) {
               <li class="border-b border-destructive/20 px-2 py-1 last:border-0">

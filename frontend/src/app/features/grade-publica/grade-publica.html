@@ -119,7 +119,7 @@
         @for (opcao of opcoesExportacao(); track opcao.valor) {
           <button
             type="button"
-            class="flex items-start gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            class="flex items-start gap-3 rounded-md border p-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             [class]="
               escopoExportacao() === opcao.valor ? 'border-primary bg-primary/5' : 'border-border'
             "

@@ -14,7 +14,7 @@
       <span class="truncate font-brand text-2xl font-semibold tracking-tight">SIGHORA</span>
       }
       <button type="button" (click)="fecharMenuMobile()" aria-label="Fechar menu"
-        class="ms-auto grid size-9 shrink-0 place-items-center rounded-lg text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden">
+        class="ms-auto grid size-9 shrink-0 place-items-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden">
         <ng-icon name="lucideX" size="1.15rem" />
       </button>
     </div>
@@ -44,7 +44,7 @@
       }
 
       @for (item of grupo.itens; track item.rota) {
-      <a class="mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+      <a class="mb-0.5 flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
         [routerLink]="item.rota" [queryParamsHandling]="'preserve'"
         routerLinkActive="bg-sidebar-accent text-sidebar-foreground" [class.justify-center]="compacta()"
         [hlmTooltip]="item.rotulo" position="right" [showDelay]="120" [tooltipDisabled]="!compacta()">
@@ -64,7 +64,7 @@
       </p>
       }
       <button type="button" (click)="confirmandoSaida.set(true)"
-        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-sidebar-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+        class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/85 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
         [class.justify-center]="compacta()" hlmTooltip="Sair do sistema" position="right" [showDelay]="120"
         [tooltipDisabled]="!compacta()">
         <ng-icon name="lucideLogOut" size="1.15rem" class="shrink-0" />
@@ -82,12 +82,11 @@
         <button type="button" (click)="alternarMenu()" [attr.aria-label]="dicaMenu()"
           [attr.aria-expanded]="menuExpandido()" aria-controls="menu-lateral" [hlmTooltip]="dicaMenu()"
           position="bottom" [showDelay]="300"
-          class="-ms-1.5 grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden">
+          class="-ms-1.5 grid size-9 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden">
           <ng-icon name="lucidePanelLeft" size="1.15rem" />
         </button>
 
         <div class="min-w-0">
-          <p class="truncate text-xs text-muted-foreground">SIGHORA / {{ titulo() }}</p>
           <h1 class="truncate text-base font-semibold tracking-tight">{{ titulo() }}</h1>
         </div>
       </div>

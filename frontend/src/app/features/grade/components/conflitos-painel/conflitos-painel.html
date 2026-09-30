@@ -1,10 +1,6 @@
-<aside hlmCard class="p-4 lg:sticky lg:top-4">
-  <h2 class="mb-3 text-base font-semibold">
-    Conflitos
-    @if (escopo().rotulo) {
-      <span class="font-normal text-muted-foreground">— {{ escopo().rotulo }}</span>
-    }
-  </h2>
+<aside class="rounded-xl border border-border bg-card p-4 lg:sticky lg:top-4">
+  <h2 class="text-base font-semibold">Conflitos</h2>
+  <p class="mb-3 text-xs text-muted-foreground">{{ escopo().rotulo }}</p>
 
   @if (vazio()) {
     <p class="text-sm text-sucesso">
@@ -24,14 +20,14 @@
 
   @for (item of conflitos(); track item.conflito.chave) {
     <div
-      class="mb-2.5 rounded-lg border p-2.5"
+      class="mb-2.5 rounded-md border p-2.5"
       [class]="cartaoSeveridade(item.conflito.severidade)"
       (mouseenter)="focar.emit(item.conflito)"
       (mouseleave)="focar.emit(null)"
     >
       <div class="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span
-          class="rounded px-1.5 py-0.5 text-xs font-medium"
+          class="rounded-full px-2 py-0.5 text-xs font-medium"
           [class]="pillSeveridade(item.conflito.severidade)"
         >{{ rotuloSeveridade(item.conflito.severidade) }}</span>
         <span class="text-[0.7rem] text-muted-foreground" [title]="item.conflito.tipo">
