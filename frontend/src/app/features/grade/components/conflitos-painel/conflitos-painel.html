@@ -24,7 +24,7 @@
 
   @for (item of conflitos(); track item.conflito.chave) {
     <div
-      class="mb-2.5 rounded-lg border border-border p-2.5"
+      class="mb-2.5 rounded-lg border p-2.5"
       [class]="cartaoSeveridade(item.conflito.severidade)"
       (mouseenter)="focar.emit(item.conflito)"
       (mouseleave)="focar.emit(null)"

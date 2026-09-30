@@ -18,9 +18,9 @@ const SEVERIDADE_PILL: Record<Severidade, string> = {
   FRACO: 'bg-info/10 text-info',
 };
 const SEVERIDADE_CARTAO: Record<Severidade, string> = {
-  FORTE: 'border-l-4 border-l-destructive bg-destructive/5',
-  POTENCIAL: 'border-l-4 border-l-aviso bg-aviso/5',
-  FRACO: 'border-l-4 border-l-info bg-info/5',
+  FORTE: 'border-destructive/40 bg-destructive/5',
+  POTENCIAL: 'border-aviso/40 bg-aviso/5',
+  FRACO: 'border-info/40 bg-info/5',
 };
 const SEVERIDADE_ICONE: Record<Severidade, string> = {
   FORTE: 'lucideOctagonAlert',
@@ -38,7 +38,7 @@ export function pillSeveridade(sev: Severidade): string {
 }
 
 export function cartaoSeveridade(sev: Severidade | null): string {
-  return sev ? SEVERIDADE_CARTAO[sev] : 'bg-card';
+  return sev ? SEVERIDADE_CARTAO[sev] : 'border-border bg-card';
 }
 
 export function iconeSeveridade(sev: Severidade): string {
