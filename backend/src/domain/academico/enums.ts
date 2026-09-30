@@ -32,7 +32,7 @@ export enum RegimeOferta {
  * substitui o antigo `maxAulasSemanais`, que fixava um teto solto sem piso.
  *
  * Inserção MANUAL no cadastro do professor (não há importação — decisão
- * ago/2026, ver `docs/chronos-duvidas-e-backlog.md`). O enum está finalizado; as
+ * ago/2026, ver `docs/sighora-duvidas-e-backlog.md`). O enum está finalizado; as
  * faixas min/max de cada grupo são tabela de REFERÊNCIA no domínio (não coluna),
  * a ser materializada quando a regra CARGA_SEMANAL_EXCEDIDA for implementada — e
  * seus VALORES ainda dependem de confirmação da comissão.

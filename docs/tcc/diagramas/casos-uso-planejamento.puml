@@ -18,7 +18,7 @@ left to right direction
 
 actor "Comissão" as comissao
 
-rectangle "Chronos" {
+rectangle "SIGHORA" {
 
   usecase "UC14\nMontar a grade horária" as UC14
   usecase "UC15\nGerar rascunho inicial\nda grade" as UC15

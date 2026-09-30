@@ -1,8 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { RespostaLogin, Usuario } from '../models/usuario.models';
 
-const CHAVE_TOKEN = 'chronos:token';
-const CHAVE_USUARIO = 'chronos:usuario';
+const CHAVE_TOKEN = 'sighora:token';
+const CHAVE_USUARIO = 'sighora:usuario';
 
 @Injectable({ providedIn: 'root' })
 export class Sessao {

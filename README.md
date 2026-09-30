@@ -1,4 +1,4 @@
-# Chronos
+# SIGHORA
 
 Sistema web de apoio à decisão para montagem da grade horária do IFAC (campus Rio Branco), atendendo três modalidades simultâneas: superior, técnico integrado e técnico subsequente. Desenvolvido como Trabalho de Conclusão de Curso.
 
@@ -29,7 +29,7 @@ O fluxo completo está no ar — do cadastro à grade publicada:
 - A publicação bloqueia conflitos fortes, mas não exige que todas as aulas estejam distribuídas ou tenham sala.
 - Não há tela para cadastrar as faixas horárias (slots) — elas vêm do seed.
 - A severidade `FRACO` existe no modelo, mas nenhuma regra atual a emite.
-- Regras de carga semanal por regime de trabalho (RAD) ainda não estão implementadas — ver `docs/chronos-duvidas-e-backlog.md` no backend.
+- Regras de carga semanal por regime de trabalho (RAD) ainda não estão implementadas — ver `docs/sighora-duvidas-e-backlog.md` no backend.
 - Cobertura de testes concentrada no domínio do backend; o front-end tem apenas o spec inicial e o `test:e2e` do backend tem um único caso.
 
 ## Stack
@@ -53,7 +53,7 @@ O domínio do backend é TypeScript puro (funções + interfaces), sem dependên
 └── .env.example             Variáveis usadas pelo docker-compose-prod.yml
 ```
 
-Os READMEs de `backend/` e `frontend/` são os boilerplates do Nest e do Angular CLI — não documentam este projeto. A documentação da arquitetura está em [backend/CLAUDE.md](backend/CLAUDE.md) e as decisões de negócio pendentes em `backend/docs/chronos-duvidas-e-backlog.md`.
+Os READMEs de `backend/` e `frontend/` são os boilerplates do Nest e do Angular CLI — não documentam este projeto. A documentação da arquitetura está em [backend/CLAUDE.md](backend/CLAUDE.md) e as decisões de negócio pendentes em `backend/docs/sighora-duvidas-e-backlog.md`.
 
 ## Pré-requisitos
 
@@ -144,7 +144,7 @@ A aplicação sobe em `http://localhost:4200` e espera a API disponível em `htt
 
 ## Seed de dados
 
-O seed (`backend/src/infrastructure/persistence/typeorm/seeds/`) cria o usuário administrador e popula o período 2026.2 com as **três modalidades ao mesmo tempo** — o cenário que dá sentido ao Chronos:
+O seed (`backend/src/infrastructure/persistence/typeorm/seeds/`) cria o usuário administrador e popula o período 2026.2 com as **três modalidades ao mesmo tempo** — o cenário que dá sentido ao SIGHORA:
 
 | Curso                                            | Modalidade          | Turno | Turmas                    |
 | ------------------------------------------------ | ------------------- | ----- | ------------------------- |

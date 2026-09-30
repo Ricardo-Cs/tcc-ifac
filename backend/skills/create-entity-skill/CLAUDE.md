@@ -1,6 +1,6 @@
 ## Projeto
 
-Chronos — sistema web de apoio à decisão para montagem de grade horária do
+SIGHORA — sistema web de apoio à decisão para montagem de grade horária do
 IFAC, campus Rio Branco. Atende três modalidades simultaneamente (superior,
 técnico integrado, técnico subsequente). É um TCC.
 

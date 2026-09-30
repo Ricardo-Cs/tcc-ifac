@@ -27,7 +27,7 @@ import { UsuarioEntity } from '../comum/usuario.entity';
  *    inventar informação. O professor é alcançado via oferta -> professorOferta.
  *
  * 2. NÃO há UNIQUE em (slot, sala) nem (slot, professor). É intencional:
- *    alocação conflitante é um estado VÁLIDO e persistível. O Chronos é
+ *    alocação conflitante é um estado VÁLIDO e persistível. O SIGHORA é
  *    ferramenta de apoio à decisão — registra o que a comissão decidir e
  *    sinaliza o conflito, sem bloquear. Um UNIQUE aqui contrariaria a proposta.
  */

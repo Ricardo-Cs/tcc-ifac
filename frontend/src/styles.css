@@ -31,7 +31,7 @@
 }
 
 /**
- * Paleta da marca do Chronos. Os degraus viram utilitários do Tailwind
+ * Paleta da marca do SIGHORA. Os degraus viram utilitários do Tailwind
  * (`bg-primary-600`, `text-primary-200`…) e são a única fonte das cores da
  * marca — os tokens semânticos abaixo (--primary, --sidebar…) apontam para
  * eles, então mexer num degrau reflete no sistema inteiro.
@@ -48,7 +48,7 @@
   --color-primary-800: #1b2452;
   --color-primary-900: #111937;
 
-  /* Fonte da marca: vira o utilitário `font-brand` (só o wordmark Chronos usa). */
+  /* Fonte da marca: vira o utilitário `font-brand` (só o wordmark SIGHORA usa). */
   --font-brand: 'Montserrat Variable', var(--font-sans);
 }
 

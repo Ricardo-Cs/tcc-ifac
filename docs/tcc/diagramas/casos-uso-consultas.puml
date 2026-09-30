@@ -28,7 +28,7 @@ comissao --|> consulta
 ' publicada (UC20) sem poder consultá-la (UC19).
 consulta --|> visitante
 
-rectangle "Chronos" {
+rectangle "SIGHORA" {
 
   usecase "UC18\nConsultar grade por\nprofessor ou por sala" as UC18
   usecase "UC19\nConsultar grade publicada" as UC19

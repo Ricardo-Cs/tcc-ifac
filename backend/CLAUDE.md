@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projeto
 
-**Chronos** — sistema web de apoio à decisão para montagem de grade horária do IFAC (campus Rio Branco), atendendo três modalidades simultâneas: superior, técnico integrado e técnico subsequente. É um TCC.
+**SIGHORA** — sistema web de apoio à decisão para montagem de grade horária do IFAC (campus Rio Branco), atendendo três modalidades simultâneas: superior, técnico integrado e técnico subsequente. É um TCC.
 
 Princípio central que molda toda a arquitetura: **o sistema não gera a grade de forma autoritativa e não bloqueia alocações conflitantes.** Ele registra o que a comissão de horários decidir e _sinaliza_ conflitos em tempo real. **Conflito é informação, não violação de invariante** — nunca é persistido, é sempre recalculado a partir do estado atual da grade.
 
@@ -95,7 +95,7 @@ estado do período ──▶ GradeSnapshot ──▶ [Regra, Regra, ...] ──�
 ## Fontes de leitura (ler quando aplicável)
 
 - `skills/create-entity-skill/CLAUDE.md` — convenções obrigatórias para entidades TypeORM (AbstractEntity, snake_case explícito, `Relation<T>`, nunca `@JoinColumn`, nullable duplo, tipos que exigem `type` explícito, regras de modelagem do domínio a preservar).
-- `docs/chronos-duvidas-e-backlog.md` — decisões de negócio, dúvidas pendentes e backlog de implementação, ancorados na Resolução CONSU/IFAC nº 116/2022 (RAD) e nas reuniões com o orientador. É onde vivem as regras que ainda não estão no código: tetos de carga por regime, origem manual de `proporcaoCarga` e `grupoRegime`, cálculo de carga em hora de 60 min, etc. **Consultar antes de implementar qualquer regra de carga/restrição ou mexer no modelo de professor/oferta.**
+- `docs/sighora-duvidas-e-backlog.md` — decisões de negócio, dúvidas pendentes e backlog de implementação, ancorados na Resolução CONSU/IFAC nº 116/2022 (RAD) e nas reuniões com o orientador. É onde vivem as regras que ainda não estão no código: tetos de carga por regime, origem manual de `proporcaoCarga` e `grupoRegime`, cálculo de carga em hora de 60 min, etc. **Consultar antes de implementar qualquer regra de carga/restrição ou mexer no modelo de professor/oferta.**
 
 ## Convenções gerais
 

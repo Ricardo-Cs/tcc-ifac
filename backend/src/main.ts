@@ -23,9 +23,9 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('Chronos API')
+    .setTitle('SIGHORA API')
     .setDescription(
-      'API do Chronos — apoio à decisão para montagem de grade horária do ' +
+      'API do SIGHORA — apoio à decisão para montagem de grade horária do ' +
         'IFAC (campus Rio Branco). Cadastros acadêmicos e motor de conflitos.',
     )
     .setVersion('1.0')

@@ -1,4 +1,4 @@
-# Casos de uso do Chronos
+# Casos de uso do SIGHORA
 
 Descrição resumida dos casos de uso representados nos quatro diagramas
 (`casos-uso-acesso.puml`, `casos-uso-cadastros.puml`,
@@ -119,7 +119,7 @@ Descrição resumida dos casos de uso representados nos quatro diagramas
 - **RF:** RF17 — **RN:** RN10
 - **Observação:** não há ator Professor no modelo. O levantamento das
   indisponibilidades acontece fora do sistema (formulário ou e-mail) e a
-  comissão as registra no Chronos.
+  comissão as registra no SIGHORA.
 
 ---
 

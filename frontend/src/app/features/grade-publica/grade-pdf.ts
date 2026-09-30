@@ -202,7 +202,7 @@ function desenharCabecalho(
   const x = MARGEM.esquerda;
 
   fonte(doc, 'bold', 6.4, COR.marca);
-  doc.text('CHRONOS · IFAC', x, 12);
+  doc.text('SIGHORA · IFAC', x, 12);
 
   fonte(doc, 'bold', 14, COR.texto);
   doc.text(secao.titulo, x, 19.5);
@@ -235,8 +235,8 @@ function desenharRodapes(doc: jsPDF, geradoEm: string, larguraTabela: number): v
     doc.line(x, altura - 15, x + larguraTabela, altura - 15);
 
     fonte(doc, 'bold', 6.6, COR.marca);
-    doc.text('Chronos', x, altura - 11);
-    const recuo = doc.getTextWidth('Chronos') + 1.2;
+    doc.text('SIGHORA', x, altura - 11);
+    const recuo = doc.getTextWidth('SIGHORA') + 1.2;
     fonte(doc, 'normal', 6.6, COR.suave);
     doc.text('· IFAC — Campus Rio Branco', x + recuo, altura - 11);
     doc.text(`Gerado em ${geradoEm}`, x + larguraTabela / 2, altura - 11, { align: 'center' });
@@ -273,7 +273,7 @@ export async function gerarGradePdf(documento: DocumentoPdf): Promise<void> {
     title: `Grade horária — ${documento.periodo}`,
     subject: 'Grade horária pública do IFAC — Campus Rio Branco',
     author: AUTOR,
-    creator: `Chronos · ${AUTOR}`,
+    creator: `SIGHORA · ${AUTOR}`,
   });
   const larguraPagina = doc.internal.pageSize.getWidth();
   const larguraDia =

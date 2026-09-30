@@ -1,6 +1,6 @@
 @startuml arquitetura
 ' ---------------------------------------------------------------
-' Visão geral da arquitetura do Chronos (Seção 3.7)
+' Visão geral da arquitetura do SIGHORA (Seção 3.7)
 ' Renderizar: plantuml -tpdf arquitetura.puml   (requer graphviz)
 ' ---------------------------------------------------------------
 

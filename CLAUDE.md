@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Chronos — TCC do IFAC. O código está em `backend/` e `frontend/` (cada um com o seu `CLAUDE.md`); as seções do TCC em LaTeX que vivem no repositório estão em `docs/tcc/`. O projeto LaTeX completo do autor fica fora do repositório.
+SIGHORA — TCC do IFAC. O código está em `backend/` e `frontend/` (cada um com o seu `CLAUDE.md`); as seções do TCC em LaTeX que vivem no repositório estão em `docs/tcc/`. O projeto LaTeX completo do autor fica fora do repositório.
 
 ## Escrita do TCC
 

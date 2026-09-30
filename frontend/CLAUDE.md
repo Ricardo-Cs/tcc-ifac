@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-Este arquivo orienta o Claude Code (claude.ai/code) ao trabalhar no **frontend** do Chronos.
+Este arquivo orienta o Claude Code (claude.ai/code) ao trabalhar no **frontend** do SIGHORA.
 
-Front-end Angular do Chronos — sistema web de apoio à decisão para montagem de grade horária do IFAC. O contexto de negócio, o modelo de domínio e as regras (conflito é informação, não violação; linguagem ubíqua em português) estão documentados em `../backend/CLAUDE.md` — **ler quando precisar entender o domínio.**
+Front-end Angular do SIGHORA — sistema web de apoio à decisão para montagem de grade horária do IFAC. O contexto de negócio, o modelo de domínio e as regras (conflito é informação, não violação; linguagem ubíqua em português) estão documentados em `../backend/CLAUDE.md` — **ler quando precisar entender o domínio.**
 
 ## Convenções gerais
 

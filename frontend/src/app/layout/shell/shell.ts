@@ -34,7 +34,7 @@ import { Sessao } from '../../core/auth/sessao';
 import { ConfirmDialogComponent } from '../../shared/confirm-dialog/confirm-dialog';
 import { NAV } from '../nav';
 
-const CHAVE_RECOLHIDA = 'chronos:sidebar-recolhida';
+const CHAVE_RECOLHIDA = 'sighora:sidebar-recolhida';
 const CONSULTA_DESKTOP = '(min-width: 1024px)';
 
 @Component({
@@ -200,6 +200,6 @@ export class ShellComponent {
   private tituloDaRotaAtiva(): string {
     let atual = this.rota.firstChild ?? this.rota;
     while (atual.firstChild) atual = atual.firstChild;
-    return (atual.snapshot?.data?.['titulo'] as string | undefined) ?? 'Chronos';
+    return (atual.snapshot?.data?.['titulo'] as string | undefined) ?? 'SIGHORA';
   }
 }

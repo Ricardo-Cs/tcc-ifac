@@ -1,4 +1,4 @@
-# Manual do usuário — Chronos
+# Manual do usuário — SIGHORA
 
 Sistema de apoio ao planejamento de horários do IFAC — Campus Rio Branco.
 
@@ -26,7 +26,7 @@ Edição: 14 de setembro de 2026. Este manual descreve as funcionalidades implem
 
 ## 1. Conhecendo o sistema
 
-O Chronos reúne os cadastros acadêmicos, as restrições de horário dos professores e as aulas de cada período letivo. A comissão pode montar a grade, acompanhar conflitos, registrar justificativas para situações aceitáveis e publicar o resultado para consulta sem login.
+O SIGHORA reúne os cadastros acadêmicos, as restrições de horário dos professores e as aulas de cada período letivo. A comissão pode montar a grade, acompanhar conflitos, registrar justificativas para situações aceitáveis e publicar o resultado para consulta sem login.
 
 O sistema atende cursos superiores, técnicos integrados e técnicos subsequentes. Há um recurso para gerar um rascunho inicial, que precisa ser revisado pela comissão antes da publicação.
 
@@ -45,7 +45,7 @@ O cadastro de um professor representa o docente nas ofertas e nos horários. Ele
 
 ### Entrar no sistema
 
-1. Abra no navegador o endereço do Chronos informado pela instituição.
+1. Abra no navegador o endereço do SIGHORA informado pela instituição.
 2. Na tela de entrada, preencha **E-mail** e **Senha** com os dados fornecidos pelo administrador.
 3. Se precisar conferir a senha digitada, use o ícone de olho.
 4. Clique em **Entrar**.
@@ -350,7 +350,7 @@ O gerador evita simultaneidade de professor e turma no mesmo horário e respeita
 
 ## 10. Análise e tratamento de conflitos
 
-Após as alterações da grade, o Chronos recalcula os conflitos. A avaliação considera o período, enquanto o painel e os contadores acompanham a visão de curso ou turma selecionada. Um painel sem conflitos naquela turma não garante que outras turmas estejam sem conflitos.
+Após as alterações da grade, o SIGHORA recalcula os conflitos. A avaliação considera o período, enquanto o painel e os contadores acompanham a visão de curso ou turma selecionada. Um painel sem conflitos naquela turma não garante que outras turmas estejam sem conflitos.
 
 ### Níveis de severidade
 
@@ -373,7 +373,7 @@ Após as alterações da grade, o Chronos recalcula os conflitos. A avaliação 
 | Três turnos no mesmo dia | O professor tem aulas nos três turnos em um dia. Redistribua as aulas. |
 | Carga diária excedida | A quantidade de aulas do professor no dia supera oito horas, considerando aulas de 50 minutos. |
 
-Os parâmetros acima descrevem as verificações implementadas no Chronos. Nos avisos de jornada, a severidade pode ser forte ou potencial conforme a participação dos professores nas ofertas envolvidas. Leia a mensagem concreta do aviso antes de decidir.
+Os parâmetros acima descrevem as verificações implementadas no SIGHORA. Nos avisos de jornada, a severidade pode ser forte ou potencial conforme a participação dos professores nas ofertas envolvidas. Leia a mensagem concreta do aviso antes de decidir.
 
 ### Localizar e corrigir um conflito
 

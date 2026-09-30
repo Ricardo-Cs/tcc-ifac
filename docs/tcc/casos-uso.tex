@@ -1,7 +1,7 @@
 \section{Casos de uso}
 \label{sub_cap_casos_uso}
 
-Com base nos requisitos funcionais apresentados na Seção~\ref{sub_cap_requis_func}, elaborou-se o modelo de casos de uso (UC) do Chronos, que descreve o sistema pela visão de quem o utiliza. O modelo reúne vinte casos de uso, distribuídos em quatro diagramas \ac{uml} segundo o momento de uso do sistema: acesso e usuários; cadastros, ofertas e restrições; planejamento da grade; e consultas e exportação.
+Com base nos requisitos funcionais apresentados na Seção~\ref{sub_cap_requis_func}, elaborou-se o modelo de casos de uso (UC) do SIGHORA, que descreve o sistema pela visão de quem o utiliza. O modelo reúne vinte casos de uso, distribuídos em quatro diagramas \ac{uml} segundo o momento de uso do sistema: acesso e usuários; cadastros, ofertas e restrições; planejamento da grade; e consultas e exportação.
 
 Cada caso de uso corresponde a um objetivo completo de um ator. Por isso, não foram empregados os relacionamentos \textit{include} e \textit{extend}: a reavaliação de conflitos, comum aos casos de uso que alteram a grade, é executada pelo próprio sistema e não é objetivo de nenhum ator; assim, ela é tratada como etapa desses casos de uso, e não como um caso de uso separado. Já as variações de um mesmo objetivo, como mover ou remover uma aula, foram descritas como fluxos alternativos.
 
@@ -36,7 +36,7 @@ A Figura~\ref{fig_uc_cadastros} reúne os casos de uso que preparam os dados a p
 
 Gerenciar a matriz de horários (UC04) é exclusivo do Administrador, conforme o RF05. Nele se definem os turnos do câmpus, o seu horário de início, a quantidade de aulas, os intervalos e a duração da aula, a partir dos quais o sistema gera as faixas de horário em que as aulas são alocadas. Por sustentar toda a grade, a matriz não pode ser alterada enquanto houver aula alocada ou restrição de professor na faixa afetada (RN03).
 
-O caso de uso central do grupo é Gerenciar ofertas (UC12), que define, para o período letivo, quais disciplinas serão ministradas para quais turmas, por quais professores e com quantas aulas semanais; é ele que produz as aulas a alocar na etapa seguinte. Gerenciar restrições de professor (UC13) registra as indisponibilidades de horário informadas pelos professores. O levantamento junto a eles acontece fora do sistema, e a Comissão lança no Chronos cada restrição recebida, com o motivo e, quando houver, a indicação de amparo legal.
+O caso de uso central do grupo é Gerenciar ofertas (UC12), que define, para o período letivo, quais disciplinas serão ministradas para quais turmas, por quais professores e com quantas aulas semanais; é ele que produz as aulas a alocar na etapa seguinte. Gerenciar restrições de professor (UC13) registra as indisponibilidades de horário informadas pelos professores. O levantamento junto a eles acontece fora do sistema, e a Comissão lança no SIGHORA cada restrição recebida, com o motivo e, quando houver, a indicação de amparo legal.
 
 \begin{figure}[H]
 \centering

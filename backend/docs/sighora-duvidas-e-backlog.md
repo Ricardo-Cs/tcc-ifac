@@ -1,4 +1,4 @@
-# Chronos — dúvidas pendentes e backlog de implementação
+# SIGHORA — dúvidas pendentes e backlog de implementação
 
 Estado em: agosto/2026, após análise da Resolução CONSU/IFAC nº 116/2022 (RAD),
 da planilha da comissão, da grade real da turma e das respostas do Prof. Jonas

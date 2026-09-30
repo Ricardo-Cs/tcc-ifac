@@ -19,7 +19,7 @@
  * diária). O resultado é só um PONTO DE PARTIDA: alocações comuns, criadas uma
  * a uma exatamente como o arrasto manual do catálogo faria — a comissão
  * continua livre para mover, remover ou aceitar qualquer conflito que o motor
- * acender depois. Chronos não gera a grade de forma autoritativa; isto só
+ * acender depois. SIGHORA não gera a grade de forma autoritativa; isto só
  * poupa o trabalho braçal de arrastar as ofertas óbvias uma por uma.
  *
  * Evita ativamente (não cria mesmo sem checagem de conflito depois):

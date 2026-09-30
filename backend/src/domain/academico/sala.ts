@@ -3,7 +3,7 @@ import { TipoSala } from './enums';
 // ──────────────────────────────── Sala ────────────────────────────────
 // Espaço físico onde uma aula pode ser alocada. `nome` é único; `tipo` casa
 // com o `tipoSalaRequerido` da disciplina (informação para a comissão, não
-// bloqueio — Chronos não impede alocar fora do tipo).
+// bloqueio — SIGHORA não impede alocar fora do tipo).
 
 export interface Sala {
   id: string;
