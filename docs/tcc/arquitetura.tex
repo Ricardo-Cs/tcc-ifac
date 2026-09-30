@@ -15,9 +15,9 @@ O \ac{sighora} é uma aplicação web (RNF01) composta por três partes: uma int
 \subsection{Organização da API}
 \label{sub_cap_arquitetura_api}
 
-A \ac{api} está dividida em quatro camadas. A camada de \textbf{apresentação} recebe as requisições, valida os dados de entrada e devolve as respostas. A camada de \textbf{aplicação} coordena cada operação, como alocar uma aula ou publicar a grade. A camada de \textbf{domínio} contém as regras de negócio e declara, por meio de interfaces, os dados de que precisa. A camada de \textbf{infraestrutura} implementa essas interfaces, lendo e gravando no banco.
+A \ac{api} está dividida nas quatro camadas descritas por \citeonline{evans2003}. A camada de \textbf{apresentação} recebe as requisições, valida os dados de entrada e devolve as respostas. A camada de \textbf{aplicação} coordena cada operação, como alocar uma aula ou publicar a grade. A camada de \textbf{domínio} contém as regras de negócio. A camada de \textbf{infraestrutura} lê e grava no banco.
 
-As dependências apontam sempre para o domínio, que não depende de \textit{framework} nem de banco de dados. Assim, as regras de negócio podem ser testadas isoladamente, com dados montados em memória (RNF06).
+Diferentemente desse modelo, em que o domínio usa os serviços da infraestrutura, no \ac{sighora} o domínio declara, por meio de interfaces, os dados de que precisa, e a infraestrutura implementa essas interfaces. No padrão portas e adaptadores \cite{cockburn2005}, essas interfaces são as portas, e as implementações, os adaptadores. Assim, as dependências apontam sempre para o domínio, que não depende de \textit{framework} nem de banco de dados, e as regras de negócio podem ser testadas isoladamente, com dados montados em memória (RNF06).
 
 % ------------------------------------------------------------
 \subsection{Avaliação de conflitos}
