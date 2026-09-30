@@ -28,7 +28,7 @@
       <td class="px-4 py-3">
         @if (p.ativo) {
           <span
-            class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700"
+            class="inline-flex items-center rounded-full bg-sucesso/10 px-2 py-0.5 text-xs font-medium text-sucesso"
             >Ativo</span
           >
         } @else {
@@ -211,8 +211,8 @@
       <div class="grid gap-2">
         <div class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span>{{ previa.totalLinhas }} linha(s) no arquivo</span>
-          <span class="text-emerald-700">{{ contarAcao(previa, 'CRIAR') }} a criar</span>
-          <span class="text-sky-700">{{ contarAcao(previa, 'ATUALIZAR') }} a atualizar</span>
+          <span class="text-sucesso">{{ contarAcao(previa, 'CRIAR') }} a criar</span>
+          <span class="text-info">{{ contarAcao(previa, 'ATUALIZAR') }} a atualizar</span>
           @if (previa.erros.length > 0) {
             <span class="text-destructive">{{ previa.erros.length }} com erro</span>
           }
@@ -239,12 +239,12 @@
                   <td class="px-2 py-1">
                     @if (linha.acao === 'CRIAR') {
                       <span
-                        class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[0.65rem] font-medium text-emerald-700"
+                        class="inline-flex items-center rounded-full bg-sucesso/10 px-2 py-0.5 text-[0.65rem] font-medium text-sucesso"
                         >Criar</span
                       >
                     } @else {
                       <span
-                        class="inline-flex items-center rounded-full bg-sky-100 px-2 py-0.5 text-[0.65rem] font-medium text-sky-700"
+                        class="inline-flex items-center rounded-full bg-info/10 px-2 py-0.5 text-[0.65rem] font-medium text-info"
                         >Atualizar</span
                       >
                     }
@@ -267,8 +267,8 @@
       <div class="grid gap-2 rounded-md border border-border p-3 text-xs">
         <div class="flex flex-wrap gap-3 text-muted-foreground">
           <span>{{ resultado.totalLinhas }} linha(s)</span>
-          <span class="text-emerald-700">{{ resultado.criados }} criado(s)</span>
-          <span class="text-sky-700">{{ resultado.atualizados }} atualizado(s)</span>
+          <span class="text-sucesso">{{ resultado.criados }} criado(s)</span>
+          <span class="text-info">{{ resultado.atualizados }} atualizado(s)</span>
           @if (resultado.erros.length > 0) {
             <span class="text-destructive">{{ resultado.erros.length }} com erro</span>
           }

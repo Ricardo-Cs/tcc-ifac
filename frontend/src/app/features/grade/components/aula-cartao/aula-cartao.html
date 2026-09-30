@@ -18,6 +18,16 @@
 >
   <div class="flex items-center justify-between gap-1">
     <span class="flex items-center gap-1">
+      @if (severidade(); as sev) {
+        <ng-icon
+          [name]="sev.icone"
+          size="0.8rem"
+          class="shrink-0"
+          [class]="sev.classe"
+          aria-hidden="true"
+        />
+        <span class="sr-only">{{ sev.rotulo }}:</span>
+      }
       <strong class="text-[0.82rem]">{{ aula().disciplina?.codigo ?? '—' }}</strong>
       @if (vendoTodos() && vm().sigla) {
         <span
@@ -33,9 +43,10 @@
         size="icon-xs"
         type="button"
         title="Remover alocação"
+        aria-label="Remover alocação"
         (click)="remover.emit(aula())"
       >
-        ×
+        <ng-icon name="lucideX" size="0.8rem" aria-hidden="true" />
       </button>
     }
   </div>
@@ -53,8 +64,8 @@
   @if (editavel()) {
     <button
       type="button"
-      class="mt-0.5 w-fit rounded px-1 py-px text-left text-[0.7rem] underline decoration-dotted underline-offset-2 transition-colors hover:bg-background/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-      [class]="aula().sala ? 'text-muted-foreground' : 'text-muted-foreground/70'"
+      class="mt-0.5 w-fit rounded px-1 py-px text-left text-[0.7rem] text-muted-foreground underline decoration-dotted underline-offset-2 transition-colors hover:bg-background/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      [class.italic]="!aula().sala"
       [title]="aula().sala ? 'Trocar a sala' : 'Definir a sala'"
       (click)="definirSala.emit(aula())"
     >

@@ -5,7 +5,6 @@ import { lucideCalendarOff, lucideTrash2 } from '@ng-icons/lucide';
 import { forkJoin } from 'rxjs';
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmCard } from '@spartan-ng/helm/card';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { AcademicoApi } from '../../core/api/academico-api';
 import { mensagemErro } from '../../core/api/erro-http';
@@ -62,7 +61,6 @@ const RASCUNHO_VAZIO: RascunhoRestricao = {
     NgIcon,
     HlmBadge,
     HlmButton,
-    HlmCard,
     HlmInput,
     FormDialogComponent,
     ConfirmDialogComponent,
