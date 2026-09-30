@@ -185,3 +185,19 @@ export interface CriarOferta {
 }
 
 export type AtualizarOferta = Partial<CriarOferta>;
+
+export interface AulaDoTurno {
+  ordem: number;
+  horaInicio: string;
+  horaFim: string;
+}
+
+export interface HorarioTurno {
+  turno: Turno;
+  aulas: AulaDoTurno[];
+}
+
+export interface NovaAulaDoTurno {
+  horaInicio: string;
+  horaFim: string;
+}

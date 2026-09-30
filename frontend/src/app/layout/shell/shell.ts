@@ -1,7 +1,22 @@
-import { afterNextRender, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideBookOpen,
@@ -10,6 +25,7 @@ import {
   lucideChevronLeft,
   lucideChevronRight,
   lucideClipboardList,
+  lucideClock,
   lucideDoorOpen,
   lucideGraduationCap,
   lucideHistory,
@@ -58,6 +74,7 @@ const CONSULTA_DESKTOP = '(min-width: 1024px)';
       lucideChevronLeft,
       lucideChevronRight,
       lucideClipboardList,
+      lucideClock,
       lucideDoorOpen,
       lucideGraduationCap,
       lucideHistory,
@@ -92,7 +109,7 @@ export class ShellComponent {
     if (!nome) return '?';
     const palavras = nome.split(/\s+/);
     const primeira = palavras[0][0];
-    const ultima = palavras.length > 1 ? palavras[palavras.length - 1][0] : palavras[0][1] ?? '';
+    const ultima = palavras.length > 1 ? palavras[palavras.length - 1][0] : (palavras[0][1] ?? '');
     return (primeira + ultima).toUpperCase();
   });
 
@@ -124,7 +141,9 @@ export class ShellComponent {
 
   readonly oculta = computed(() => !this.desktop() && !this.menuMobileAberto());
 
-  readonly menuExpandido = computed(() => (this.desktop() ? !this.recolhida() : this.menuMobileAberto()));
+  readonly menuExpandido = computed(() =>
+    this.desktop() ? !this.recolhida() : this.menuMobileAberto(),
+  );
 
   private readonly atalho = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘B' : 'Ctrl+B';
 
@@ -151,7 +170,9 @@ export class ShellComponent {
 
     const aoMudarLargura = (e: MediaQueryListEvent) => this.desktop.set(e.matches);
     this.consultaDesktop.addEventListener('change', aoMudarLargura);
-    this.destroyRef.onDestroy(() => this.consultaDesktop.removeEventListener('change', aoMudarLargura));
+    this.destroyRef.onDestroy(() =>
+      this.consultaDesktop.removeEventListener('change', aoMudarLargura),
+    );
 
     this.router.events
       .pipe(

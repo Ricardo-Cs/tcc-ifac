@@ -7,6 +7,7 @@ import { GradeConsultaComponent } from './features/grade-consulta/grade-consulta
 import { ProfessoresComponent } from './features/professores/professores';
 import { TurmasComponent } from './features/turmas/turmas';
 import { SalasComponent } from './features/salas/salas';
+import { HorariosComponent } from './features/horarios/horarios';
 import { OfertasComponent } from './features/ofertas/ofertas';
 import { DisponibilidadesComponent } from './features/disponibilidades/disponibilidades';
 import { LoginComponent } from './features/login/login';
@@ -68,6 +69,12 @@ export const routes: Routes = [
         component: PeriodosComponent,
         canActivate: [escritaGuard],
         data: { titulo: 'Períodos letivos' },
+      },
+      {
+        path: 'horarios',
+        component: HorariosComponent,
+        canActivate: [escritaGuard],
+        data: { titulo: 'Horário de funcionamento' },
       },
       {
         path: 'ofertas',

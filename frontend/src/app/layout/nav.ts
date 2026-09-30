@@ -18,17 +18,28 @@ export const NAV: readonly GrupoNav[] = [
   {
     titulo: 'Cadastros',
     itens: [
-      { rota: '/cursos', rotulo: 'Cursos', icone: 'lucideSchool', papeis: ESCRITA },
-      { rota: '/professores', rotulo: 'Professores', icone: 'lucideUsers', papeis: ESCRITA },
-      { rota: '/disciplinas', rotulo: 'Disciplinas', icone: 'lucideBookOpen', papeis: ESCRITA },
-      { rota: '/turmas', rotulo: 'Turmas', icone: 'lucideGraduationCap', papeis: ESCRITA },
-      { rota: '/salas', rotulo: 'Salas', icone: 'lucideLandmark', papeis: ESCRITA },
       {
         rota: '/periodos',
         rotulo: 'Períodos letivos',
         icone: 'lucideCalendarRange',
         papeis: ESCRITA,
       },
+      {
+        rota: '/horarios',
+        rotulo: 'Horário de funcionamento',
+        icone: 'lucideClock',
+        papeis: ESCRITA,
+      },
+      { rota: '/cursos', rotulo: 'Cursos', icone: 'lucideSchool', papeis: ESCRITA },
+      { rota: '/disciplinas', rotulo: 'Disciplinas', icone: 'lucideBookOpen', papeis: ESCRITA },
+      { rota: '/turmas', rotulo: 'Turmas', icone: 'lucideGraduationCap', papeis: ESCRITA },
+      { rota: '/professores', rotulo: 'Professores', icone: 'lucideUsers', papeis: ESCRITA },
+      { rota: '/salas', rotulo: 'Salas', icone: 'lucideLandmark', papeis: ESCRITA },
+    ],
+  },
+  {
+    titulo: 'Planejamento',
+    itens: [
       { rota: '/ofertas', rotulo: 'Ofertas', icone: 'lucideLayers', papeis: ESCRITA },
       {
         rota: '/disponibilidades',
@@ -36,11 +47,6 @@ export const NAV: readonly GrupoNav[] = [
         icone: 'lucideCalendarDays',
         papeis: ESCRITA,
       },
-    ],
-  },
-  {
-    titulo: 'Planejamento',
-    itens: [
       {
         rota: '/planejamento',
         rotulo: 'Planejamento de Horários',

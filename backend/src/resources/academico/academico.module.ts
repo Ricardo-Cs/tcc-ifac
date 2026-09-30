@@ -7,6 +7,7 @@ import { TURMAS_REPOSITORY } from '@domain/academico/turma';
 import { SALAS_REPOSITORY } from '@domain/academico/sala';
 import { OFERTAS_REPOSITORY } from '@domain/academico/oferta';
 import { RESTRICOES_PROFESSOR_REPOSITORY } from '@domain/academico/restricao-professor';
+import { HORARIOS_REPOSITORY } from '@domain/academico/horario';
 import { CursosService } from '@application/academico/cursos.service';
 import { ProfessoresService } from '@application/academico/professores.service';
 import { ImportarProfessoresUseCase } from '@application/academico/importar-professores.use-case';
@@ -15,6 +16,7 @@ import { TurmasService } from '@application/academico/turmas.service';
 import { SalasService } from '@application/academico/salas.service';
 import { OfertasService } from '@application/academico/ofertas.service';
 import { RestricoesProfessorService } from '@application/academico/restricoes-professor.service';
+import { HorariosService } from '@application/academico/horarios.service';
 import { CursoEntity } from '@infrastructure/persistence/typeorm/entities/academico/curso.entity';
 import { ProfessorEntity } from '@infrastructure/persistence/typeorm/entities/academico/professor.entity';
 import { DisciplinaEntity } from '@infrastructure/persistence/typeorm/entities/academico/disciplina.entity';
@@ -31,6 +33,7 @@ import { TypeormTurmasRepository } from '@infrastructure/persistence/typeorm/rep
 import { TypeormSalasRepository } from '@infrastructure/persistence/typeorm/repositories/academico/salas.repository';
 import { TypeormOfertasRepository } from '@infrastructure/persistence/typeorm/repositories/academico/ofertas.repository';
 import { TypeormRestricoesProfessorRepository } from '@infrastructure/persistence/typeorm/repositories/academico/restricoes-professor.repository';
+import { SqlHorariosRepository } from '@infrastructure/persistence/sql/horarios.repository';
 import { GradeHorariaModule } from '@resources/grade-horaria/grade-horaria.module';
 import { CursosController } from './cursos/cursos.controller';
 import { ProfessoresController } from './professores/professores.controller';
@@ -39,6 +42,7 @@ import { TurmasController } from './turmas/turmas.controller';
 import { SalasController } from './salas/salas.controller';
 import { OfertasController } from './ofertas/ofertas.controller';
 import { RestricoesProfessorController } from './restricoes-professor/restricoes-professor.controller';
+import { HorariosController } from './horarios/horarios.controller';
 
 @Module({
   imports: [
@@ -63,6 +67,7 @@ import { RestricoesProfessorController } from './restricoes-professor/restricoes
     SalasController,
     OfertasController,
     RestricoesProfessorController,
+    HorariosController,
   ],
   providers: [
     CursosService,
@@ -73,6 +78,7 @@ import { RestricoesProfessorController } from './restricoes-professor/restricoes
     SalasService,
     OfertasService,
     RestricoesProfessorService,
+    HorariosService,
     { provide: CURSOS_REPOSITORY, useClass: TypeormCursosRepository },
     { provide: PROFESSORES_REPOSITORY, useClass: TypeormProfessoresRepository },
     { provide: DISCIPLINAS_REPOSITORY, useClass: TypeormDisciplinasRepository },
@@ -83,6 +89,7 @@ import { RestricoesProfessorController } from './restricoes-professor/restricoes
       provide: RESTRICOES_PROFESSOR_REPOSITORY,
       useClass: TypeormRestricoesProfessorRepository,
     },
+    { provide: HORARIOS_REPOSITORY, useClass: SqlHorariosRepository },
   ],
 })
 export class AcademicoModule {}

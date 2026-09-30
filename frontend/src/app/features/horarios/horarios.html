@@ -1,0 +1,99 @@
+<div class="grid gap-4 p-6">
+  <p class="text-sm text-muted-foreground">
+    Os horários de cada turno valem para todos os dias da semana e todos os períodos letivos.
+  </p>
+
+  @if (carregando()) {
+    <p class="text-sm text-muted-foreground">Carregando…</p>
+  } @else {
+    <div class="grid items-start gap-4 lg:grid-cols-3">
+      @for (t of turnos(); track t.turno) {
+        <section class="rounded-xl border border-border bg-card p-5">
+          <div class="flex items-center gap-2">
+            <ng-icon name="lucideClock" size="1.1rem" class="text-primary" />
+            <h2 class="text-sm font-semibold tracking-tight">{{ rotuloTurno(t.turno) }}</h2>
+            <span class="ml-auto text-xs text-muted-foreground">{{ t.aulas.length }} aulas</span>
+          </div>
+
+          <div class="mt-4 grid gap-2">
+            @for (a of t.aulas; track $index; let ultima = $last) {
+              <div class="flex items-center gap-2">
+                <span class="w-7 text-xs text-muted-foreground tabular-nums"
+                  >{{ $index + 1 }}ª</span
+                >
+                <input
+                  hlmInput
+                  type="time"
+                  class="flex-1 tabular-nums"
+                  [attr.aria-label]="'Início da ' + ($index + 1) + 'ª aula'"
+                  [ngModel]="a.horaInicio"
+                  (ngModelChange)="atualizarAula(t.turno, $index, 'horaInicio', $event)"
+                />
+                <span class="text-xs text-muted-foreground">–</span>
+                <input
+                  hlmInput
+                  type="time"
+                  class="flex-1 tabular-nums"
+                  [attr.aria-label]="'Fim da ' + ($index + 1) + 'ª aula'"
+                  [ngModel]="a.horaFim"
+                  (ngModelChange)="atualizarAula(t.turno, $index, 'horaFim', $event)"
+                />
+                @if (ultima && t.aulas.length > 1) {
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon-sm"
+                    type="button"
+                    title="Remover última aula"
+                    (click)="removerUltimaAula(t.turno)"
+                  >
+                    <ng-icon name="lucideX" size="1rem" />
+                  </button>
+                } @else {
+                  <span class="size-8 shrink-0"></span>
+                }
+              </div>
+            }
+          </div>
+
+          <button
+            hlmBtn
+            variant="outline"
+            size="sm"
+            type="button"
+            class="mt-3"
+            (click)="adicionarAula(t.turno)"
+          >
+            <ng-icon name="lucidePlus" size="1rem" class="mr-1" /> Adicionar aula
+          </button>
+
+          @if (t.erro) {
+            <p class="mt-3 text-xs text-destructive">{{ t.erro }}</p>
+          }
+
+          <div class="mt-4 flex justify-end gap-2">
+            <button
+              hlmBtn
+              variant="ghost"
+              size="sm"
+              type="button"
+              [disabled]="!alterado(t) || t.salvando"
+              (click)="descartar(t.turno)"
+            >
+              Descartar
+            </button>
+            <button
+              hlmBtn
+              size="sm"
+              type="button"
+              [disabled]="!alterado(t) || t.salvando"
+              (click)="salvar(t.turno)"
+            >
+              {{ t.salvando ? 'Salvando…' : 'Salvar' }}
+            </button>
+          </div>
+        </section>
+      }
+    </div>
+  }
+</div>
