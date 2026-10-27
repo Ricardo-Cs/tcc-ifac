@@ -1,5 +1,6 @@
 import {
   LimiteDaOfertaError,
+  garantirAulasSemanaComportaAlocadas,
   garantirHorarioLivreNaOferta,
   garantirVagaNaOferta,
 } from './limites-da-oferta';
@@ -26,6 +27,19 @@ describe('garantirHorarioLivreNaOferta', () => {
 
   it('recusa quando a oferta já ocupa o horário', () => {
     expect(() => garantirHorarioLivreNaOferta(true)).toThrow(
+      LimiteDaOfertaError,
+    );
+  });
+});
+
+describe('garantirAulasSemanaComportaAlocadas', () => {
+  it('permite reduzir até o número de aulas já alocadas', () => {
+    expect(() => garantirAulasSemanaComportaAlocadas(3, 4)).not.toThrow();
+    expect(() => garantirAulasSemanaComportaAlocadas(4, 4)).not.toThrow();
+  });
+
+  it('recusa reduzir abaixo das aulas já alocadas', () => {
+    expect(() => garantirAulasSemanaComportaAlocadas(4, 3)).toThrow(
       LimiteDaOfertaError,
     );
   });

@@ -18,7 +18,7 @@ export class SqlAceitesRepository implements AceitesRepository {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
   async chavesDoPeriodo(periodoLetivoId: string): Promise<Set<string>> {
-    const rows = await this.dataSource.query(
+    const rows = await this.dataSource.query<{ chave: string }[]>(
       `SELECT ca.chave
          FROM conflito_aceito ca
          JOIN alocacao_aula a ON a.id = ca.alocacao_id

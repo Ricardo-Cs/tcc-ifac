@@ -23,24 +23,104 @@ import {
 } from '../../../domain/grade-horaria/snapshot';
 import { SnapshotLoader } from '@domain/grade-horaria/ports';
 
+// Formato das linhas devolvidas pelo `pg`; numeric chega como string.
+interface PeriodoRow {
+  ano: number;
+  semestre: number;
+}
+
+interface AlocacaoRow {
+  id: string;
+  oferta_id: string;
+  slot_horario_id: string;
+  sala_id: string | null;
+  grupo_bloco: string | null;
+  version: number;
+}
+
+interface OfertaRow {
+  id: string;
+  turma_id: string;
+  disciplina_id: string;
+  aulas_semana: number;
+}
+
+interface ProfessorOfertaRow {
+  oferta_id: string;
+  professor_id: string;
+  proporcao_carga: string;
+}
+
+interface ProfessorRow {
+  id: string;
+  nome: string;
+  grupo_regime: string | null;
+  ajuste_carga_horas: number | null;
+  ajuste_carga_motivo: string | null;
+}
+
+interface TurmaRow {
+  id: string;
+  nome: string;
+  curso_id: string;
+}
+
+interface CursoRow {
+  id: string;
+  nome: string;
+  sigla: string;
+  modalidade: string;
+  turno_padrao: string;
+}
+
+interface DisciplinaRow {
+  id: string;
+  codigo: string;
+  nome: string;
+  tipo_sala_requerido: string | null;
+}
+
+interface SalaRow {
+  id: string;
+  nome: string;
+  tipo: string;
+}
+
+interface SlotRow {
+  id: string;
+  codigo: string;
+  dia_semana: number;
+  turno: string;
+  ordem: number;
+  hora_inicio: string;
+  hora_fim: string;
+}
+
+interface RestricaoRow {
+  professor_id: string;
+  slot_horario_id: string;
+  amparo_legal: boolean;
+}
+
 @Injectable()
 export class SqlSnapshotLoader implements SnapshotLoader {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
   async carregar(periodoLetivoId: string): Promise<DadosSnapshot> {
-    const periodoRows = await this.dataSource.query(
+    const periodoRows = await this.dataSource.query<PeriodoRow[]>(
       `SELECT ano, semestre FROM periodo_letivo WHERE id = $1`,
       [periodoLetivoId],
     );
-    const periodoAtual = periodoRows[0];
+    const periodoAtual = periodoRows[0] as PeriodoRow | undefined;
 
     let periodoAnteriorId: string | null = null;
     if (periodoAtual && Number(periodoAtual.semestre) === 2) {
-      const anterioresRows = await this.dataSource.query(
+      const anterioresRows = await this.dataSource.query<{ id: string }[]>(
         `SELECT id FROM periodo_letivo WHERE ano = $1 AND semestre = 1`,
         [periodoAtual.ano],
       );
-      periodoAnteriorId = anterioresRows[0]?.id ?? null;
+      periodoAnteriorId =
+        (anterioresRows[0] as { id: string } | undefined)?.id ?? null;
     }
 
     const [
@@ -58,72 +138,72 @@ export class SqlSnapshotLoader implements SnapshotLoader {
       alocacoesAnuaisRows,
       profOfertaAnuaisRows,
     ] = await Promise.all([
-      this.dataSource.query(
+      this.dataSource.query<AlocacaoRow[]>(
         `SELECT id, oferta_id, slot_horario_id, sala_id, grupo_bloco, version
            FROM alocacao_aula
           WHERE periodo_letivo_id = $1`,
         [periodoLetivoId],
       ),
-      this.dataSource.query(
+      this.dataSource.query<OfertaRow[]>(
         `SELECT id, turma_id, disciplina_id, aulas_semana
            FROM oferta_disciplina
           WHERE periodo_letivo_id = $1`,
         [periodoLetivoId],
       ),
-      this.dataSource.query(
+      this.dataSource.query<ProfessorOfertaRow[]>(
         `SELECT po.oferta_id, po.professor_id, po.proporcao_carga
            FROM professor_oferta po
            JOIN oferta_disciplina o ON o.id = po.oferta_id
           WHERE o.periodo_letivo_id = $1`,
         [periodoLetivoId],
       ),
-      this.dataSource.query(
+      this.dataSource.query<ProfessorRow[]>(
         `SELECT id, nome, grupo_regime, ajuste_carga_horas, ajuste_carga_motivo
            FROM professor`,
       ),
-      this.dataSource.query(`SELECT id, nome, curso_id FROM turma`),
-      this.dataSource.query(
+      this.dataSource.query<TurmaRow[]>(`SELECT id, nome, curso_id FROM turma`),
+      this.dataSource.query<CursoRow[]>(
         `SELECT id, nome, sigla, modalidade, turno_padrao FROM curso`,
       ),
-      this.dataSource.query(
+      this.dataSource.query<DisciplinaRow[]>(
         `SELECT id, codigo, nome, tipo_sala_requerido FROM disciplina`,
       ),
-      this.dataSource.query(`SELECT id, nome, tipo FROM sala`),
-      this.dataSource.query(
+      this.dataSource.query<SalaRow[]>(`SELECT id, nome, tipo FROM sala`),
+      this.dataSource.query<SlotRow[]>(
         `SELECT id, codigo, dia_semana, turno, ordem, hora_inicio, hora_fim FROM slot_horario`,
       ),
-      this.dataSource.query(
+      this.dataSource.query<RestricaoRow[]>(
         `SELECT professor_id, slot_horario_id, amparo_legal
            FROM restricao_professor
           WHERE periodo_letivo_id = $1`,
         [periodoLetivoId],
       ),
       periodoAnteriorId
-        ? this.dataSource.query(
+        ? this.dataSource.query<OfertaRow[]>(
             `SELECT id, turma_id, disciplina_id, aulas_semana
                FROM oferta_disciplina
               WHERE periodo_letivo_id = $1 AND regime = 'ANUAL'`,
             [periodoAnteriorId],
           )
-        : Promise.resolve([]),
+        : Promise.resolve<OfertaRow[]>([]),
       periodoAnteriorId
-        ? this.dataSource.query(
+        ? this.dataSource.query<AlocacaoRow[]>(
             `SELECT a.id, a.oferta_id, a.slot_horario_id, a.sala_id, a.grupo_bloco, a.version
                FROM alocacao_aula a
                JOIN oferta_disciplina o ON o.id = a.oferta_id
               WHERE o.periodo_letivo_id = $1 AND o.regime = 'ANUAL'`,
             [periodoAnteriorId],
           )
-        : Promise.resolve([]),
+        : Promise.resolve<AlocacaoRow[]>([]),
       periodoAnteriorId
-        ? this.dataSource.query(
+        ? this.dataSource.query<ProfessorOfertaRow[]>(
             `SELECT po.oferta_id, po.professor_id, po.proporcao_carga
                FROM professor_oferta po
                JOIN oferta_disciplina o ON o.id = po.oferta_id
               WHERE o.periodo_letivo_id = $1 AND o.regime = 'ANUAL'`,
             [periodoAnteriorId],
           )
-        : Promise.resolve([]),
+        : Promise.resolve<ProfessorOfertaRow[]>([]),
     ]);
 
     const todasOfertasRows = [...ofertasRows, ...ofertasAnuaisRows];

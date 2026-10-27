@@ -31,7 +31,6 @@ export class GradeToolbarComponent {
   readonly gerarInicial = output<void>();
   readonly limpar = output<void>();
 
-  readonly pillFraco = computed(() => pillSeveridade('FRACO'));
   readonly pillPotencial = computed(() => pillSeveridade('POTENCIAL'));
   readonly pillForte = computed(() => pillSeveridade('FORTE'));
 

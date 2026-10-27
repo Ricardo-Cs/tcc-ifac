@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Inject,
   Injectable,
   NotFoundException,
@@ -17,6 +18,7 @@ import type { OfertasRepository } from '@domain/academico/oferta';
 import { TURMAS_REPOSITORY } from '@domain/academico/turma';
 import type { TurmasRepository } from '@domain/academico/turma';
 import { RegimeOferta } from '@domain/academico/enums';
+import { LimiteDaOfertaError } from '@domain/grade-horaria/limites-da-oferta';
 
 export type CriarOfertaEntrada = Omit<CriarOfertaInput, 'regime'>;
 export type AtualizarOfertaEntrada = Omit<AtualizarOfertaInput, 'regime'>;
@@ -57,10 +59,14 @@ export class OfertasService {
     const regime = input.turmaId
       ? await this.regimeDaTurma(input.turmaId)
       : undefined;
-    const oferta = await this.ofertas.atualizar(id, {
-      ...input,
-      ...(regime ? { regime } : {}),
-    });
+    const oferta = await this.ofertas
+      .atualizar(id, { ...input, ...(regime ? { regime } : {}) })
+      .catch((erro: unknown) => {
+        if (erro instanceof LimiteDaOfertaError) {
+          throw new ConflictException(erro.message);
+        }
+        throw erro;
+      });
     if (!oferta) {
       throw new NotFoundException(`Oferta ${id} não encontrada.`);
     }

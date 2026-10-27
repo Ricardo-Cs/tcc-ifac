@@ -53,7 +53,8 @@ function agruparPorProfessor(
 ): Map<string, Map<number, DiaDoProfessor>> {
   const porProfessor = new Map<string, Map<number, DiaDoProfessor>>();
   for (const dia of diasPorProfessor(snapshot)) {
-    const dias = porProfessor.get(dia.professorId) ?? new Map();
+    const dias =
+      porProfessor.get(dia.professorId) ?? new Map<number, DiaDoProfessor>();
     dias.set(dia.dia, dia);
     porProfessor.set(dia.professorId, dias);
   }

@@ -13,6 +13,7 @@ import {
   OfertasRepository,
   ProfessorOfertaInput,
 } from '@domain/academico/oferta';
+import { garantirAulasSemanaComportaAlocadas } from '@domain/grade-horaria/limites-da-oferta';
 import { OfertaDisciplinaEntity } from '../../entities/academico/oferta-disciplina.entity';
 import { OfertaSalaEntity } from '../../entities/academico/oferta-sala.entity';
 import { ProfessorOfertaEntity } from '../../entities/academico/professor-oferta.entity';
@@ -126,6 +127,9 @@ export class TypeormOfertasRepository implements OfertasRepository {
     }
     try {
       await this.ofertas.manager.transaction(async (em) => {
+        if (input.aulasSemana !== undefined) {
+          await this.recusarReducaoAbaixoDasAlocadas(em, id, input.aulasSemana);
+        }
         const entidade = await em.preload(OfertaDisciplinaEntity, {
           id,
           ...(input.turmaId ? { turma: { id: input.turmaId } } : {}),
@@ -159,6 +163,25 @@ export class TypeormOfertasRepository implements OfertasRepository {
     } catch (erro) {
       throw traduzErro(erro);
     }
+  }
+
+  /**
+   * Trava a oferta (a mesma trava da alocação) e conta as aulas dela na grade,
+   * para que uma alocação simultânea não escape da checagem.
+   */
+  private async recusarReducaoAbaixoDasAlocadas(
+    em: EntityManager,
+    id: string,
+    aulasSemana: number,
+  ): Promise<void> {
+    await em.query(`SELECT 1 FROM oferta_disciplina WHERE id = $1 FOR UPDATE`, [
+      id,
+    ]);
+    const [{ total }] = await em.query<{ total: number }[]>(
+      `SELECT count(*)::int AS total FROM alocacao_aula WHERE oferta_id = $1`,
+      [id],
+    );
+    garantirAulasSemanaComportaAlocadas(Number(total), aulasSemana);
   }
 
   async remover(id: string): Promise<boolean> {

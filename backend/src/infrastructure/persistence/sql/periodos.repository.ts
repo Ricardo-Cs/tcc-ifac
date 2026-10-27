@@ -11,7 +11,7 @@ export class SqlPeriodosRepository implements PeriodosRepository {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
   async ativoId(): Promise<string | null> {
-    const rows = await this.dataSource.query(
+    const rows = await this.dataSource.query<{ id: string }[]>(
       `SELECT id FROM periodo_letivo WHERE ativo = true LIMIT 1`,
     );
     return rows.length > 0 ? rows[0].id : null;
@@ -20,7 +20,9 @@ export class SqlPeriodosRepository implements PeriodosRepository {
   async snapshotPublicadoPorCodigo(
     codigo: string,
   ): Promise<Record<string, unknown> | null> {
-    const rows = await this.dataSource.query(
+    const rows = await this.dataSource.query<
+      { grade_publicada: Record<string, unknown> | null }[]
+    >(
       `SELECT grade_publicada FROM periodo_letivo WHERE codigo = $1 AND status = 'PUBLICADO' LIMIT 1`,
       [codigo],
     );
@@ -28,7 +30,7 @@ export class SqlPeriodosRepository implements PeriodosRepository {
   }
 
   async listarPublicados(): Promise<PeriodoPublicadoResumo[]> {
-    const rows = await this.dataSource.query(
+    const rows = await this.dataSource.query<Record<string, unknown>[]>(
       `SELECT codigo, descricao, ano, semestre,
               to_char(data_inicio, 'YYYY-MM-DD') AS data_inicio,
               to_char(data_fim, 'YYYY-MM-DD') AS data_fim
@@ -36,7 +38,7 @@ export class SqlPeriodosRepository implements PeriodosRepository {
        WHERE status = 'PUBLICADO'
        ORDER BY ano DESC, semestre DESC`,
     );
-    return rows.map((r: Record<string, unknown>) => ({
+    return rows.map((r) => ({
       codigo: r.codigo as string,
       descricao: (r.descricao as string | null) ?? null,
       ano: Number(r.ano),

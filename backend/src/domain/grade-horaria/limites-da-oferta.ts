@@ -41,3 +41,18 @@ export function garantirHorarioLivreNaOferta(
     throw new LimiteDaOfertaError('Esta oferta já tem uma aula neste horário.');
   }
 }
+
+/**
+ * Garante que a redução de `aulasSemana` não deixa a oferta com mais aulas na
+ * grade do que o novo limite. Sem isso, o excesso ficaria sem sinalização.
+ */
+export function garantirAulasSemanaComportaAlocadas(
+  alocadas: number,
+  aulasSemana: number,
+): void {
+  if (alocadas > aulasSemana) {
+    throw new LimiteDaOfertaError(
+      `Esta oferta já tem ${alocadas} aulas na grade; remova aulas antes de reduzir para ${aulasSemana} aulas semanais.`,
+    );
+  }
+}

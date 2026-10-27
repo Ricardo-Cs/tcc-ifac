@@ -17,13 +17,20 @@ import {
   OfertaParaAlocacao,
 } from '@domain/grade-horaria/ports';
 
+interface AlocacaoAlteradaRow {
+  id: string;
+  periodo_letivo_id: string;
+}
+
 @Injectable()
 export class SqlAlocacoesRepository implements AlocacoesRepository {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
 
   async criar(input: CriarAlocacaoInput): Promise<AlocacaoAlterada> {
     return this.dataSource.transaction(async (em) => {
-      const [oferta] = await em.query(
+      const [oferta] = await em.query<
+        { periodo_letivo_id: string; aulas_semana: number }[]
+      >(
         `SELECT periodo_letivo_id, aulas_semana
            FROM oferta_disciplina
           WHERE id = $1
@@ -34,7 +41,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
         throw new NotFoundException(`Oferta ${input.ofertaId} não encontrada.`);
       }
 
-      const [{ total }] = await em.query(
+      const [{ total }] = await em.query<{ total: number }[]>(
         `SELECT count(*)::int AS total FROM alocacao_aula WHERE oferta_id = $1`,
         [input.ofertaId],
       );
@@ -46,7 +53,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
         input.slotHorarioId,
       );
 
-      const rows = await em.query(
+      const rows = await em.query<AlocacaoAlteradaRow[]>(
         `INSERT INTO alocacao_aula
            (oferta_id, slot_horario_id, sala_id, periodo_letivo_id, grupo_bloco, observacoes, criado_por_id)
          VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -71,7 +78,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
   ): Promise<AlocacaoAlterada> {
     return this.dataSource.transaction(async (em) => {
       if (input.slotHorarioId !== undefined) {
-        const [alocacao] = await em.query(
+        const [alocacao] = await em.query<{ oferta_id: string }[]>(
           `SELECT oferta_id FROM alocacao_aula WHERE id = $1`,
           [id],
         );
@@ -98,7 +105,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     slotHorarioId: string,
     ignorarAlocacaoId?: string,
   ): Promise<void> {
-    const existentes = await em.query(
+    const existentes = await em.query<unknown[]>(
       `SELECT 1 FROM alocacao_aula
         WHERE oferta_id = $1
           AND slot_horario_id = $2
@@ -127,13 +134,13 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     sets.push(`atualizado_em = now()`);
 
     const guarda = this.guardaDeVersao(input.versaoBase, params);
-    const resultado = await em.query(
+    const resultado = await em.query<unknown>(
       `UPDATE alocacao_aula SET ${sets.join(', ')}
         WHERE id = $1${guarda}
        RETURNING id, periodo_letivo_id`,
       params,
     );
-    const rows = linhasComRetorno(resultado);
+    const rows = linhasComRetorno<AlocacaoAlteradaRow>(resultado);
     if (rows.length === 0) {
       await this.recusarEscritaSemLinha(id, input.versaoBase);
     }
@@ -143,12 +150,12 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
   async remover(id: string, versaoBase?: number): Promise<AlocacaoAlterada> {
     const params: unknown[] = [id];
     const guarda = this.guardaDeVersao(versaoBase, params);
-    const resultado = await this.dataSource.query(
+    const resultado = await this.dataSource.query<unknown>(
       `DELETE FROM alocacao_aula WHERE id = $1${guarda}
        RETURNING id, periodo_letivo_id`,
       params,
     );
-    const rows = linhasComRetorno(resultado);
+    const rows = linhasComRetorno<AlocacaoAlteradaRow>(resultado);
     if (rows.length === 0) {
       await this.recusarEscritaSemLinha(id, versaoBase);
     }
@@ -169,7 +176,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
     versaoBase: number | undefined,
   ): Promise<never> {
     if (versaoBase !== undefined) {
-      const existe = await this.dataSource.query(
+      const existe = await this.dataSource.query<unknown[]>(
         `SELECT 1 FROM alocacao_aula WHERE id = $1`,
         [id],
       );
@@ -185,7 +192,9 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
   async ofertaParaAlocacao(
     ofertaId: string,
   ): Promise<OfertaParaAlocacao | null> {
-    const rows = await this.dataSource.query(
+    const rows = await this.dataSource.query<
+      { periodo_letivo_id: string; sala_padrao_id: string | null }[]
+    >(
       `SELECT o.periodo_letivo_id,
               (SELECT os.sala_id
                  FROM oferta_sala os
@@ -207,7 +216,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
   }
 
   async limpar(periodoLetivoId: string, turmaIds: string[]): Promise<number> {
-    const resultado = await this.dataSource.query(
+    const resultado = await this.dataSource.query<unknown>(
       `DELETE FROM alocacao_aula a
         USING oferta_disciplina o
         WHERE a.oferta_id = o.id
@@ -220,7 +229,7 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
   }
 
   async periodoDaAlocacao(id: string): Promise<string | null> {
-    const rows = await this.dataSource.query(
+    const rows = await this.dataSource.query<{ periodo_letivo_id: string }[]>(
       `SELECT periodo_letivo_id FROM alocacao_aula WHERE id = $1`,
       [id],
     );
@@ -228,9 +237,9 @@ export class SqlAlocacoesRepository implements AlocacoesRepository {
   }
 }
 
-function linhasComRetorno(resultado: unknown): any[] {
+function linhasComRetorno<T>(resultado: unknown): T[] {
   if (Array.isArray(resultado) && Array.isArray(resultado[0])) {
-    return resultado[0];
+    return resultado[0] as T[];
   }
-  return resultado as any[];
+  return resultado as T[];
 }

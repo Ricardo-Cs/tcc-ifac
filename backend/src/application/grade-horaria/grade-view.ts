@@ -5,6 +5,7 @@ import {
   TipoConflito,
 } from '@domain/grade-horaria/conflito';
 import {
+  AlocacaoSnapshot,
   CursoSnapshot,
   GradeSnapshot,
   ProfessorSnapshot,
@@ -94,7 +95,10 @@ function nomesProfessores(snapshot: GradeSnapshot, ofertaId: string): string[] {
   );
 }
 
-function montarAula(snapshot: GradeSnapshot, alocacao): AulaView {
+function montarAula(
+  snapshot: GradeSnapshot,
+  alocacao: AlocacaoSnapshot,
+): AulaView {
   const oferta = snapshot.ofertas.get(alocacao.ofertaId);
   const disciplina = oferta
     ? snapshot.disciplinas.get(oferta.disciplinaId)
