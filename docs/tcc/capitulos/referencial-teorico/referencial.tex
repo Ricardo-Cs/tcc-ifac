@@ -1,0 +1,349 @@
+% =====================================================================
+% CAPÍTULO 2 — REFERENCIAL TEÓRICO
+%
+% - Referências novas usadas aqui: schaerf1995, ceschia2023, muller2001,
+%   sprague1980 (entradas em referencias-cap2.bib).
+% - Remissões ainda em texto fixo (troque por \ref com os seus rótulos):
+%   "Capítulo 1" (2.2) e "Seção 3.1" (2.4).
+% =====================================================================
+
+\chapter{Referencial Teórico}
+\label{cap_referencial}
+
+Este capítulo reúne os conceitos e os trabalhos que fundamentam o
+desenvolvimento do \ac{sighora}. Inicialmente, caracteriza o problema de
+elaboração de horários acadêmicos, suas restrições e sua complexidade. Em
+seguida, apresenta as abordagens de geração automática de horários. Depois,
+discute a elaboração interativa e o apoio à decisão, que orientam a proposta
+deste trabalho. Por fim, compara os sistemas e trabalhos relacionados com o
+\ac{sighora}.
+
+% ---------------------------------------------------------------------
+\section{O problema de elaboração de horários acadêmicos}
+\label{sec_problema_horarios}
+
+A elaboração de horários acadêmicos, conhecida na literatura internacional
+como \textit{timetabling}, consiste em distribuir os encontros entre
+professores e alunos ao longo de um período fixo, geralmente uma semana, de
+modo a satisfazer um conjunto de restrições de diversos tipos
+\cite{schaerf1995}. Na prática, cada aula precisa ser atribuída a um dia, a um
+horário e a uma sala \cite{ceschia2023}.
+
+A literatura distingue três variantes principais do problema
+\cite{schaerf1995}. No horário escolar, também chamado de modelo
+turma-professor, as turmas são conjuntos disjuntos de alunos, e o objetivo é
+evitar que um professor ou uma turma participe de duas aulas ao mesmo tempo.
+No horário de cursos universitários, as disciplinas podem ter alunos em comum,
+e busca-se evitar a sobreposição das que pertencem a um mesmo currículo. No
+horário de exames, programa-se uma avaliação por disciplina, distribuindo as
+avaliações ao longo do período. Essa classificação não é rígida, e há
+problemas que ficam entre duas variantes \cite{schaerf1995}.
+
+O caso do \ac{ifac} aproxima-se do horário escolar: em todas as modalidades,
+as aulas são organizadas por turmas fixas, e os conflitos a evitar são os de
+professor, de turma e de sala. A exigência de ambientes específicos, como
+laboratórios, corresponde a uma variante desse modelo em que algumas aulas
+dependem de salas especiais, disponíveis em número limitado
+\cite{schaerf1995}.
+
+As restrições do problema costumam ser divididas em fortes (\textit{hard
+constraints}) e fracas (\textit{soft constraints}). As fortes definem quais
+grades são admissíveis, como a impossibilidade de um professor estar em duas
+aulas simultâneas. As fracas expressam preferências, como a distribuição
+equilibrada das aulas ao longo da semana, e são incorporadas a uma função
+objetivo que se busca minimizar \cite{schaerf1995}, em geral uma soma das
+violações ponderadas por pesos
+\cite{sousa2008,vieira2011alocacao,almeida2015utilizacao}. Essa distinção tem correspondência com a classificação dos conflitos do
+\ac{sighora} em fortes e potenciais (Seção~\ref{sub_cap_regras_negocio}), mas
+a correspondência é parcial. No \ac{sighora}, um conflito potencial pode ser
+tanto uma preferência quanto uma violação de norma cuja ocorrência é incerta,
+como nos casos de codocência, e o seu tratamento difere do adotado na
+literatura, como se discute na Seção~\ref{sec_apoio_decisao}.
+
+Do ponto de vista computacional, a dificuldade do problema depende das
+restrições consideradas. Na versão mais simples do modelo turma-professor, em
+que cada professor deve ministrar um número definido de aulas a cada turma e
+todos estão sempre disponíveis, existe algoritmo de tempo polinomial que
+encontra uma grade sempre que ela existe. Ao se acrescentarem as
+indisponibilidades de professores e turmas, porém, decidir se existe uma
+grade válida torna-se um problema NP-completo \cite{even1976complexity}. Para
+os problemas dessa classe, não se conhece algoritmo de tempo polinomial
+\cite{garey1979computers}. Por isso, a solução exata só é viável em instâncias
+pequenas, e os casos reais são tratados por heurísticas, que não garantem a
+melhor grade \cite{schaerf1995}. A observação é pertinente a este trabalho,
+pois as restrições de horário dos professores do \ac{ifac} são, do ponto de
+vista do modelo, indisponibilidades de horário.
+
+Além disso, cada instituição tem regras, convenções e particularidades
+próprias, o que torna cada problema praticamente único e explica a variedade
+de formulações encontradas na literatura \cite{ceschia2023}. Pela mesma razão,
+um programa elaborado para uma instituição dificilmente pode ser usado em
+outra sem adaptações \cite{schaerf1995}. No \ac{ifac}, essas particularidades
+decorrem, primeiro, da coexistência de cursos superiores, técnicos integrados
+ao ensino médio e técnicos subsequentes no mesmo campus, com professores que,
+em alguns casos, lecionam em mais de uma modalidade. Como as modalidades têm
+regimes distintos, anual no técnico integrado e semestral nas demais, a grade
+de um semestre precisa considerar também as aulas das ofertas anuais iniciadas
+no semestre anterior. Segundo, decorrem das regras de jornada docente da \ac{rad}
+\cite{ifac2022res116} e do limite de jornada diária da Lei nº 8.112/1990
+\cite{brasil1990lei8112}, detalhados na Seção~\ref{sub_cap_regras_negocio}.
+
+% ---------------------------------------------------------------------
+\section{Geração automática de horários}
+\label{sec_geracao_automatica}
+
+A elaboração manual de horários costuma exigir vários dias de trabalho, e o
+resultado ainda pode apresentar problemas, como alunos impedidos de cursar
+disciplinas alocadas no mesmo horário \cite{schaerf1995}. Como observado no
+Capítulo 1, ela ocorre por tentativa e erro e demanda sucessivas revisões até
+que a grade atenda às restrições institucionais
+\cite[p.~18]{almeida2015utilizacao}. No contexto deste trabalho, a maior
+dificuldade está na verificação: a cada alteração, é preciso conferir se alguma
+restrição foi violada, e um conflito que passa despercebido só aparece quando
+a grade já está em uso. \citeonline[p.~039901-5]{vieira2011alocacao} descrevem
+exatamente esse ciclo no Departamento de Computação da Universidade Federal de
+Sergipe: depois de divulgada a grade, são os alunos que percebem os choques de
+horário, e o trabalho é retomado até que as inconsistências sejam sanadas.
+Esse custo motivou o desenvolvimento de métodos de geração automática.
+
+As primeiras técnicas automáticas imitavam o modo humano de resolver o
+problema: uma grade parcial é estendida aula a aula, começando pela mais
+restrita, isto é, aquela cujos professor e turma têm menos horários
+disponíveis e mais aulas a cumprir \cite{schaerf1995}. Essas heurísticas
+diretas foram seguidas por técnicas gerais, como programação inteira, fluxo
+em redes e coloração de grafos, e, depois, por técnicas de busca da
+inteligência artificial, como recozimento simulado (\textit{simulated
+annealing}), busca tabu, algoritmos genéticos e satisfação de restrições
+\cite{schaerf1995}.
+
+\citeonline{sousa2008} trataram o problema turma-professor em escolas públicas
+estaduais de ensino fundamental e médio de Campinas. No modelo dos autores, a
+indisponibilidade dos professores é uma restrição essencial, enquanto a não
+preferência por horários disponíveis, as janelas entre aulas e as aulas duplas
+compõem, com pesos, a função objetivo. A grade inicial é construída de forma
+parcialmente gulosa, agendando primeiro os professores com maior grau de
+urgência, isto é, com mais aulas em relação aos horários em que eles e as suas
+turmas estão disponíveis, e é depois aprimorada por busca local aleatória
+combinada com busca tabu. Os autores apresentaram também duas formulações de
+programação inteira e relataram, para a escola em que havia grade manual para
+comparação, soluções cerca de 50\% melhores que a manual, segundo a função
+objetivo adotada.
+
+Para o departamento da Universidade Federal de Sergipe mencionado acima,
+\citeonline{vieira2011alocacao} desenvolveram um sistema baseado em algoritmos genéticos, que os próprios autores
+caracterizam como de apoio à decisão. Choques de professor e de turma e o
+respeito ao turno do curso são restrições fortes; a preferência do professor
+por lecionar disciplinas de seu interesse é uma restrição fraca. Cada
+restrição atendida soma um bônus, e cada violação, uma penalidade, com pesos
+definidos em conversas com o chefe do departamento e os coordenadores de curso
+\cite[p.~039901-8]{vieira2011alocacao}. Nos testes, as restrições fortes foram
+todas atendidas, mas não as fracas. Os autores previam implantar o sistema de
+forma gradual, como apoio da chefia ao método manual, e só substituí-lo depois
+de comprovada a sua eficácia \cite[p.~039901-12]{vieira2011alocacao}.
+
+\citeonline{almeida2015utilizacao} aplicou algoritmos genéticos à grade do
+curso de Bacharelado em Sistemas de Informação da Universidade Federal do Rio
+Grande do Norte, em Caicó, com foco na blocagem de horários, isto é, na
+distribuição equilibrada das aulas, sem aulas vagas nem intervalos entre aulas
+para o aluno \cite[p.~20--21]{almeida2015utilizacao}. Na função de avaliação,
+todas as infrações são punições somadas: aulas vagas, dias com aula apenas no
+último horário, infrações à disponibilidade dos professores e, com um peso
+próprio, os choques de horário. A preferência dos professores foi atendida
+``na medida do possível'', já que o foco do trabalho era o aluno
+\cite[p.~58]{almeida2015utilizacao}. Comparadas às grades manuais de oito
+semestres, as soluções obtiveram melhor avaliação em sete deles, mas a autora
+ressalva que não teve acesso às restrições consideradas na montagem manual. Ela
+observa ainda que, com muitas restrições, o algoritmo pode não encontrar
+solução, sendo necessário ignorar algumas delas para que execute
+\cite[p.~72--73]{almeida2015utilizacao}.
+
+\citeonline{freitas2019sistema} partiram de um algoritmo genético proposto em
+2016 para gerar o horário do Campus Lagarto do Instituto Federal de Sergipe,
+que estava em desuso por falta de uma interface gráfica, de modo que o campus
+continuava a montar os horários manualmente. Os autores desenvolveram uma
+interface web responsiva em torno do algoritmo. Nela, os professores registram
+as disciplinas de sua preferência e os horários em que estão indisponíveis,
+indisponibilidades que devem atender ao regulamento de encargos docentes do
+instituto e passam pela chefia imediata; a gerência de ensino gera a grade, e
+os coordenadores e a assessoria pedagógica a aprovam ou a rejeitam, com
+justificativa em caso de rejeição, o que leva a uma nova geração. O texto não
+prevê a edição manual da grade gerada. Avaliada por dez professores segundo o
+Modelo de Aceitação de Tecnologia, a ferramenta foi considerada útil por
+91,4\% e fácil de usar por 87,1\% das respostas, e todos indicaram intenção de
+uso \cite{freitas2019sistema}. O caso, também de um instituto federal, mostra
+que a existência de um algoritmo não basta para a sua adoção: a forma como os
+usuários interagem com o sistema é parte da solução.
+
+Embora difiram nas técnicas, essas abordagens compartilham a formulação do
+problema: as restrições fortes delimitam as grades admissíveis, e as
+preferências tornam-se termos de uma função a minimizar, com pesos definidos
+previamente. A qualidade de uma grade passa a ser um número, e o conflito
+entre duas preferências é resolvido pelo algoritmo conforme esses pesos. Essa
+formulação supõe que todos os critérios relevantes podem ser expressos como
+regras e ponderados de antemão, suposição discutida na próxima seção.
+
+% ---------------------------------------------------------------------
+\section{Elaboração interativa e apoio à decisão}
+\label{sec_apoio_decisao}
+
+\citeonline{schaerf1995} registra que muitos autores consideram impossível
+automatizar completamente a elaboração de horários, por duas razões. A
+primeira é que há motivos que tornam uma grade melhor que outra e que não se
+exprimem com facilidade em um sistema automático. A segunda é que, sendo o
+espaço de busca muito grande, a intervenção humana pode orientar a busca para
+direções promissoras que o sistema, sozinho, não encontraria. Por isso, a
+maioria dos sistemas permite ao menos o ajuste manual da grade gerada, e
+alguns exigem uma participação humana bem maior, sendo chamados de interativos
+ou semiautomáticos \cite{schaerf1995}. Mesmo em abordagens automáticas, a
+intervenção humana reaparece no que o algoritmo não resolve: em
+\citeonline[p.~415]{sousa2008}, quando a solução final ainda contém violações
+das restrições essenciais, o procedimento indica os professores, as turmas e
+os horários em conflito, para uma possível negociação; em
+\citeonline[p.~73]{almeida2015utilizacao}, quando há restrições demais, alguém
+precisa decidir quais delas ignorar.
+
+\citeonline{muller2001} propõem a elaboração interativa de horários, que
+combina a alocação automática com a interferência do usuário no processo. O
+usuário acompanha a construção da grade e pode, a qualquer momento, alocar e
+fixar uma aula manualmente ou retirá-la de um horário, e o algoritmo continua
+a partir da grade modificada. Para os autores, essa abordagem é mais
+conveniente que a geração totalmente automática, que se comporta como uma
+caixa-preta. No modelo proposto, contudo, as restrições fortes nunca são
+violadas: as grades parciais apresentadas ao usuário são sempre válidas, e as
+preferências apenas orientam a busca, como restrições fracas
+\cite{muller2001}.
+
+Essa participação do usuário é o que caracteriza os sistemas de apoio à
+decisão. Segundo \citeonline{sprague1980}, esses sistemas voltam-se a
+problemas pouco estruturados e mal especificados, combinam modelos e técnicas
+analíticas com o acesso a dados, privilegiam o uso interativo por pessoas sem
+formação em computação e devem ser flexíveis para acomodar a forma como o
+usuário decide. A elaboração de horários com restrições de professores que
+dependem de julgamento enquadra-se nesse tipo de problema.
+
+O \ac{sighora} situa-se nessa linha, mas leva a participação da comissão além
+do proposto por \citeonline{muller2001}, em três aspectos. Primeiro, a geração
+automática restringe-se a um rascunho inicial editável (Seção~\ref{sub_cap_geracao_rascunho}),
+produzido por uma heurística gulosa que aloca primeiro as ofertas mais
+restritas, critério da mesma família das heurísticas diretas
+\cite{schaerf1995} e do grau de urgência de \citeonline{sousa2008}. Segundo,
+durante a montagem, o sistema admite grades com conflitos fortes, que são
+sinalizados e só impedem a publicação (RN01 e RN22). Isso permite à comissão
+rearranjar a grade passando por estados intermediários conflitantes, como
+faria na planilha. Terceiro, as preferências não são convertidas em pesos.
+Cada restrição de professor violada é exibida como conflito, e, quando ela não
+tem amparo legal, a comissão decide, diante do motivo registrado, quando
+houver, se a violação pode ser mantida, registrando o aceite com
+justificativa (RN14 e RN19). A avaliação de uma preferência deixa, assim, de
+ser um termo numérico definido de antemão e passa a ser uma decisão registrada
+e rastreável, o que responde à primeira razão apontada por
+\citeonline{schaerf1995} para não automatizar completamente o processo.
+
+% ---------------------------------------------------------------------
+\section{Trabalhos relacionados}
+\label{sec_trabalhos_relacionados}
+
+Entre as ferramentas de geração automática de horários, destaca-se o FET
+(\textit{Free Timetabling Software}), software livre e de código aberto que
+gera automaticamente a grade de escolas e universidades e admite também a
+alocação semiautomática ou manual das aulas \cite{lalescu2026fet}. A
+ferramenta oferece ampla variedade de restrições, inclusive de jornada
+docente, como períodos de indisponibilidade, máximo de horas diárias e mínimo
+de horas de descanso, e cada restrição recebe um percentual de peso, de 0\% a
+100\% \cite{lalescu2026fet}. As restrições com peso inferior a 100\% funcionam,
+assim, como os termos ponderados descritos na
+Seção~\ref{sec_geracao_automatica}. Quanto às regras verificadas, o FET é a
+alternativa mais próxima do \ac{sighora}; a diferença está no tratamento das
+violações. No FET, uma violação admitida decorre dos pesos configurados,
+enquanto, no \ac{sighora}, é uma decisão da comissão, tomada caso a caso e
+registrada com justificativa.
+
+Outra ferramenta é o aSc Timetables, software comercial da aSc Applied
+Software Consultants \cite{asctimetables2026}, que gera a grade
+automaticamente a partir dos requisitos informados pelo usuário, avaliando
+múltiplas combinações até encontrar uma solução equilibrada. A ferramenta
+também permite a edição manual da grade por arrastar e soltar, o
+gerenciamento de substituições de professores e a divulgação do horário pela
+web e por aplicativo móvel. Entre as restrições disponíveis estão os períodos
+de indisponibilidade dos professores, o limite de janelas por dia e por semana
+e o número de dias de trabalho. Quando não encontra uma grade que atenda a
+todas elas, o gerador pode relaxar algumas restrições, e cabe ao usuário
+decidir se aceita a grade com as restrições relaxadas
+\cite{asctimetables2026ajuda}. Voltada prioritariamente ao ensino fundamental
+e médio, a ferramenta aproxima-se da parte da realidade do \ac{ifac} que
+corresponde aos cursos técnicos integrados. Aplicada à grade de um curso
+superior, porém, a ferramenta não encontrou solução e não respeitou a política
+de oferta do curso, segundo \citeonline[p.~72--73]{almeida2015utilizacao}, que
+atribui o resultado à orientação do software para cursos anuais do ensino
+fundamental e médio, organizados principalmente em um único turno. O aceite de restrições relaxadas
+assemelha-se ao aceite de conflitos potenciais do \ac{sighora}, mas ocorre
+sobre a grade gerada como um todo, e não sobre cada violação, com a
+justificativa registrada. Como admite edição manual, a diferença em relação
+ao \ac{sighora} não está em quem tem a palavra final sobre a grade, e sim no
+papel do sistema: no aSc Timetables, a geração é a funcionalidade central, e a
+edição ajusta o seu resultado; no \ac{sighora}, a funcionalidade central é a
+verificação contínua da grade, e a geração apenas oferece um ponto de partida.
+
+No \ac{ifac}, a elaboração dos horários é atualmente apoiada pela planilha
+Copera \cite{copera2022}, desenvolvida a partir de demandas da comissão de
+horários do campus Sena Madureira. A planilha organiza o cadastro de
+professores, turmas e disciplinas e oferece relatórios por professor e por
+turma que permitem à comissão identificar choques de horário. Embora parte de
+sua estrutura interna seja gerada por \textit{scripts} em Python, o lançamento
+das aulas é feito manualmente pela comissão, turma a turma. As limitações da
+planilha em relação às verificações que a comissão precisa realizar são
+detalhadas na Seção 3.1.
+
+O Quadro~\ref{quadro_trabalhos_relacionados} compara os trabalhos e as
+ferramentas discutidos neste capítulo com o \ac{sighora}.
+
+% >> Ajuste o ambiente "quadro" à sintaxe dos seus Quadros 1 a 9.
+\begin{quadro}[htb]
+\caption{Comparação entre os trabalhos relacionados e o \ac{sighora}.}
+\label{quadro_trabalhos_relacionados}
+\footnotesize
+\begin{tabular}{|p{2.4cm}|p{2.4cm}|p{1.5cm}|p{2.6cm}|p{2.5cm}|p{2.4cm}|}
+\hline
+\textbf{Trabalho} & \textbf{Abordagem} & \textbf{Gera a grade?} &
+\textbf{Papel do usuário} & \textbf{Preferências do professor} &
+\textbf{Regras de jornada docente} \\ \hline
+\citeonline{sousa2008} & Busca local e busca tabu; programação inteira &
+Sim & Negociação dos conflitos remanescentes & Termo ponderado da função
+objetivo & Não tratadas \\ \hline
+\citeonline{vieira2011alocacao} & Algoritmo genético & Sim &
+Chefia define os pesos; uso previsto como apoio ao método manual & Bônus
+ponderado por disciplinas de interesse & Não tratadas \\ \hline
+\citeonline{almeida2015utilizacao} & Algoritmo genético & Sim &
+Coordenador simula e compara propostas & Punição, atendida na medida do
+possível & Não tratadas \\ \hline
+\citeonline{freitas2019sistema} & Algoritmo genético com interface web &
+Sim & Coordenação aprova ou rejeita a grade gerada, que é regenerada &
+Disciplinas de interesse e indisponibilidades, revisadas pela chefia & Não
+descritas \\ \hline
+FET & Algoritmo heurístico & Sim & Alocação semiautomática ou manual &
+Peso percentual por restrição & Configuráveis como restrições ponderadas
+\\ \hline
+aSc Timetables & Gerador com relaxamento de restrições & Sim &
+Edição manual; aceite da grade com restrições relaxadas & Restrições
+relaxáveis pelo gerador & Janelas e dias de trabalho, como restrições
+\\ \hline
+Copera & Planilha & Não & Montagem manual & Não registra &
+Apenas quantidade de aulas \\ \hline
+\ac{sighora} & Verificação contínua e rascunho guloso & Rascunho editável &
+Montagem e decisão pela comissão & Conflito aceito com justificativa &
+Verificadas continuamente, com severidade \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Os trabalhos e as ferramentas analisados dividem-se, portanto, em dois
+grupos. De um lado, estão as abordagens de geração automática, nas quais as
+preferências são tratadas pelo algoritmo, em geral por meio de pesos, e a
+intervenção humana, quando existe, ajusta o resultado, aprova ou rejeita a
+grade gerada como um todo ou trata os conflitos que o algoritmo não resolveu. De
+outro, está a Copera, na qual a montagem é inteiramente manual e a verificação
+das regras de jornada fica, em grande parte, a cargo da comissão. Entre os
+trabalhos analisados, não se identificou ferramenta em que as regras de
+jornada e as restrições dos professores sejam verificadas continuamente sobre
+uma grade montada pela comissão, com a decisão sobre cada violação admitida
+registrada mediante justificativa, lacuna que o \ac{sighora} busca preencher.
