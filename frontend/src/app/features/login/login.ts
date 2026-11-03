@@ -2,31 +2,44 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideCircleAlert, lucideEye, lucideEyeClosed } from '@ng-icons/lucide';
+import { lucideEye, lucideEyeClosed } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { AuthApi } from '../../core/api/auth-api';
 import { mensagemErro } from '../../core/api/erro-http';
 import { Sessao } from '../../core/auth/sessao';
+import { ToastService } from '../../core/toast';
+
+const FORMATO_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-login',
   imports: [FormsModule, HlmButton, HlmInput, NgIcon],
-  providers: [provideIcons({ lucideCircleAlert, lucideEye, lucideEyeClosed })],
+  providers: [provideIcons({ lucideEye, lucideEyeClosed })],
   templateUrl: './login.html',
 })
 export class LoginComponent {
   private readonly api = inject(AuthApi);
   private readonly sessao = inject(Sessao);
   private readonly router = inject(Router);
+  private readonly toast = inject(ToastService);
 
   readonly email = signal('');
   readonly senha = signal('');
   readonly senhaVisivel = signal(false);
   readonly carregando = signal(false);
-  /** Erro de validação local ou recusa do servidor — a tela de login fica fora
-   * do shell, então não tem o hlm-toaster global; o retorno precisa ser inline. */
-  readonly erro = signal<string | null>(null);
+  readonly erroEmail = signal<string | null>(null);
+  readonly erroSenha = signal<string | null>(null);
+
+  alterarEmail(valor: string): void {
+    this.email.set(valor);
+    this.erroEmail.set(null);
+  }
+
+  alterarSenha(valor: string): void {
+    this.senha.set(valor);
+    this.erroSenha.set(null);
+  }
 
   alternarVisibilidadeSenha(): void {
     this.senhaVisivel.update((visivel) => !visivel);
@@ -35,10 +48,12 @@ export class LoginComponent {
   entrar(): void {
     const email = this.email().trim();
     const senha = this.senha();
-    if (!email || !senha) {
-      this.erro.set('Informe e-mail e senha para acessar.');
-      return;
-    }
+
+    this.erroEmail.set(
+      !email ? 'Informe o e-mail.' : FORMATO_EMAIL.test(email) ? null : 'Informe um e-mail válido.',
+    );
+    this.erroSenha.set(senha ? null : 'Informe a senha.');
+    if (this.erroEmail() || this.erroSenha()) return;
 
     this.carregando.set(true);
     this.api.login({ email, senha }).subscribe({
@@ -48,7 +63,7 @@ export class LoginComponent {
       },
       error: (erro: unknown) => {
         this.carregando.set(false);
-        this.erro.set(mensagemErro(erro, 'Não foi possível entrar.'));
+        this.toast.erro('Não foi possível entrar', mensagemErro(erro, 'Tente novamente.'));
       },
     });
   }

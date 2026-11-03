@@ -42,7 +42,6 @@ import {
   lucideX,
 } from '@ng-icons/lucide';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
-import { HlmToaster } from '@spartan-ng/helm/sonner';
 import { HlmTooltipImports } from '@spartan-ng/helm/tooltip';
 import { filter, map, startWith } from 'rxjs';
 import { PeriodoState } from '../../core/state/periodo-state';
@@ -60,7 +59,6 @@ const CONSULTA_DESKTOP = '(min-width: 1024px)';
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
-    HlmToaster,
     FormsModule,
     ConfirmDialogComponent,
     ...HlmSelectImports,

@@ -501,7 +501,7 @@ export class GradeComponent {
     this.carregando.set(false);
     const msg =
       (e as { error?: { message?: string } })?.error?.message ??
-      'Não foi possível falar com o servidor. Confira se o backend está no ar (porta 3000).';
+      'Não foi possível conectar ao servidor. Tente novamente em instantes.';
     this.erro.set(Array.isArray(msg) ? msg.join(' ') : msg);
   }
 }

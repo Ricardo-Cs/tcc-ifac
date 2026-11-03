@@ -13,26 +13,24 @@
       <p class="mt-1 text-sm text-muted-foreground">Informe seus dados para acessar</p>
 
       <form class="mt-6 grid gap-4" (ngSubmit)="entrar()">
-        @if (erro()) {
-          <div
-            class="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-          >
-            <ng-icon name="lucideCircleAlert" size="0.9rem" class="mt-0.5 shrink-0" />
-            <span>{{ erro() }}</span>
-          </div>
-        }
-
         <div class="grid gap-1.5">
           <label class="text-sm font-medium" for="login-email">E-mail</label>
           <input hlmInput class="h-9 bg-white" id="login-email" type="email" [ngModel]="email()" name="email"
-            (ngModelChange)="email.set($event)" placeholder="Insira seu e-mail" />
+            (ngModelChange)="alterarEmail($event)" placeholder="Insira seu e-mail"
+            [class.border-destructive]="erroEmail()" [attr.aria-invalid]="!!erroEmail()"
+            [attr.aria-describedby]="erroEmail() ? 'login-email-erro' : null" />
+          @if (erroEmail()) {
+            <p id="login-email-erro" class="text-xs text-destructive">{{ erroEmail() }}</p>
+          }
         </div>
 
         <div class="grid gap-1.5">
           <label class="text-sm font-medium" for="login-senha">Senha</label>
           <div class="relative">
             <input hlmInput class="h-9 bg-white pr-9" id="login-senha" [type]="senhaVisivel() ? 'text' : 'password'"
-              [ngModel]="senha()" name="senha" (ngModelChange)="senha.set($event)" placeholder="Insira sua senha" />
+              [ngModel]="senha()" name="senha" (ngModelChange)="alterarSenha($event)" placeholder="Insira sua senha"
+              [class.border-destructive]="erroSenha()" [attr.aria-invalid]="!!erroSenha()"
+              [attr.aria-describedby]="erroSenha() ? 'login-senha-erro' : null" />
             <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2.5 text-muted-foreground hover:text-foreground"
               (click)="alternarVisibilidadeSenha()" [attr.aria-label]="senhaVisivel() ? 'Ocultar senha' : 'Mostrar senha'">
               <span class="relative block size-4">
@@ -45,6 +43,9 @@
               </span>
             </button>
           </div>
+          @if (erroSenha()) {
+            <p id="login-senha-erro" class="text-xs text-destructive">{{ erroSenha() }}</p>
+          }
         </div>
 
         <button hlmBtn size="lg" type="submit" class="h-10 w-full" [disabled]="carregando()">
