@@ -32,9 +32,11 @@ const COR = {
   papel: [255, 255, 255] as Cor,
 };
 
-const MARGEM = { esquerda: 12, direita: 12, topo: 28, rodape: 18 };
+const MARGEM = { esquerda: 12, direita: 12, topo: 28, rodape: 25 };
 const AUTOR = 'Ricardo Costa da Silva';
 const GITHUB = 'github.com/Ricardo-Cs';
+const CURSO = 'Curso Superior de Tecnologia em Sistemas para Internet';
+const ORIENTADOR = 'Prof. Me. Jonas da Conceição Nascimento Pontes';
 const LARGURA_HORARIO = 22;
 const RAIO_TABELA = 2.6;
 const RAIO_CARTAO = 1.3;
@@ -224,6 +226,36 @@ function desenharCabecalho(
   }
 }
 
+type Trecho = { texto: string; estilo: string; cor: Cor; url?: string };
+
+function larguraSemKerning(doc: jsPDF, texto: string): number {
+  return (
+    (doc.getStringUnitWidth(texto, { doKerning: false }) * doc.getFontSize()) /
+    doc.internal.scaleFactor
+  );
+}
+
+function desenharLinhaCentralizada(
+  doc: jsPDF,
+  trechos: Trecho[],
+  x: number,
+  largura: number,
+  base: number,
+): void {
+  const tamanho = 6.6;
+  const larguras = trechos.map(({ texto, estilo, cor }) => {
+    fonte(doc, estilo, tamanho, cor);
+    return larguraSemKerning(doc, texto);
+  });
+  let cursor = x + (largura - larguras.reduce((soma, l) => soma + l, 0)) / 2;
+  trechos.forEach(({ texto, estilo, cor, url }, i) => {
+    fonte(doc, estilo, tamanho, cor);
+    if (url) doc.textWithLink(texto, cursor, base, { url });
+    else doc.text(texto, cursor, base);
+    cursor += larguras[i];
+  });
+}
+
 function desenharRodapes(doc: jsPDF, geradoEm: string, larguraTabela: number): void {
   const altura = doc.internal.pageSize.getHeight();
   const total = doc.getNumberOfPages();
@@ -233,38 +265,45 @@ function desenharRodapes(doc: jsPDF, geradoEm: string, larguraTabela: number): v
     doc.setPage(pagina);
     doc.setDrawColor(COR.borda[0], COR.borda[1], COR.borda[2]);
     doc.setLineWidth(0.2);
-    doc.line(x, altura - 15, x + larguraTabela, altura - 15);
+    doc.line(x, altura - 22, x + larguraTabela, altura - 22);
 
     fonte(doc, 'bold', 6.6, COR.marca);
-    doc.text('SIGHORA', x, altura - 11);
+    doc.text('SIGHORA', x, altura - 18);
     const recuo = doc.getTextWidth('SIGHORA') + 1.2;
     fonte(doc, 'normal', 6.6, COR.suave);
-    doc.text('· IFAC — Campus Rio Branco', x + recuo, altura - 11);
-    doc.text(`Gerado em ${geradoEm}`, x + larguraTabela / 2, altura - 11, { align: 'center' });
-    doc.text(`Página ${pagina} de ${total}`, x + larguraTabela, altura - 11, { align: 'right' });
+    doc.text('· IFAC — Campus Rio Branco', x + recuo, altura - 18);
+    doc.text(`Gerado em ${geradoEm}`, x + larguraTabela / 2, altura - 18, { align: 'center' });
+    doc.text(`Página ${pagina} de ${total}`, x + larguraTabela, altura - 18, { align: 'right' });
 
-    fonte(doc, 'normal', 5.6, COR.suave);
-    const prefixo = 'Sistema desenvolvido por ';
-    const separador = ' · ';
-    const larguraPrefixo = doc.getTextWidth(prefixo);
-    const larguraSeparador = doc.getTextWidth(separador);
-    fonte(doc, 'bold', 5.6, COR.marca);
-    const larguraAutor = doc.getTextWidth(AUTOR);
-    fonte(doc, 'normal', 5.6, COR.marca);
-    const larguraGithub = doc.getTextWidth(GITHUB);
-    const inicio =
-      x + (larguraTabela - larguraPrefixo - larguraAutor - larguraSeparador - larguraGithub) / 2;
-    const base = altura - 6.5;
-    fonte(doc, 'normal', 5.6, COR.suave);
-    doc.text(prefixo, inicio, base);
-    fonte(doc, 'bold', 5.6, COR.marca);
-    doc.text(AUTOR, inicio + larguraPrefixo, base);
-    fonte(doc, 'normal', 5.6, COR.suave);
-    doc.text(separador, inicio + larguraPrefixo + larguraAutor, base);
-    fonte(doc, 'normal', 5.6, COR.marca);
-    doc.textWithLink(GITHUB, inicio + larguraPrefixo + larguraAutor + larguraSeparador, base, {
-      url: `https://${GITHUB}`,
-    });
+    desenharLinhaCentralizada(
+      doc,
+      [
+        { texto: 'Sistema desenvolvido por ', estilo: 'normal', cor: COR.suave },
+        { texto: AUTOR, estilo: 'bold', cor: COR.marca },
+        { texto: ' · ', estilo: 'normal', cor: COR.suave },
+        { texto: GITHUB, estilo: 'normal', cor: COR.marca, url: `https://${GITHUB}` },
+      ],
+      x,
+      larguraTabela,
+      altura - 13,
+    );
+    desenharLinhaCentralizada(
+      doc,
+      [{ texto: `Trabalho de Conclusão do ${CURSO}`, estilo: 'normal', cor: COR.suave }],
+      x,
+      larguraTabela,
+      altura - 9.8,
+    );
+    desenharLinhaCentralizada(
+      doc,
+      [
+        { texto: 'Orientador: ', estilo: 'normal', cor: COR.suave },
+        { texto: ORIENTADOR, estilo: 'bold', cor: COR.marca },
+      ],
+      x,
+      larguraTabela,
+      altura - 6.6,
+    );
   }
 }
 

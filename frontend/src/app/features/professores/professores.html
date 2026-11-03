@@ -14,7 +14,7 @@
       <td class="px-4 py-3">
         <div class="flex items-center gap-2.5">
           <span
-            class="grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-[0.7rem] font-semibold text-primary"
+            class="grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary"
             >{{ iniciais(p.nome) }}</span
           >
           <span class="font-medium text-foreground">{{ p.nome }}</span>
@@ -197,7 +197,7 @@
         </div>
 
         <div class="max-h-56 overflow-y-auto rounded-md border border-border">
-          <table class="w-full text-xs">
+          <table class="w-full text-sm">
             <thead class="sticky top-0 bg-muted/60 text-muted-foreground">
               <tr>
                 <th class="px-2 py-1 text-left font-medium">Linha</th>
@@ -217,12 +217,12 @@
                   <td class="px-2 py-1">
                     @if (linha.acao === 'CRIAR') {
                       <span
-                        class="inline-flex items-center rounded-full bg-sucesso/10 px-2 py-0.5 text-[0.65rem] font-medium text-sucesso"
+                        class="inline-flex items-center rounded-full bg-sucesso/10 px-2 py-0.5 text-xs font-medium text-sucesso"
                         >Criar</span
                       >
                     } @else {
                       <span
-                        class="inline-flex items-center rounded-full bg-info/10 px-2 py-0.5 text-[0.65rem] font-medium text-info"
+                        class="inline-flex items-center rounded-full bg-info/10 px-2 py-0.5 text-xs font-medium text-info"
                         >Atualizar</span
                       >
                     }
@@ -242,7 +242,7 @@
     }
 
     @if (resultadoImportar(); as resultado) {
-      <div class="grid gap-2 rounded-md border border-border p-3 text-xs">
+      <div class="grid gap-2 rounded-md border border-border p-3 text-sm">
         <div class="flex flex-wrap gap-3 text-muted-foreground">
           <span>{{ resultado.totalLinhas }} linha(s)</span>
           <span class="text-sucesso">{{ resultado.criados }} criado(s)</span>

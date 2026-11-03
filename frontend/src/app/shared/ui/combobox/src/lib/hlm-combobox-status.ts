@@ -11,7 +11,7 @@ export class HlmComboboxStatus {
   constructor() {
     classes(
       () =>
-        'text-muted-foreground gap-2 px-3 py-2 text-xs/relaxed flex w-full items-center justify-center text-center',
+        'text-muted-foreground gap-2 px-3 py-2 text-sm/relaxed flex w-full items-center justify-center text-center',
     );
   }
 }

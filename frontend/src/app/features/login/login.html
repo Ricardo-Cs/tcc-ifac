@@ -20,7 +20,7 @@
             [class.border-destructive]="erroEmail()" [attr.aria-invalid]="!!erroEmail()"
             [attr.aria-describedby]="erroEmail() ? 'login-email-erro' : null" />
           @if (erroEmail()) {
-            <p id="login-email-erro" class="text-xs text-destructive">{{ erroEmail() }}</p>
+            <p id="login-email-erro" class="text-sm text-destructive">{{ erroEmail() }}</p>
           }
         </div>
 
@@ -44,7 +44,7 @@
             </button>
           </div>
           @if (erroSenha()) {
-            <p id="login-senha-erro" class="text-xs text-destructive">{{ erroSenha() }}</p>
+            <p id="login-senha-erro" class="text-sm text-destructive">{{ erroSenha() }}</p>
           }
         </div>
 

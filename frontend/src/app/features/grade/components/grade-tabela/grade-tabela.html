@@ -5,7 +5,7 @@
         class="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-xl border border-border bg-card"
       >
         <colgroup>
-          <col class="w-20" />
+          <col class="w-24" />
           @for (dia of dias; track dia.num) {
             <col />
           }
@@ -13,7 +13,7 @@
         @if (primeiro) {
           <thead>
             <tr>
-              <th class="w-20 border-b border-border bg-muted/50"></th>
+              <th class="w-24 border-b border-border bg-muted/50"></th>
               @for (dia of dias; track dia.num) {
                 <th class="border-b border-l border-border bg-muted/50 p-2.5 text-sm font-semibold">
                   {{ dia.nome }}
@@ -31,7 +31,7 @@
                 <span class="block text-xs font-semibold text-foreground">{{
                   linha.turnoRotulo
                 }}</span>
-                <span class="block text-[0.68rem] font-medium text-muted-foreground">
+                <span class="block text-xs font-medium text-muted-foreground">
                   {{ linha.faixa }}
                 </span>
               </th>

@@ -13,7 +13,7 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
         @if (periodos().length > 1) {
           <hlm-select [value]="p.codigo" (valueChange)="trocarPeriodo($event)">
-            <hlm-select-trigger class="h-8 w-44 text-xs">
+            <hlm-select-trigger class="w-44">
               <hlm-select-value />
             </hlm-select-trigger>
             <hlm-select-content *hlmSelectPortal>
@@ -109,7 +109,7 @@
       >
         <div>
           <h3 hlmDialogTitle class="text-base leading-none">Exportar em PDF</h3>
-          <p hlmDialogDescription class="mt-1.5 text-xs">
+          <p hlmDialogDescription class="mt-1.5">
             Escolha o que entra no arquivo do período {{ periodoSelecionado()?.codigo }}.
           </p>
         </div>
@@ -146,7 +146,7 @@
 
         @if (erroExportacao()) {
           <p
-            class="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            class="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
           >
             {{ erroExportacao() }}
           </p>

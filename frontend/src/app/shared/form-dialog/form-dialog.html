@@ -6,7 +6,7 @@
       <span class="flex min-w-0 flex-col gap-1">
         <h3 hlmDialogTitle class="text-base leading-none">{{ titulo() }}</h3>
         @if (descricao()) {
-          <p hlmDialogDescription class="text-xs leading-snug">{{ descricao() }}</p>
+          <p hlmDialogDescription class="leading-snug">{{ descricao() }}</p>
         }
       </span>
     </hlm-dialog-header>
@@ -14,7 +14,7 @@
     <div class="p-4">
       @if (erro()) {
         <div
-          class="mb-4 flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          class="mb-4 flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
         >
           <ng-icon name="lucideCircleAlert" size="0.9rem" class="mt-0.5 shrink-0" />
           <span>{{ erro() }}</span>

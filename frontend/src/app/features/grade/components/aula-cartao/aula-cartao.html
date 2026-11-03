@@ -28,10 +28,10 @@
         />
         <span class="sr-only">{{ sev.rotulo }}:</span>
       }
-      <strong class="text-[0.82rem]">{{ aula().disciplina?.codigo ?? '—' }}</strong>
+      <strong class="text-sm">{{ aula().disciplina?.codigo ?? '—' }}</strong>
       @if (vendoTodos() && vm().sigla) {
         <span
-          class="rounded-md bg-muted px-1 py-0.5 text-[0.6rem] font-semibold tracking-wide text-muted-foreground"
+          class="rounded-md bg-muted px-1 py-0.5 text-xs leading-none font-semibold tracking-wide text-muted-foreground"
           >{{ vm().sigla }}</span
         >
       }
@@ -52,19 +52,19 @@
   </div>
   <span class="font-medium">{{ aula().disciplina?.nome }}</span>
   @if (vendoVariasTurmas() && aula().turma) {
-    <span class="text-[0.7rem] font-medium text-muted-foreground">
+    <span class="text-xs font-medium text-muted-foreground">
       {{ aula().turma }}
     </span>
   }
   @if (aula().professores.length) {
-    <span class="text-[0.7rem] italic text-muted-foreground">
+    <span class="text-xs italic text-muted-foreground">
       {{ aula().professores.join(', ') }}
     </span>
   }
   @if (editavel()) {
     <button
       type="button"
-      class="mt-0.5 w-fit rounded-md px-1 py-px text-left text-[0.7rem] text-muted-foreground underline decoration-dotted underline-offset-2 transition-colors hover:bg-background/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      class="mt-0.5 w-fit rounded-md px-1 py-px text-left text-xs text-muted-foreground underline decoration-dotted underline-offset-2 transition-colors hover:bg-background/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       [class.italic]="!aula().sala"
       [title]="aula().sala ? 'Trocar a sala' : 'Definir a sala'"
       (click)="definirSala.emit(aula())"
@@ -72,6 +72,6 @@
       {{ aula().sala ?? 'Definir sala' }}
     </button>
   } @else if (aula().sala) {
-    <span class="text-[0.7rem] text-muted-foreground">{{ aula().sala }}</span>
+    <span class="text-xs text-muted-foreground">{{ aula().sala }}</span>
   }
 </article>

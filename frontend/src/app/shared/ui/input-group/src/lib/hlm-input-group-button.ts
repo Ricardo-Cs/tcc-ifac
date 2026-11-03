@@ -4,7 +4,7 @@ import { classes } from '@spartan-ng/helm/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 const inputGroupAddonVariants = cva(
-  'gap-2 rounded-md text-xs/relaxed flex items-center shadow-none',
+  'gap-2 rounded-md text-sm/relaxed flex items-center shadow-none',
   {
     variants: {
       size: {

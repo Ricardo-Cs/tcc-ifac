@@ -30,7 +30,7 @@
     <div
       cdkDropListGroup
       class="grid items-start gap-5 p-6"
-      [class]="periodo.editavel() ? 'lg:grid-cols-[240px_1fr_320px]' : 'lg:grid-cols-[1fr_320px]'"
+      [class]="periodo.editavel() ? 'lg:grid-cols-[240px_1fr] lg:grid-rows-[auto_1fr] 2xl:grid-cols-[240px_1fr_320px] 2xl:grid-rows-none' : 'lg:grid-cols-[1fr_320px]'"
     >
       @if (periodo.editavel()) {
         <app-catalogo-ofertas
@@ -40,7 +40,7 @@
       }
 
       <app-grade-tabela
-        class="min-w-0"
+        class="min-w-0 lg:row-span-2 2xl:row-span-1"
         [linhas]="linhas()"
         [celulaAlvo]="celulaAlvo()"
         [idsEmFoco]="idsEmFoco()"
