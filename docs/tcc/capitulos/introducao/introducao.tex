@@ -1,0 +1,41 @@
+\chapter{Introdução}
+\label{cap_introducao}
+
+As instituições de ensino dependem de um planejamento acadêmico eficiente e organizado para garantir a qualidade das atividades letivas e o melhor aproveitamento de seus recursos. 
+Entre as diversas atividades administrativas realizadas por essas instituições, 
+%Comentário JP: destacar não é um bom termo aqui.
+destaca-se a elaboração dos horários acadêmicos, processo que envolve a distribuição de disciplinas, docentes, turmas e ambientes de forma coerente com as necessidades e a capacidade institucional.
+
+A elaboração de horários acadêmicos é considerada uma tarefa complexa devido à grande quantidade de restrições que precisam ser verificadas simultaneamente, como a disponibilidade dos docentes, a alocação de laboratórios e recursos específicos, e aspectos pedagógicos e organizacionais próprios de cada instituição \cite{freitas2019sistema}.
+
+Apesar dessa complexidade, a elaboração dos horários acadêmicos ainda é frequentemente realizada de forma manual, por meio de tentativa e erro. Essa abordagem exige elevado esforço dos coordenadores e da equipe responsável pelo planejamento, além de demandar diversas revisões até que uma proposta de horário atenda a todas as restrições institucionais \cite{almeida2015utilizacao}.
+
+No~\ac{ifac}, a elaboração dos horários acadêmicos é de responsabilidade de uma comissão instituída pela Diretoria Geral do campus, conforme previsto na \ac{rad} da instituição \cite{ifac2022res116}. 
+%Comentario JP: ajustar isso aqui. FAla que não existe um padronização de processo, nem se sabe como de fato é feito (se quiser, podemos investigar isso). O Copera é utilizado no Campus Rio Branco e no Transacreana. Se for citá-lo, apontar um link para o github dele.
+%Comentário JP: pode informar que, a nível de reitoria, o Ifac não tem um sistema, próprio ou contratado, para produção e gestão de horários. 
+\textcolor{red}{ Para auxiliar esse processo, utiliza-se a planilha eletrônica \ac{copera}, desenvolvida por docentes da própria instituição, que oferece recursos para o gerenciamento de docentes, turmas, disciplinas, cargas horárias e apoio à verificação de conflitos de horários. Apesar desses recursos, a ferramenta não automatiza a geração da grade horária, de modo que a comissão ainda precisa realizar ajustes sucessivos e analisar manualmente as restrições acadêmicas e institucionais a cada novo período letivo.} 
+
+\textcolor{red}{Diante das limitações apresentadas pela planilha \ac{copera}, observa-se a necessidade de uma solução que ofereça maior agilidade e melhor experiência de uso aos responsáveis pela montagem da grade horária, sem comprometer o controle institucional sobre o processo.} 
+
+Nesse contexto, este trabalho propõe o desenvolvimento do \nome, um sistema web de apoio à elaboração de horários acadêmicos. 
+Diferentemente de soluções voltadas exclusivamente para a geração automática de horários, essa ferramenta prioriza o apoio ao processo de construção da grade, mantendo a tomada de decisão sob responsabilidade da comissão. 
+A proposta busca oferecer uma plataforma integrada que automatize as verificações hoje feitas manualmente e facilite a identificação de conflitos relacionados à disponibilidade de docentes, turmas e ambientes.
+
+\section{Objetivos}
+\label{sec_objetivos}
+
+\subsection{Objetivo geral}
+\label{sub_sec_objetivo_geral}
+
+Desenvolver o \ac{sighora}, um sistema web de apoio à elaboração de horários acadêmicos para a comissão de horários do \ac{ifac}, que verifique a grade a cada alteração e classifique os conflitos por severidade, mantendo a decisão sob responsabilidade da comissão.
+
+\subsection{Objetivos específicos}
+\label{sub_sec_objetivos_especificos}
+
+\begin{itemize}
+    \item levantar os requisitos do sistema e especificar as regras de negócio, fundamentando as de jornada docente na \ac{rad} do \ac{ifac} e na Lei nº 8.112/1990;
+    \item definir um modelo de conflitos em que cada regra fixe a severidade, forte para situações inadmissíveis na grade publicada e potencial para as que dependem de avaliação da comissão, e em que os conflitos potenciais possam ser aceitos com justificativa registrada;
+    \item implementar a montagem assistida da grade, com a reavaliação dos conflitos a cada alteração e a geração de um rascunho inicial como ponto de partida;
+    \item implementar a publicação da grade, condicionada à ausência de conflitos fortes, e a sua disponibilização para consulta e exportação em \ac{pdf};
+    \item verificar as regras de conflito por meio de testes automatizados.
+\end{itemize}

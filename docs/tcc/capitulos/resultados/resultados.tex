@@ -1,0 +1,92 @@
+\chapter{Resultados}
+\label{cap_resultados}
+
+% ---------------------------------------------------------------------
+% Abertura do capítulo (um parágrafo curto)
+% - Dizer que o capítulo apresenta o sistema desenvolvido, organizado
+%   pelos objetivos específicos 3 a 5 (Seção~\ref{sub_sec_objetivos_especificos}).
+% - Os objetivos 1 e 2 (requisitos e modelo de conflitos) já foram
+%   atendidos no Capítulo~\ref{cap_proposta}: só remeter, não repetir.
+%   (Conferir o label real do capítulo de proposta no Overleaf.)
+% NÃO AFIRMAR: avaliação ou aprovação da comissão, redução de tempo ou
+% de esforço, "validação" do sistema.
+% ---------------------------------------------------------------------
+
+% ---------------------------------------------------------------------
+\section{Ambiente e dados da demonstração}
+\label{sub_cap_resultados_ambiente}
+% Responder: onde o sistema rodou e com que dados as telas foram geradas.
+% - Implantação por contêineres Docker (RNF09).
+% - Dados: seed grade-2026-2 (período 2026.2, curso de Informática,
+%   turmas, disciplinas, salas com laboratório, professores).
+% - DECIDIR e dizer em uma frase: dados fictícios ou baseados em grade real.
+% CUIDADO: o seed usa nomes de pessoas reais (ex.: o orientador).
+%   Anonimizar antes das capturas ou pedir autorização.
+% ---------------------------------------------------------------------
+
+% ---------------------------------------------------------------------
+\section{Montagem assistida da grade}
+\label{sub_cap_resultados_montagem}
+% Objetivo específico 3. Seção principal: sequência curta de figuras da
+% tela de Planejamento, cada uma ligada ao seu UC/RF/RN.
+% 1. Tela de montagem: catálogo de aulas pendentes, grade da turma e
+%    painel de conflitos (UC14).
+% 2. Alocação que gera conflito: a aula é gravada e o conflito aparece com
+%    tipo, severidade, descrição e aulas envolvidas (RF23); a alocação
+%    não é impedida (RN01).
+% 3. Aceite com justificativa de um conflito potencial (UC16, RN19).
+%    Opcional: aceite deixa de valer quando a aula é movida (RN20).
+% 4. Rascunho inicial (UC15, RF22): grade antes e depois, aulas que
+%    ficaram no catálogo e salas em branco.
+% NÃO AFIRMAR: que o rascunho sai sem conflitos. O gerador evita professor
+%   e turma em duas aulas e restrições, mas não verifica as regras de
+%   jornada (RN15 a RN18). Se surgir conflito de jornada, mostrar: confirma
+%   o que diz a Seção~\ref{sub_cap_geracao_rascunho}.
+% NÃO AFIRMAR: resposta "instantânea" ou "rápida" (não houve medição).
+% Figuras: \caption antes da imagem e \fonte{Elaborado pelo autor (2026).},
+%   como no Capítulo 3.
+% ---------------------------------------------------------------------
+
+% ---------------------------------------------------------------------
+\section{Publicação e consulta da grade}
+\label{sub_cap_resultados_publicacao}
+% Objetivo específico 4.
+% 1. Tentativa de publicar com conflito forte, recusada (RN22).
+% 2. Publicação após resolver os conflitos (UC17). Opcional: alteração
+%    posterior não aparece na consulta pública até nova publicação (RN23).
+% 3. Consulta pública sem autenticação, rota /publica (UC19, RF28).
+% 4. Exportação em PDF, individual e em lote (UC20, RF29).
+% 5. Opcional: grade por professor ou por sala com a carga letiva (UC18),
+%    só se não alongar a seção.
+% Telas de cadastro (11 telas): não fazer uma figura para cada; se entrarem,
+%   usar um quadro "tela x UC" ou uma única figura representativa.
+% ---------------------------------------------------------------------
+
+% ---------------------------------------------------------------------
+\section{Testes automatizados}
+\label{sub_cap_resultados_testes}
+% Objetivo específico 5.
+% - Quadro: regra (nome igual ao do quadro de regras) x número de casos.
+%   Números conferidos em 09/11/2026 (todos passando):
+%     RN11 Professor em duas aulas ....... 9
+%     RN12 Turma em duas aulas ........... 7
+%     RN13 Sala ocupada .................. 10
+%     RN14 Restrição violada ............. 7
+%     RN15 Interjornada .................. 5
+%     RN16 Intrajornada .................. 4
+%     RN17 Três turnos no dia ............ 4
+%     RN18 Carga diária excedida ......... 5
+%     Total .............................. 51
+% - Em uma frase: aceite e chave do conflito (RN19 a RN21) têm 3 e 8 casos;
+%   o gerador de rascunho, 16. Backend inteiro: 19 suítes, 119 testes.
+%   Reconferir com `npx jest` no backend antes da entrega.
+% - Argumento: os testes cobrem a camada de domínio isolada, sem banco e
+%   sem framework (RNF06).
+% - Playwright (e2e): hoje só login e controle de acesso. Citar com esse
+%   escopo ou omitir.
+% NÃO AFIRMAR: "o sistema foi testado" ou "os testes garantem o
+%   funcionamento"; eles verificam as regras isoladas, não as telas.
+% ---------------------------------------------------------------------
+
+% Fechamento: o quadro "objetivo x onde foi atendido" fica melhor na
+% Conclusão do que aqui.

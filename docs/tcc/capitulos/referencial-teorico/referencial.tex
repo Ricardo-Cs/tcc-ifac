@@ -216,29 +216,28 @@ violações. No FET, uma violação admitida decorre dos pesos configurados,
 enquanto, no \ac{sighora}, é uma decisão da comissão, tomada caso a caso e
 registrada com justificativa.
 
-Outra ferramenta é o aSc Timetables, software comercial da aSc Applied
-Software Consultants \cite{asctimetables2026}, que gera a grade
-automaticamente a partir dos requisitos informados pelo usuário, avaliando
-múltiplas combinações até encontrar uma solução equilibrada. A ferramenta
-também permite a edição manual da grade por arrastar e soltar, o
-gerenciamento de substituições de professores e a divulgação do horário pela
-web e por aplicativo móvel. Entre as restrições disponíveis estão os períodos
-de indisponibilidade dos professores, o limite de janelas por dia e por semana
-e o número de dias de trabalho. Quando não encontra uma grade que atenda a
-todas elas, o gerador pode relaxar algumas restrições, e cabe ao usuário
-decidir se aceita a grade com as restrições relaxadas
-\cite{asctimetables2026ajuda}. Voltada prioritariamente ao ensino fundamental
-e médio, a ferramenta aproxima-se da parte da realidade do \ac{ifac} que
-corresponde aos cursos técnicos integrados. Aplicada, em uma única simulação, à grade de um curso
-superior, porém, a ferramenta não encontrou solução e não respeitou a política
-de oferta do curso, segundo \citeonline[p.~72--73]{almeida2015utilizacao}, que
-observa que o software se destina a cursos anuais do ensino
-fundamental e médio, organizados principalmente em um único turno. O aceite de restrições relaxadas
-assemelha-se ao aceite de conflitos potenciais do \ac{sighora}, mas ocorre
-sobre a grade gerada como um todo, sem justificativa registrada, e não sobre cada violação. Como admite edição manual, a diferença em relação
-ao \ac{sighora} não está em quem tem a palavra final sobre a grade, e sim no
-papel do sistema: no aSc Timetables, a geração é a funcionalidade central, e a
-edição ajusta o seu resultado; no \ac{sighora}, a funcionalidade central é a
+Outra ferramenta é o aSc Timetables, software comercial que gera a grade automaticamente a partir dos requisitos informados pelo usuário
+\cite{asctimetables2026}. A ferramenta também permite a edição manual da
+grade, o gerenciamento de substituições de professores e a divulgação do
+horário pela web e por aplicativo móvel \cite{asctimetables2026ajuda,asctimetables2026}. Entre as restrições
+disponíveis estão os períodos de indisponibilidade dos professores, o limite
+de janelas por dia e por semana e o número de dias de trabalho; quando não
+encontra uma grade que atenda a todas elas, o gerador pode relaxar algumas e
+listar as que relaxou, cabendo ao usuário avaliar se são realistas, e, no
+modo estrito, aceita apenas grades sem violações \cite{asctimetables2026ajuda}. Voltada
+prioritariamente ao ensino fundamental e médio, a ferramenta aproxima-se da
+parte da realidade do \ac{ifac} que corresponde aos cursos técnicos
+integrados. Aplicada, em uma única simulação, à grade de um curso superior,
+porém, a ferramenta não encontrou solução e não respeitou a política de oferta
+do curso, segundo \citeonline[p.~72--73]{almeida2015utilizacao}, que observa
+que o software se destina a cursos anuais do ensino fundamental e médio,
+organizados principalmente em um único turno. O aceite de restrições relaxadas
+assemelha-se ao aceite de conflitos potenciais do \ac{sighora}, mas a
+documentação consultada não menciona aceite por violação nem registro de
+justificativa. Como admite edição manual, a diferença em relação ao
+\ac{sighora} não está em quem tem a palavra final sobre a grade, e sim no papel
+do sistema: no aSc Timetables, a geração é a funcionalidade central, e a edição
+ajusta o seu resultado; no \ac{sighora}, a funcionalidade central é a
 verificação contínua da grade, e a geração apenas oferece um ponto de partida.
 
 No \ac{ifac}, a elaboração dos horários é atualmente apoiada pela planilha
@@ -251,56 +250,52 @@ das aulas é feito manualmente pela comissão, turma a turma. As limitações da
 planilha em relação às verificações que a comissão precisa realizar são
 detalhadas na Seção \ref{sub_cap_apoio_comissao}.
 
-O Quadro~\ref{quadro_trabalhos_relacionados} compara os trabalhos e as
-ferramentas discutidos neste capítulo com o \ac{sighora}.
-
-% >> Ajuste o ambiente "quadro" à sintaxe dos seus Quadros 1 a 9.
-\begin{quadro}[htb]
-\caption{Comparação entre os trabalhos relacionados e o \ac{sighora}.}
-\label{quadro_trabalhos_relacionados}
-\footnotesize
-\begin{tabular}{|p{2.4cm}|p{2.4cm}|p{1.5cm}|p{2.6cm}|p{2.5cm}|p{2.4cm}|}
-\hline
-\textbf{Trabalho} & \textbf{Abordagem} & \textbf{Gera a grade?} &
-\textbf{Papel do usuário} & \textbf{Preferências do professor} &
-\textbf{Regras de jornada docente} \\ \hline
-\citeonline{sousa2008} & Busca local e busca tabu; programação inteira &
-Sim & Negociação dos conflitos remanescentes & Termo ponderado da função
-objetivo & Não tratadas \\ \hline
-\citeonline{vieira2011alocacao} & Algoritmo genético & Sim &
-Chefia e coordenação definem os pesos; uso previsto como apoio ao método manual & Bônus
-ponderado por disciplinas de interesse & Não tratadas \\ \hline
-\citeonline{almeida2015utilizacao} & Algoritmo genético & Sim &
-Coordenador faz simulações & Punição, atendida na medida do
-possível & Não tratadas \\ \hline
-\citeonline{freitas2019sistema} & Algoritmo genético com interface web &
-Sim & Professores, coordenação e assessoria avaliam a grade gerada &
-Disciplinas de interesse; indisponibilidades revisadas pela chefia & Não
-descritas \\ \hline
-FET & Algoritmo heurístico & Sim & Alocação semiautomática ou manual &
-Peso percentual por restrição & Configuráveis como restrições ponderadas
-\\ \hline
-aSc Timetables & Gerador com relaxamento de restrições & Sim &
-Edição manual; aceite da grade com restrições relaxadas & Restrições
-relaxáveis pelo gerador & Janelas e dias de trabalho, como restrições
-\\ \hline
-Copera & Planilha & Não & Montagem manual & Não registra &
-Apenas quantidade de aulas \\ \hline
-\ac{sighora} & Verificação contínua e rascunho guloso & Rascunho editável &
-Montagem e decisão pela comissão & Conflito aceito com justificativa &
-Verificadas continuamente, com severidade \\ \hline
-\end{tabular}
-\fonte{Elaborado pelo autor (2026).}
-\end{quadro}
+O Quadro~\ref{quadro_trabalhos_relacionados} compara os trabalhos e as ferramentas discutidos neste capítulo com o \ac{sighora}; as duas últimas colunas correspondem aos aspectos que distinguem a proposta deste trabalho.
 
 Os trabalhos e as ferramentas analisados dividem-se, portanto, em dois
 grupos. De um lado, estão as abordagens de geração automática, nas quais as
 preferências são tratadas pelo algoritmo, em geral por meio de pesos, e a
 intervenção humana, quando existe, ajusta o resultado, aprova ou rejeita a
-grade gerada como um todo ou trata os conflitos que o algoritmo não resolveu. De
-outro, está a Copera, na qual a montagem é inteiramente manual e a verificação
-das regras de jornada fica, em grande parte, a cargo da comissão. Entre os
-trabalhos analisados, não se identificou ferramenta em que as regras de
-jornada e as restrições dos professores sejam verificadas continuamente sobre
-uma grade montada pela comissão, com a decisão sobre cada violação admitida
-registrada mediante justificativa, lacuna que o \ac{sighora} busca preencher.
+grade gerada como um todo ou trata os conflitos que o algoritmo não resolveu.
+De outro, está a Copera, na qual a montagem é inteiramente manual e a
+verificação das regras de jornada fica, em grande parte, a cargo da comissão.
+
+\begin{quadro}[!htbp]
+\centering
+\caption{Comparação entre os trabalhos relacionados e o \ac{sighora}.}
+\label{quadro_trabalhos_relacionados}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|L{3.3cm}|C{2.2cm}|C{2.3cm}|C{2.3cm}|C{2.3cm}|C{2.6cm}|}
+\hline
+\textbf{Trabalho} & \textbf{Gera a grade} & \textbf{Montagem ou edição manual}
+  & \textbf{Regras de jornada docente} & \textbf{Severidade definida pela norma}
+  & \textbf{Decisão justificada por violação} \\ \hline
+\citeonline{sousa2008} & \cmark & \xmark & \xmark & \xmark & \xmark \\ \hline
+\citeonline{vieira2011alocacao} & \cmark & \xmark & \xmark & \xmark & \xmark \\ \hline
+\citeonline{almeida2015utilizacao} & \cmark & \xmark & \xmark & \xmark & \xmark \\ \hline
+\citeonline{freitas2019sistema}   & \cmark & \xmark & \xmark & \xmark & \pmark\textsuperscript{a} \\ \hline
+FET            & \cmark & \cmark & \cmark & \xmark & \xmark \\ \hline
+aSc Timetables & \cmark & \cmark & \pmark\textsuperscript{b} & \xmark & \pmark\textsuperscript{c} \\ \hline
+Copera         & \xmark & \cmark & \pmark\textsuperscript{d} & \xmark & \xmark \\ \hline
+\textbf{\ac{sighora}} & \pmark\textsuperscript{e} & \cmark & \cmark & \cmark & \cmark \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (2026).}
+\nota{
+\cmark\ atende; \pmark\ atende parcialmente; \xmark\ não atende ou não descrito. 
+(a) A assessoria pedagógica justifica a rejeição da grade gerada como um todo.
+(b) A documentação consultada cita limites de janelas e de dias de trabalho.
+(c) O usuário aceita ou não a grade com restrições relaxadas como um todo, sem justificativa registrada.
+(d) Apenas a quantidade de aulas por dia e por semana.
+(e) Apenas um rascunho inicial, editável pela comissão.
+}
+\end{quadro}
+
+Como cada instituição tem regras e processos próprios
+(Seção~\ref{sec_problema_horarios}), a lacuna é de adequação ao contexto.
+Entre os trabalhos analisados, não se identificou ferramenta em que a
+severidade de cada conflito decorra da norma institucional, como as regras
+de jornada da \ac{rad} e o limite diário da Lei nº 8.112/1990, e em que a
+comissão decida sobre cada violação admissível, com justificativa registrada
+e vinculada à situação que a originou. É essa combinação que o \ac{sighora}
+busca oferecer.
