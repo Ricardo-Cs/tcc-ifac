@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './apoio';
 
 test.describe('acesso sem sessão', () => {
   test('rota protegida redireciona para o login', async ({ page }) => {

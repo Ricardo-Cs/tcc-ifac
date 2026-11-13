@@ -82,8 +82,23 @@
 %   Reconferir com `npx jest` no backend antes da entrega.
 % - Argumento: os testes cobrem a camada de domínio isolada, sem banco e
 %   sem framework (RNF06).
-% - Playwright (e2e): hoje só login e controle de acesso. Citar com esse
-%   escopo ou omitir.
+% - Playwright (e2e): 23 casos em 5 arquivos, conferidos em 13/11/2026
+%   (todos passando, contra a API e o banco locais):
+%     acesso.spec.ts (5) e login.spec.ts (4): RF01.
+%     consulta.spec.ts (2): troca da senha provisória (RF02) e papel
+%       Consulta sem acesso a cadastros e planejamento (RF01).
+%     cadastro.spec.ts (1): cadastrar, editar e remover sala (RF12).
+%     planejamento.spec.ts (11): alocar por arraste (RF18, RF19), conflito
+%       forte e trava da publicação (RF23), mover (RF20), recusa por
+%       alteração simultânea (RF20, RNF05), aceite com justificativa de
+%       conflito potencial (RF24; a restrição do professor é criada pela
+%       API, a tela de RF17 não é exercitada), sala da aula (RF21),
+%       publicação e republicação (RF27), consulta pública (RF28), PDF
+%       (RF29), limpar a grade e rascunho inicial (RF20, RF22).
+%   Sem teste de tela: RF03 a RF11 (só salas representa os cadastros),
+%     RF13 a RF16 (ofertas criadas pela API no teste), RF25 e RF26.
+%   O PDF só tem o download verificado, não o conteúdo.
+%   Playwright ainda não está citado em tecnologias.tex.
 % NÃO AFIRMAR: "o sistema foi testado" ou "os testes garantem o
 %   funcionamento"; eles verificam as regras isoladas, não as telas.
 % ---------------------------------------------------------------------

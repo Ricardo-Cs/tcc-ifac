@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './apoio';
 
 const email = process.env['E2E_EMAIL'];
 const senha = process.env['E2E_SENHA'];
