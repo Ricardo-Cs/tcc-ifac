@@ -1,107 +1,150 @@
 \chapter{Resultados}
 \label{cap_resultados}
 
-% ---------------------------------------------------------------------
-% Abertura do capítulo (um parágrafo curto)
-% - Dizer que o capítulo apresenta o sistema desenvolvido, organizado
-%   pelos objetivos específicos 3 a 5 (Seção~\ref{sub_sec_objetivos_especificos}).
-% - Os objetivos 1 e 2 (requisitos e modelo de conflitos) já foram
-%   atendidos no Capítulo~\ref{cap_proposta}: só remeter, não repetir.
-%   (Conferir o label real do capítulo de proposta no Overleaf.)
-% NÃO AFIRMAR: avaliação ou aprovação da comissão, redução de tempo ou
-% de esforço, "validação" do sistema.
-% ---------------------------------------------------------------------
+Este capítulo apresenta o \ac{sighora} em funcionamento, organizado pelos objetivos específicos definidos na Seção~\ref{sub_sec_objetivos_especificos}.
+Os dois primeiros, o levantamento dos requisitos e a definição do modelo de conflitos, foram atendidos no Capítulo~\ref{cap_proposta}.
+Os demais são tratados aqui: a montagem assistida da grade, a publicação e a consulta da grade e a verificação das regras de conflito por testes automatizados.
+% CONFERIR: label real do capítulo de proposta no Overleaf (\ref{cap_proposta}).
 
 % ---------------------------------------------------------------------
 \section{Ambiente e dados da demonstração}
 \label{sub_cap_resultados_ambiente}
-% Responder: onde o sistema rodou e com que dados as telas foram geradas.
-% - Implantação por contêineres Docker (RNF09).
-% - Dados: seed grade-2026-2 (período 2026.2, curso de Informática,
-%   turmas, disciplinas, salas com laboratório, professores).
-% - DECIDIR e dizer em uma frase: dados fictícios ou baseados em grade real.
-% CUIDADO: o seed usa nomes de pessoas reais (ex.: o orientador).
-%   Anonimizar antes das capturas ou pedir autorização.
-% ---------------------------------------------------------------------
+
+As telas deste capítulo foram obtidas com o sistema implantado em contêineres Docker (RNF09), um para o banco de dados, um para a \ac{api} e um para a interface.
+O banco foi preenchido com um conjunto de dados de demonstração do período letivo 2026.2, composto pela matriz de horários dos três turnos, por cursos, turmas, disciplinas, professores, salas comuns e laboratórios e pelas ofertas do período.
+% DECIDIR e dizer em uma frase: dados fictícios ou baseados em grade real.
+% O seed mistura nomes reais e fictícios de professores: anonimizar antes
+% das capturas ou pedir autorização.
 
 % ---------------------------------------------------------------------
 \section{Montagem assistida da grade}
 \label{sub_cap_resultados_montagem}
-% Objetivo específico 3. Seção principal: sequência curta de figuras da
-% tela de Planejamento, cada uma ligada ao seu UC/RF/RN.
-% 1. Tela de montagem: catálogo de aulas pendentes, grade da turma e
-%    painel de conflitos (UC14).
-% 2. Alocação que gera conflito: a aula é gravada e o conflito aparece com
-%    tipo, severidade, descrição e aulas envolvidas (RF23); a alocação
-%    não é impedida (RN01).
-% 3. Aceite com justificativa de um conflito potencial (UC16, RN19).
-%    Opcional: aceite deixa de valer quando a aula é movida (RN20).
-% 4. Rascunho inicial (UC15, RF22): grade antes e depois, aulas que
-%    ficaram no catálogo e salas em branco.
-% NÃO AFIRMAR: que o rascunho sai sem conflitos. O gerador evita professor
-%   e turma em duas aulas e restrições, mas não verifica as regras de
-%   jornada (RN15 a RN18). Se surgir conflito de jornada, mostrar: confirma
-%   o que diz a Seção~\ref{sub_cap_geracao_rascunho}.
-% NÃO AFIRMAR: resposta "instantânea" ou "rápida" (não houve medição).
-% Figuras: \caption antes da imagem e \fonte{Elaborado pelo autor (2026).},
-%   como no Capítulo 3.
-% ---------------------------------------------------------------------
+
+A montagem da grade (UC14) é feita em uma única tela, apresentada na Figura~\ref{fig_res_montagem}.
+Depois de escolher o curso e a turma, a comissão de horários vê o catálogo de ofertas com aulas a alocar, a grade da turma e o painel de conflitos (RF18).
+Para alocar uma aula, arrasta-se a oferta do catálogo até um dia e horário da grade (RF19); as aulas já alocadas podem ser movidas do mesmo modo ou removidas (RF20), e a sala de cada aula é definida no próprio cartão da aula (RF21).
+Cada operação é gravada no momento em que é feita, de modo que não há uma etapa de salvar a grade.
+
+\begin{figure}[H]
+\centering
+\caption{Tela de montagem da grade: catálogo de ofertas, grade da turma e painel de conflitos.}
+\label{fig_res_montagem}
+\includegraphics[width=\textwidth]{Figuras/resultados/montagem.png}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+A cada alteração, o sistema reavalia os conflitos de todo o período letivo e atualiza o painel (RF23).
+A Figura~\ref{fig_res_conflito} mostra o resultado de uma alocação conflitante: a aula é gravada, pois nenhuma alocação é impedida por conflito (RN01), e o conflito passa a ser exibido com tipo, severidade, descrição e aulas envolvidas.
+Como a avaliação abrange o período inteiro, o painel indica também quando uma das aulas envolvidas pertence a outra turma.
+
+\begin{figure}[H]
+\centering
+\caption{Conflito forte sinalizado no painel após uma alocação.}
+\label{fig_res_conflito}
+\includegraphics[width=0.65\textwidth]{Figuras/resultados/conflito-forte.png}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+Um conflito forte só deixa o painel quando a situação é corrigida, por exemplo, movendo uma das aulas.
+Já um conflito potencial pode ser mantido pela comissão por meio do aceite com justificativa (UC16, RF24), como mostra a Figura~\ref{fig_res_aceite}.
+O painel só oferece o aceite para conflitos potenciais (RN19), e o conflito aceito sai da lista.
+Se a aula for movida depois, o aceite deixa de valer, porque está ligado à identidade daquele conflito (RN20).
+
+\begin{figure}[H]
+\centering
+\caption{Aceite de um conflito potencial com justificativa.}
+\label{fig_res_aceite}
+\includegraphics[width=0.65\textwidth]{Figuras/resultados/aceite.png}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+Na mesma tela, a comissão pode gerar o rascunho inicial (UC15, RF22).
+O gerador considera as aulas pendentes de todo o período, e não apenas as da turma exibida, e preserva as aulas já alocadas.
+A Figura~\ref{fig_res_rascunho} mostra a grade de uma turma depois da geração: as aulas aparecem sem sala, a ser definida pela comissão.
+Nessa turma, todas as aulas encontraram horário; quando isso não acontece, as ofertas restantes continuam no catálogo.
+O rascunho não é garantia de grade sem conflitos.
+Como descrito na Seção~\ref{sub_cap_geracao_rascunho}, o gerador não verifica as regras de jornada (RN15 a RN18), e os conflitos desse tipo que surgirem são apontados no painel, como em qualquer outra alteração.
+
+\begin{figure}[H]
+\centering
+\caption{Grade de uma turma após a geração do rascunho inicial.}
+\label{fig_res_rascunho}
+\includegraphics[width=\textwidth]{Figuras/resultados/rascunho.png}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
 
 % ---------------------------------------------------------------------
 \section{Publicação e consulta da grade}
 \label{sub_cap_resultados_publicacao}
-% Objetivo específico 4.
-% 1. Tentativa de publicar com conflito forte, recusada (RN22).
-% 2. Publicação após resolver os conflitos (UC17). Opcional: alteração
-%    posterior não aparece na consulta pública até nova publicação (RN23).
-% 3. Consulta pública sem autenticação, rota /publica (UC19, RF28).
-% 4. Exportação em PDF, individual e em lote (UC20, RF29).
-% 5. Opcional: grade por professor ou por sala com a carga letiva (UC18),
-%    só se não alongar a seção.
-% Telas de cadastro (11 telas): não fazer uma figura para cada; se entrarem,
-%   usar um quadro "tela x UC" ou uma única figura representativa.
-% ---------------------------------------------------------------------
+
+A publicação (UC17, RF27) é acionada na tela de montagem.
+Enquanto houver conflito forte em qualquer turma do período, o sistema recusa a publicação (RN22), como mostra a Figura~\ref{fig_res_publicacao_recusada}.
+Resolvidos os conflitos fortes, a grade é publicada e fica disponível para consulta.
+Os conflitos potenciais, aceitos ou não, não impedem a publicação.
+
+\begin{figure}[H]
+\centering
+\caption{Publicação recusada pela existência de conflito forte.}
+\label{fig_res_publicacao_recusada}
+\includegraphics[width=0.65\textwidth]{Figuras/resultados/publicacao-recusada.png}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+A grade publicada é consultada sem autenticação, por turma ou por professor (UC19, RF28), na tela da Figura~\ref{fig_res_consulta_publica}.
+Essa tela exibe a versão salva na publicação: as alterações feitas depois na grade de trabalho só aparecem quando a comissão atualiza a publicação (RN23).
+A partir dela, a grade pode ser exportada em \ac{pdf} (UC20, RF29), individualmente ou em um único arquivo com todas as turmas ou todos os professores.
+
+\begin{figure}[H]
+\centering
+\caption{Consulta pública da grade publicada, por turma.}
+\label{fig_res_consulta_publica}
+\includegraphics[width=\textwidth]{Figuras/resultados/consulta-publica.png}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+Durante a montagem, os usuários autenticados acompanham a grade de trabalho por professor e por sala (UC18, RF25), com a carga horária letiva do professor no período (RF26).
+As telas de cadastros, ofertas e restrições (UC04 a UC13) seguem um mesmo padrão de listagem e formulário e, por isso, não são reproduzidas aqui.
 
 % ---------------------------------------------------------------------
 \section{Testes automatizados}
 \label{sub_cap_resultados_testes}
-% Objetivo específico 5.
-% - Quadro: regra (nome igual ao do quadro de regras) x número de casos.
-%   Números conferidos em 09/11/2026 (todos passando):
-%     RN11 Professor em duas aulas ....... 9
-%     RN12 Turma em duas aulas ........... 7
-%     RN13 Sala ocupada .................. 10
-%     RN14 Restrição violada ............. 7
-%     RN15 Interjornada .................. 5
-%     RN16 Intrajornada .................. 4
-%     RN17 Três turnos no dia ............ 4
-%     RN18 Carga diária excedida ......... 5
-%     Total .............................. 51
-% - Em uma frase: aceite e chave do conflito (RN19 a RN21) têm 3 e 8 casos;
-%   o gerador de rascunho, 16. Backend inteiro: 19 suítes, 119 testes.
-%   Reconferir com `npx jest` no backend antes da entrega.
-% - Argumento: os testes cobrem a camada de domínio isolada, sem banco e
-%   sem framework (RNF06).
-% - Playwright (e2e): 23 casos em 5 arquivos, conferidos em 13/11/2026
-%   (todos passando, contra a API e o banco locais):
-%     acesso.spec.ts (5) e login.spec.ts (4): RF01.
-%     consulta.spec.ts (2): troca da senha provisória (RF02) e papel
-%       Consulta sem acesso a cadastros e planejamento (RF01).
-%     cadastro.spec.ts (1): cadastrar, editar e remover sala (RF12).
-%     planejamento.spec.ts (11): alocar por arraste (RF18, RF19), conflito
-%       forte e trava da publicação (RF23), mover (RF20), recusa por
-%       alteração simultânea (RF20, RNF05), aceite com justificativa de
-%       conflito potencial (RF24; a restrição do professor é criada pela
-%       API, a tela de RF17 não é exercitada), sala da aula (RF21),
-%       publicação e republicação (RF27), consulta pública (RF28), PDF
-%       (RF29), limpar a grade e rascunho inicial (RF20, RF22).
-%   Sem teste de tela: RF03 a RF11 (só salas representa os cadastros),
-%     RF13 a RF16 (ofertas criadas pela API no teste), RF25 e RF26.
-%   O PDF só tem o download verificado, não o conteúdo.
-%   Playwright ainda não está citado em tecnologias.tex.
-% NÃO AFIRMAR: "o sistema foi testado" ou "os testes garantem o
-%   funcionamento"; eles verificam as regras isoladas, não as telas.
-% ---------------------------------------------------------------------
 
-% Fechamento: o quadro "objetivo x onde foi atendido" fica melhor na
-% Conclusão do que aqui.
+As regras de conflito foram verificadas por testes unitários escritos com Jest.
+Como as regras ficam na camada de domínio, cada teste monta em memória o estado da grade, submete-o à regra e confere os conflitos devolvidos e a sua severidade, sem banco de dados e sem \textit{framework} (RNF06).
+O Quadro~\ref{quadro_testes_regras} apresenta o número de casos de teste de cada regra.
+
+\begin{quadro}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Casos de teste das regras de conflito.}
+\label{quadro_testes_regras}
+\begin{tabularx}{\textwidth}{|I|X|>{\centering\arraybackslash}m{2.5cm}|}
+\hline
+\textbf{ID} & \textbf{Conflito} & \textbf{Casos de teste} \\ \hline
+RN11 & Professor em duas aulas & 9 \\ \hline
+RN12 & Turma em duas aulas & 7 \\ \hline
+RN13 & Sala ocupada & 10 \\ \hline
+RN14 & Restrição violada & 7 \\ \hline
+RN15 & Interjornada & 5 \\ \hline
+RN16 & Intrajornada & 4 \\ \hline
+RN17 & Três turnos no dia & 4 \\ \hline
+RN18 & Carga diária excedida & 5 \\ \hline
+\multicolumn{2}{|r|}{\textbf{Total}} & \textbf{51} \\ \hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Além das regras, o aceite de conflitos (RN19 e RN21) tem 3 casos de teste, a chave que identifica o conflito (RN20) tem 8, e o gerador de rascunho inicial tem 16.
+Ao todo, a \ac{api} conta com 119 casos de teste, distribuídos em 19 arquivos, e todos são aprovados.
+% Números conferidos em 14/11/2026 com `npx jest` no backend.
+
+Esses testes verificam as regras isoladamente, e não as telas.
+Para os principais percursos da interface, foram escritos 23 testes de ponta a ponta com a ferramenta Playwright, que conduz um navegador contra a interface, a \ac{api} e o banco de dados em execução.
+Eles cobrem a autenticação e o controle de acesso por papel (RF01), a troca da senha provisória (RF02), o cadastro de salas (RF12) e, na tela de montagem, a alocação por arraste (RF18 e RF19), a sinalização de conflito forte e a recusa da publicação (RF23, RN22), a movimentação de aulas e a recusa por alteração simultânea (RF20, RNF05), o aceite com justificativa (RF24), a definição da sala (RF21), a publicação e a sua atualização (RF27, RN23), a consulta pública (RF28), a exportação em \ac{pdf} (RF29) e a geração do rascunho inicial (RF22).
+% Playwright: 23 casos em 5 arquivos, conferidos em 13/11/2026; não foram
+% reexecutados em 14/11 (dependem da API e do banco do autor). Reconferir.
+
+A cobertura das telas é parcial.
+Entre os cadastros, apenas o de salas tem teste de ponta a ponta; os demais cadastros, as ofertas, as restrições e as consultas por professor e por sala (RF03 a RF11, RF13 a RF17, RF25 e RF26) não têm.
+Na exportação em \ac{pdf}, verifica-se apenas que o arquivo é baixado, e não o seu conteúdo.

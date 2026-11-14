@@ -1,7 +1,10 @@
 \section{Tecnologias}
 \label{sub_cap_tecnologias}
 
-O \ac{sighora} foi desenvolvido inteiramente em TypeScript \cite{typescript2026}, linguagem usada tanto na \ac{api} quanto na interface, o que permitiu manter uma só linguagem em todo o projeto. A escolha dessa linguagem e dos \textit{frameworks} NestJS e Angular deve-se à familiaridade do autor com essas ferramentas. Além disso, a injeção de dependências do NestJS facilita a organização em camadas descrita na Seção~\ref{sub_cap_arquitetura_api}. O Quadro~\ref{quadro_tecnologias} apresenta as principais tecnologias e a parte da arquitetura descrita na Seção~\ref{sub_cap_arquitetura} em que cada uma é usada.
+O \ac{sighora} foi desenvolvido inteiramente em TypeScript \cite{typescript2026}, linguagem usada tanto na \ac{api} quanto na interface, o que permitiu manter uma só linguagem em todo o projeto.
+A escolha dessa linguagem e dos \textit{frameworks} NestJS e Angular deve-se à familiaridade do autor com essas ferramentas. 
+Além disso, a injeção de dependências do NestJS facilita a organização em camadas descrita na Seção~\ref{sub_cap_arquitetura_api}. 
+O Quadro~\ref{quadro_tecnologias} apresenta as principais tecnologias e a parte da arquitetura descrita na Seção~\ref{sub_cap_arquitetura} em que cada uma é usada.
 
 \begin{quadro}[H]
 \centering
@@ -23,4 +26,4 @@ Docker & Empacotamento do banco, da \ac{api} e da interface em contêineres, orq
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
-Além dessas, foram usadas bibliotecas de apoio, que não são referenciadas por não definirem a arquitetura: Angular CDK, para arrastar as ofertas do catálogo para a grade (RF19); bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF08); jsPDF, para a exportação da grade em \ac{pdf} (RF29); e Jest e Vitest, para os testes automatizados da \ac{api} e da interface, respectivamente.
+Ademais, foram usadas bibliotecas de apoio, que não são referenciadas por não definirem a arquitetura: Angular CDK, para arrastar as ofertas do catálogo para a grade (RF19); bcrypt, para o \textit{hash} das senhas (RNF03); Tailwind CSS, para o estilo e a adaptação da interface a diferentes telas (RNF08); jsPDF, para a exportação da grade em \ac{pdf} (RF29); Jest e Vitest, para os testes automatizados da \ac{api} e da interface, respectivamente; e Playwright, para os testes de ponta a ponta, que conduzem um navegador contra o sistema em execução.
