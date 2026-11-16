@@ -1,0 +1,63 @@
+1. Título
+
+- Na tela: SIGHORA — Sistema de Gestão de Horários Acadêmicos, seu nome, o orientador (Prof. Me. Jonas da Conceição Nascimento Pontes), curso e data.
+
+2. Problema
+
+- Na tela: uma frase sobre a comissão de horários montar a grade manualmente, conferindo as restrições uma a uma.
+- Na fala: o IFAC não tem sistema institucional para isso, e a comissão é prevista na RAD.
+- Cuidado: o parágrafo sobre a planilha Copera ainda está em vermelho na introdução, com comentários do orientador. Não afirme mais do que você sabe sobre como ela é usada.
+
+3. Proposta
+
+- Na tela: o princípio da RN01: o sistema sinaliza os conflitos e a comissão decide. Abaixo, os dois níveis de severidade: forte (impede a publicação) e potencial (pode ser aceito com justificativa).
+- Na fala: a diferença para os geradores automáticos de horário, que é o ponto do seu referencial teórico.
+
+4. Requisitos e casos de uso
+
+- Na tela: os quatro atores em hierarquia (Visitante, Consulta, Comissão, Administrador) e os números: 29 RF, 9 RNF, 23 RN e 20 casos de uso.
+- Imagem: um diagrama só, o de planejamento (docs/tcc/diagramas/casos-uso-planejamento.pdf), que contém os UC14 a UC17.
+- Na fala: parte dos requisitos foi refinada durante o desenvolvimento.
+
+5. Regras de conflito
+
+- Na tela: o quadro das oito regras (RN11 a RN18) com nome, severidade e base normativa, como no Quadro de regras de conflitos.
+- Na fala: as regras de jornada vêm da RAD (Art. 5º e 8º) e da Lei nº 8.112/1990, Art. 19. A codocência rebaixa o conflito de forte para potencial, e você deve saber explicar por quê.
+
+Este é o slide de "domínio dos conceitos"; espere perguntas aqui.
+
+6. Arquitetura e tecnologias
+
+- Imagem: docs/tcc/diagramas/arquitetura.pdf.
+- Na tela: as três partes (interface Angular 22, API NestJS 11, PostgreSQL 17) em contêineres Docker, tudo em TypeScript.
+- Na fala: as quatro camadas da API e o domínio sem dependência de framework nem de banco, o que permite testar as regras em memória. Os conflitos não são gravados; são recalculados a cada alteração.
+
+Demo ao vivo
+
+Siga a ordem das figuras do capítulo de Resultados:
+
+1. Login como comissão e tela de montagem (curso, turma, catálogo, grade, painel).
+2. Arrastar uma oferta para a grade.
+3. Provocar um conflito forte e mostrar o painel.
+4. Tentar publicar e mostrar a recusa (RN22).
+5. Corrigir o conflito, aceitar um conflito potencial com justificativa.
+6. Gerar o rascunho inicial.
+7. Publicar, abrir a consulta pública sem login e exportar o PDF.
+
+7. Estado atual e próximos passos
+
+- Na tela: 119 casos de teste na API, sendo 51 das oito regras de conflito, e 23 testes de ponta a ponta com Playwright.
+- Limitações a declarar: o gerador de rascunho não verifica as regras de jornada (RN15 a RN18) e deixa as aulas sem sala. Aulas fora do turno não geram conflito. A cobertura de ponta a ponta das telas é parcial.
+- Próximos passos: validação com a comissão de horários, que ainda está pendente.
+
+O que não afirmar
+
+- Que o sistema "gera a grade" ou "otimiza". O gerador é guloso, dá um ponto de partida e não busca a melhor grade.
+- Que o rascunho sai sem conflitos.
+- Que o sistema impede alocações com conflito. Ele só bloqueia a publicação.
+
+Antes de apresentar
+
+- O seed mistura nomes reais e fictícios de professores, segundo uma anotação sua no capítulo de Resultados. Anonimize ou tenha autorização antes de projetar.
+- Os 23 testes Playwright foram conferidos em 13/11 e não reexecutados depois; rode de novo antes de citar o número.
+- docs/tcc/diagramas/casos-uso.md está desatualizado: não lista o UC04, que existe no capítulo e no diagrama de cadastros.
