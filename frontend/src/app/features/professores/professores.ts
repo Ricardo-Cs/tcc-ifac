@@ -31,6 +31,25 @@ const REGIMES = [
   { valor: 'G2_3', rotulo: 'G2.3' },
 ] as const;
 
+const COLUNAS_IMPORTACAO = [
+  {
+    coluna: 'identificador',
+    obrigatorio: 'Sim',
+    valores: 'Até 50 caracteres. Também aceito: siape, matricula',
+  },
+  { coluna: 'nome', obrigatorio: 'Ao criar', valores: 'Texto livre' },
+  { coluna: 'email', obrigatorio: 'Não', valores: 'Texto livre' },
+  { coluna: 'titulacao', obrigatorio: 'Não', valores: 'Texto livre' },
+  {
+    coluna: 'grupoRegime',
+    obrigatorio: 'Não',
+    valores: REGIMES.map((r) => r.valor).join(', '),
+  },
+  { coluna: 'ajusteCargaHoras', obrigatorio: 'Não', valores: 'Número inteiro' },
+  { coluna: 'ajusteCargaMotivo', obrigatorio: 'Não', valores: 'Texto livre' },
+  { coluna: 'ativo', obrigatorio: 'Não', valores: 'sim/não, true/false ou 1/0' },
+] as const;
+
 interface RascunhoProfessor {
   nome: string;
   identificador: string;
@@ -131,6 +150,7 @@ export class ProfessoresComponent {
     this.dialogAberto.set(true);
   }
 
+  readonly colunasImportacao = COLUNAS_IMPORTACAO;
   readonly importarAberto = signal(false);
   readonly importando = signal(false);
   readonly arquivoImportar = signal<File | null>(null);
@@ -154,6 +174,7 @@ export class ProfessoresComponent {
   selecionarArquivo(event: Event): void {
     const input = event.target as HTMLInputElement;
     const arquivo = input.files?.[0] ?? null;
+    input.value = '';
     this.arquivoImportar.set(arquivo);
     this.erroImportar.set(null);
     this.resultadoImportar.set(null);

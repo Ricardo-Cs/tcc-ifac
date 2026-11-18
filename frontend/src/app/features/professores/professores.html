@@ -159,7 +159,7 @@
   [aberto]="importarAberto()"
   titulo="Importar professores"
   descricao="Arquivo CSV ou XLSX. Identificador existente atualiza o cadastro; novo, cria."
-  larguraClasse="sm:max-w-lg"
+  larguraClasse="sm:max-w-2xl"
   [salvando]="importando()"
   rotuloSalvar="Importar"
   [erro]="erroImportar()"
@@ -168,12 +168,49 @@
 >
   <div class="grid gap-4">
     <div class="grid gap-1.5">
-      <label class="text-sm font-medium" for="prof-importar-arquivo">Arquivo</label>
+      <span class="text-sm font-medium">Colunas do arquivo</span>
+      <p class="text-xs text-muted-foreground">
+        A primeira linha deve conter os cabeçalhos. Maiúsculas, acentos e espaços são ignorados;
+        colunas não listadas são descartadas.
+      </p>
+      <div class="overflow-x-auto rounded-md border border-border">
+        <table class="w-full text-xs">
+          <thead class="bg-muted/60 text-muted-foreground">
+            <tr>
+              <th class="px-2 py-1 text-left font-medium">Coluna</th>
+              <th class="px-2 py-1 text-left font-medium">Obrigatória</th>
+              <th class="px-2 py-1 text-left font-medium">Valores aceitos</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of colunasImportacao; track c.coluna) {
+              <tr class="border-t border-border">
+                <td class="px-2 py-1 font-mono">{{ c.coluna }}</td>
+                <td class="px-2 py-1">{{ c.obrigatorio }}</td>
+                <td class="px-2 py-1 text-muted-foreground">{{ c.valores }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid gap-1.5">
+      <span class="text-sm font-medium">Arquivo</span>
+      <div class="flex items-center gap-3">
+        <button hlmBtn variant="outline" size="sm" type="button" (click)="seletorArquivo.click()">
+          <ng-icon name="lucideUpload" size="0.9rem" />
+          Selecionar arquivo
+        </button>
+        <span class="truncate text-sm text-muted-foreground">
+          {{ arquivoImportar()?.name ?? 'Nenhum arquivo selecionado' }}
+        </span>
+      </div>
       <input
-        id="prof-importar-arquivo"
+        #seletorArquivo
         type="file"
         accept=".csv,.xlsx"
-        class="text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary/10 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-primary"
+        class="hidden"
         (change)="selecionarArquivo($event)"
       />
     </div>
