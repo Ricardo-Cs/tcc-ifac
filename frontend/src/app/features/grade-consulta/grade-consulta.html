@@ -55,7 +55,7 @@
       Nenhum {{ rotuloDimensao.toLowerCase() }} com aula neste período.
     </div>
   } @else if (grade()) {
-    <div class="grid items-start gap-5 p-6 lg:grid-cols-[1fr_320px]">
+    <div class="grid items-start gap-5 p-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <app-grade-tabela
         [linhas]="linhas()"
         [editavel]="false"
