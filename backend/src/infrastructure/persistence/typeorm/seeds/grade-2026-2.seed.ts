@@ -81,117 +81,117 @@ interface ProfessorSeed {
 const PROFESSORES: ProfessorSeed[] = [
   {
     identificador: '10000001',
-    nome: 'Jonas Pontes',
+    nome: 'Otávio Brandão',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000002',
-    nome: 'Darueck Campos',
+    nome: 'Lívia Sarmento',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000003',
-    nome: 'Alvaro Rios',
+    nome: 'Caio Vasconcelos',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000004',
-    nome: 'Mauricio Cunha',
+    nome: 'Helena Quintela',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000005',
-    nome: 'Flavio Farias',
+    nome: 'Túlio Arantes',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000006',
-    nome: 'Ana Beatriz Lima',
+    nome: 'Bianca Figueira',
     grupoRegime: GrupoRegime.G3_40H,
   },
   {
     identificador: '10000007',
-    nome: 'Carlos Nogueira',
+    nome: 'Rogério Paixão',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000008',
-    nome: 'Marina Lopes',
+    nome: 'Jéssica Amaral',
     grupoRegime: GrupoRegime.G2,
   },
   {
     identificador: '10000009',
-    nome: 'Rafael Souza',
+    nome: 'Samuel Portela',
     grupoRegime: GrupoRegime.G3_40H,
   },
   {
     identificador: '10000010',
-    nome: 'Patrícia Gomes',
+    nome: 'Lorena Sodré',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000011',
-    nome: 'Diego Alves',
+    nome: 'Vinícius Taveira',
     grupoRegime: GrupoRegime.G2,
   },
   {
     identificador: '10000012',
-    nome: 'Marlon Teixeira',
+    nome: 'Érico Lacerda',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000013',
-    nome: 'Diego Canizio',
+    nome: 'Daniela Mourão',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000014',
-    nome: 'Henrique Canizo',
+    nome: 'Fábio Queiroga',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000015',
-    nome: 'Gustavo Cardial',
+    nome: 'Noêmia Valadares',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000016',
-    nome: 'Tania Facanha',
+    nome: 'Tereza Albernaz',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000017',
-    nome: 'Valdenir Cardoso',
+    nome: 'Hugo Seixas',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000018',
-    nome: 'Breno Silveira',
+    nome: 'Murilo Cavalcante',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000019',
-    nome: 'Cristiane Nogueira',
+    nome: 'Clarice Monteiro',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000020',
-    nome: 'Sônia Duarte',
+    nome: 'Ivone Paranhos',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000021',
-    nome: 'Paulo Menezes',
+    nome: 'Renan Coutinho',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000022',
-    nome: 'Lucas Farias',
+    nome: 'Davi Salgado',
     grupoRegime: GrupoRegime.G1,
   },
   {
     identificador: '10000023',
-    nome: 'Renata Bastos',
+    nome: 'Mirela Fontes',
     grupoRegime: GrupoRegime.G1,
   },
 ];
@@ -722,6 +722,10 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
           ativo: true,
         },
       );
+      if (prof.nome !== p.nome) {
+        prof.nome = p.nome;
+        await manager.getRepository(ProfessorEntity).save(prof);
+      }
       professoresPorIdentificador.set(p.identificador, prof);
     }
 

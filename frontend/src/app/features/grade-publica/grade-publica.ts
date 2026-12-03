@@ -10,12 +10,7 @@ import { GradeApi } from '../../core/api/grade-api';
 import { formatarHoras } from '../../core/format/horas';
 import { Aula, Grade, PeriodoPublicado } from '../../core/models/grade.models';
 import { GradeTabelaComponent } from '../grade/components/grade-tabela/grade-tabela';
-import {
-  LinhaVm,
-  mapaConflitosPorAula,
-  mapaSeveridadePorAula,
-  montarLinhas,
-} from '../grade/grade.view';
+import { LinhaVm, montarLinhas } from '../grade/grade.view';
 import { DocumentoPdf, SecaoPdf, gerarGradePdf, sanitizarNomeArquivo } from './grade-pdf';
 
 type Dimensao = 'turma' | 'professor';
@@ -198,14 +193,6 @@ export class GradePublicaComponent {
     );
   });
 
-  private readonly severidadePorAula = computed(() =>
-    mapaSeveridadePorAula(this.grade()?.conflitos ?? []),
-  );
-
-  private readonly conflitosPorAula = computed(() =>
-    mapaConflitosPorAula(this.grade()?.conflitos ?? []),
-  );
-
   private readonly siglaPorCurso = computed(
     () => new Map((this.grade()?.cursos ?? []).map((c) => [c.id, c.sigla])),
   );
@@ -222,10 +209,10 @@ export class GradePublicaComponent {
     montarLinhas(
       this.aulasDaSelecao(),
       this.grade()?.slots ?? [],
-      this.severidadePorAula(),
+      new Map(),
       this.siglaPorCurso(),
       this.turnos(),
-      this.conflitosPorAula(),
+      new Map(),
     ),
   );
 

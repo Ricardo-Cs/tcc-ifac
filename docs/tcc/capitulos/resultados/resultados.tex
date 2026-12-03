@@ -11,10 +11,11 @@ Os demais são tratados aqui: a montagem assistida da grade, a publicação e a 
 \label{sub_cap_resultados_ambiente}
 
 As telas deste capítulo foram obtidas com o sistema implantado em contêineres Docker (RNF09), um para o banco de dados, um para a \ac{api} e um para a interface.
-O banco foi preenchido com um conjunto de dados de demonstração do período letivo 2026.2, composto pela matriz de horários dos três turnos, por cursos, turmas, disciplinas, professores, salas comuns e laboratórios e pelas ofertas do período.
-% DECIDIR e dizer em uma frase: dados fictícios ou baseados em grade real.
-% O seed mistura nomes reais e fictícios de professores: anonimizar antes
-% das capturas ou pedir autorização.
+O banco foi preenchido com um conjunto de dados de demonstração do período letivo 2026.2, com cursos das três modalidades: um técnico integrado, um técnico subsequente e um superior.
+O conjunto reúne 3 cursos, 5 turmas, 23 professores, 32 disciplinas, 11 salas e 32 ofertas, que somam 109 aulas semanais a alocar em uma matriz de 15 aulas diárias, de segunda a sábado.
+Dessas aulas, 100 já vêm alocadas e 9 ficam pendentes no catálogo.
+A grade do curso superior de Sistemas para Internet foi montada a partir de uma grade real do curso; os dados dos dois cursos técnicos foram criados para a demonstração.
+Em todos os casos, os nomes dos professores são fictícios.
 
 % ---------------------------------------------------------------------
 \section{Montagem assistida da grade}
@@ -34,6 +35,8 @@ Cada operação é gravada no momento em que é feita, de modo que não há uma 
 \end{figure}
 
 A cada alteração, o sistema reavalia os conflitos de todo o período letivo e atualiza o painel (RF23).
+Com os dados da demonstração, a consulta da grade, que carrega o estado do período e executa essa reavaliação, respondeu em 5,5~ms, em média, em 200 requisições consecutivas, com a \ac{api} e o banco de dados na mesma máquina.
+Nesse volume, calcular os conflitos a cada avaliação, em vez de gravá-los (RNF04), não trouxe espera perceptível.
 A Figura~\ref{fig_res_conflito} mostra o resultado de uma alocação conflitante: a aula é gravada, pois nenhuma alocação é impedida por conflito (RN01), e o conflito passa a ser exibido com tipo, severidade, descrição e aulas envolvidas.
 Como a avaliação abrange o período inteiro, o painel indica também quando uma das aulas envolvidas pertence a outra turma.
 
@@ -84,9 +87,9 @@ Os conflitos potenciais, aceitos ou não, não impedem a publicação.
 
 \begin{figure}[H]
 \centering
-\caption{Publicação recusada pela existência de conflito forte.}
+\caption{Painel de conflitos e aviso de publicação recusada.}
 \label{fig_res_publicacao_recusada}
-\includegraphics[width=0.65\textwidth]{Figuras/resultados/publicacao-recusada.png}
+\includegraphics[width=0.45\textwidth]{Figuras/resultados/publicacao-recusada.png}
 \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
@@ -111,7 +114,7 @@ As telas de cadastros, ofertas e restrições (UC04 a UC13) seguem um mesmo padr
 
 As regras de conflito foram verificadas por testes unitários escritos com Jest.
 Como as regras ficam na camada de domínio, cada teste monta em memória o estado da grade, submete-o à regra e confere os conflitos devolvidos e a sua severidade, sem banco de dados e sem \textit{framework} (RNF06).
-O Quadro~\ref{quadro_testes_regras} apresenta o número de casos de teste de cada regra.
+O Quadro~\ref{quadro_testes_regras} apresenta, para cada regra, o número de casos de teste e os cenários verificados.
 
 \begin{quadro}[H]
 \centering
@@ -119,18 +122,18 @@ O Quadro~\ref{quadro_testes_regras} apresenta o número de casos de teste de cad
 \renewcommand{\arraystretch}{1.25}
 \caption{Casos de teste das regras de conflito.}
 \label{quadro_testes_regras}
-\begin{tabularx}{\textwidth}{|I|X|>{\centering\arraybackslash}m{2.5cm}|}
+\begin{tabularx}{\textwidth}{|I|>{\raggedright\arraybackslash}m{2.6cm}|>{\centering\arraybackslash}m{1.1cm}|X|}
 \hline
-\textbf{ID} & \textbf{Conflito} & \textbf{Casos de teste} \\ \hline
-RN11 & Professor em duas aulas & 9 \\ \hline
-RN12 & Turma em duas aulas & 7 \\ \hline
-RN13 & Sala ocupada & 10 \\ \hline
-RN14 & Restrição violada & 7 \\ \hline
-RN15 & Interjornada & 5 \\ \hline
-RN16 & Intrajornada & 4 \\ \hline
-RN17 & Três turnos no dia & 4 \\ \hline
-RN18 & Carga diária excedida & 5 \\ \hline
-\multicolumn{2}{|r|}{\textbf{Total}} & \textbf{51} \\ \hline
+\textbf{ID} & \textbf{Conflito} & \textbf{Casos} & \textbf{Cenários verificados} \\ \hline
+RN11 & Professor em duas aulas & 9 & Forte com 100\% da carga; potencial com codocência; um conflito por professor envolvido; professores diferentes no mesmo horário e a mesma oferta repetida no horário não geram conflito. \\ \hline
+RN12 & Turma em duas aulas & 7 & Forte; três aulas no mesmo horário geram um único conflito; turmas diferentes no mesmo horário e a mesma oferta repetida no horário não geram conflito. \\ \hline
+RN13 & Sala ocupada & 10 & Forte; três ofertas na mesma sala geram um único conflito; aulas sem sala, salas diferentes e a mesma oferta repetida não geram conflito; a sala faz parte da chave do conflito. \\ \hline
+RN14 & Restrição violada & 7 & Forte com amparo legal; potencial sem amparo legal; em codocência, basta um professor com restrição; aula em horário sem restrição não gera conflito. \\ \hline
+RN15 & Interjornada & 5 & Forte com intervalo abaixo de 11 horas; potencial com codocência; intervalo acima de 11 horas e dias não consecutivos não geram conflito. \\ \hline
+RN16 & Intrajornada & 4 & Forte com intervalo abaixo de 1 hora entre turnos; potencial com codocência; intervalo acima de 1 hora e o intervalo dentro do mesmo turno não geram conflito. \\ \hline
+RN17 & Três turnos no dia & 4 & Forte com aulas nos três turnos; potencial com codocência; dois turnos no dia e turnos em dias diferentes não geram conflito. \\ \hline
+RN18 & Carga diária excedida & 5 & Forte acima de 8 horas; potencial com codocência; carga abaixo de 8 horas não gera conflito; a carga segue a duração das aulas na matriz (RN07); um horário com duas ofertas é contado uma vez. \\ \hline
+\multicolumn{2}{|r|}{\textbf{Total}} & \textbf{51} & \\ \hline
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
@@ -139,7 +142,11 @@ Além das regras, o aceite de conflitos (RN19 e RN21) tem 3 casos de teste, a ch
 Ao todo, a \ac{api} conta com 119 casos de teste, distribuídos em 19 arquivos, e todos são aprovados.
 % Números conferidos em 14/11/2026 com `npx jest` no backend.
 
-Esses testes verificam as regras isoladamente, e não as telas.
+Na interface, 67 casos de teste escritos com Vitest verificam funções e serviços de apoio, como o controle de sessão e de acesso às rotas, a montagem das linhas da grade e a sugestão de aulas semanais (RN08), e todos são aprovados.
+% Vitest: 67 casos em 10 arquivos, conferidos em 14/11/2026 com
+% `npx ng test --watch=false`. No Node 26 é preciso NODE_OPTIONS=--no-webstorage.
+
+Os testes unitários verificam as regras e as funções isoladamente, e não as telas.
 Para os principais percursos da interface, foram escritos 23 testes de ponta a ponta com a ferramenta Playwright, que conduz um navegador contra a interface, a \ac{api} e o banco de dados em execução.
 Eles cobrem a autenticação e o controle de acesso por papel (RF01), a troca da senha provisória (RF02), o cadastro de salas (RF12) e, na tela de montagem, a alocação por arraste (RF18 e RF19), a sinalização de conflito forte e a recusa da publicação (RF23, RN22), a movimentação de aulas e a recusa por alteração simultânea (RF20, RNF05), o aceite com justificativa (RF24), a definição da sala (RF21), a publicação e a sua atualização (RF27, RN23), a consulta pública (RF28), a exportação em \ac{pdf} (RF29) e a geração do rascunho inicial (RF22).
 % Playwright: 23 casos em 5 arquivos, conferidos em 13/11/2026; não foram

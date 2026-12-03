@@ -94,7 +94,7 @@ export class GradeController {
     if (!snapshot) {
       throw new NotFoundException(`Nenhuma grade publicada para ${codigo}.`);
     }
-    return snapshot as unknown as GradeView;
+    return { ...(snapshot as unknown as GradeView), conflitos: [] };
   }
 
   @Get('grade/atual/ofertas-alocaveis')

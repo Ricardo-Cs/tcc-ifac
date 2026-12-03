@@ -123,13 +123,12 @@ async function telaInteira(): Promise<Recorte> {
   return { x: main.x, y: main.y, width: LARGURA - main.x, height: Math.min(fim, ALTURA) - main.y };
 }
 
-async function ladoDosConflitos(ateOFim = false): Promise<Recorte> {
+async function ladoDosConflitos(): Promise<Recorte> {
   const inteira = await telaInteira();
   const quinta = await caixa(tabela.locator('thead th', { hasText: 'Quinta' }));
   const x = quinta.x - 12;
   const y = quinta.y - 12;
-  const fim = ateOFim ? ALTURA : inteira.y + inteira.height;
-  return { x, y, width: LARGURA - x, height: fim - y };
+  return { x, y, width: LARGURA - x, height: inteira.y + inteira.height - y };
 }
 
 async function capturar(nome: string, clip: Recorte): Promise<void> {
@@ -204,10 +203,21 @@ try {
   await expect(painel.getByText('Forte', { exact: true }).first()).toBeVisible();
   await capturar('conflito-forte', await ladoDosConflitos());
 
+  const lateral = await caixa(painel);
+  const alturaDoAviso = Math.ceil(lateral.y + lateral.height + 150);
+  await page.setViewportSize({ width: LARGURA, height: alturaDoAviso });
   await page.getByRole('button', { name: 'Publicar' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Publicar' }).click();
   await expect(page.getByText('Não foi possível publicar')).toBeVisible();
-  await capturar('publicacao-recusada', await ladoDosConflitos(true));
+  const aviso = await caixa(page.locator('[data-sonner-toast]').first());
+  const esquerda = Math.min(lateral.x, aviso.x) - 12;
+  await capturar('publicacao-recusada', {
+    x: esquerda,
+    y: lateral.y - 12,
+    width: LARGURA - esquerda,
+    height: alturaDoAviso - lateral.y + 12,
+  });
+  await page.setViewportSize({ width: LARGURA, height: ALTURA });
   await sumirAvisos();
 
   await celula(SEXTA)
