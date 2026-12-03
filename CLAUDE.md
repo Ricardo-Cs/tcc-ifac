@@ -19,7 +19,7 @@ SIGHORA — TCC do IFAC. O código está em `backend/` e `frontend/` (cada um co
 - Nenhuma afirmação além do que o código faz (ex.: o gerador de rascunho não "respeita os conflitos" nem "otimiza").
 - Ortografia, acentuação e vírgula entre orações independentes.
 
-**Escopo atual:** a entrega é só o capítulo 3 (Proposta). O Referencial Teórico fica para depois; até lá, conceitos que precisem de fonte são citados direto no capítulo 3.
+**Estado atual:** o TCC está finalizado (Introdução, Referencial Teórico, Proposta, Resultados e Conclusão). `docs/tcc/` guarda só parte dele: a Conclusão e a versão final ficam no projeto LaTeX do autor, então o que está no repositório pode estar atrás do PDF entregue. Ajustes no texto seguem as regras acima.
 
 **Honestidade sobre o processo:** parte dos requisitos surgiu durante o desenvolvimento; tratar como refinamento, sem inventar fases formais que não houve.
 
