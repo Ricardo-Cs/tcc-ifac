@@ -1,0 +1,42 @@
+<div class="grid items-start gap-6 p-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+  <aside class="rounded-xl border border-border bg-card p-4 lg:sticky lg:top-20">
+    <a
+      hlmBtn
+      variant="outline"
+      class="mb-4 w-full gap-1.5"
+      [href]="arquivoPdf"
+      download="manual-do-usuario.pdf"
+    >
+      <ng-icon name="lucideFileDown" size="1rem" />
+      Baixar PDF
+    </a>
+
+    <nav aria-label="Capítulos do manual" class="grid gap-0.5 text-sm">
+      <a
+        class="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        [routerLink]="rotaManual"
+        routerLinkActive="bg-muted font-semibold text-foreground"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Início</a
+      >
+      @for (c of capitulos(); track c.slug; let i = $index) {
+        <a
+          class="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          [routerLink]="[rotaManual, c.slug]"
+          routerLinkActive="bg-muted font-semibold text-foreground"
+          >{{ i + 1 }}. {{ c.titulo }}</a
+        >
+      }
+    </nav>
+  </aside>
+
+  <article class="min-w-0 rounded-xl border border-border bg-card p-6 sm:p-10">
+    @if (erro()) {
+      <p class="text-sm text-destructive">{{ erro() }}</p>
+    } @else if (conteudo()) {
+      <div #corpo class="manual-conteudo" [innerHTML]="conteudo()" (click)="aoClicar($event)"></div>
+    } @else {
+      <p class="text-sm text-muted-foreground">Carregando…</p>
+    }
+  </article>
+</div>

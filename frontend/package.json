@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "e2e": "playwright test",
-    "e2e:ui": "playwright test --ui"
+    "e2e:ui": "playwright test --ui",
+    "manual:pdf": "node --no-warnings scripts/manual-pdf.ts"
   },
   "private": true,
   "engines": {
@@ -30,6 +31,7 @@
     "clsx": "^2.1.1",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
+    "marked": "^18.4.0",
     "ngx-sonner": "^3.1.0",
     "rxjs": "~7.8.0",
     "tailwind-merge": "^3.5.0",

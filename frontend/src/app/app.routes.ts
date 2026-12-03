@@ -15,6 +15,7 @@ import { TrocarSenhaComponent } from './features/trocar-senha/trocar-senha';
 import { UsuariosComponent } from './features/usuarios/usuarios';
 import { ConfiguracoesComponent } from './features/configuracoes/configuracoes';
 import { GradePublicaComponent } from './features/grade-publica/grade-publica';
+import { ManualComponent } from './features/manual/manual';
 import { ShellComponent } from './layout/shell/shell';
 import { authGuard } from './core/auth/auth-guard';
 import { papeisGuard } from './core/auth/papeis-guard';
@@ -114,6 +115,16 @@ export const routes: Routes = [
         path: 'configuracoes',
         component: ConfiguracoesComponent,
         data: { titulo: 'Configurações' },
+      },
+      {
+        path: 'ajuda',
+        component: ManualComponent,
+        data: { titulo: 'Manual do usuário' },
+      },
+      {
+        path: 'ajuda/:capitulo',
+        component: ManualComponent,
+        data: { titulo: 'Manual do usuário' },
       },
       { path: '**', redirectTo: 'planejamento' },
     ],

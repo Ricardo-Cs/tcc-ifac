@@ -1,0 +1,135 @@
+.manual-conteudo {
+  max-width: 52rem;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.manual-conteudo > :first-child {
+  margin-top: 0;
+}
+
+.manual-conteudo :is(h1, h2, h3, h4) {
+  scroll-margin-top: 5.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.manual-conteudo h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+}
+
+.manual-conteudo h2 {
+  margin: 2.25rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.25rem;
+}
+
+.manual-conteudo h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.manual-conteudo p,
+.manual-conteudo ul,
+.manual-conteudo ol,
+.manual-conteudo table,
+.manual-conteudo pre,
+.manual-conteudo blockquote {
+  margin: 0 0 1rem;
+}
+
+.manual-conteudo ul {
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+
+.manual-conteudo ol {
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+
+.manual-conteudo li + li {
+  margin-top: 0.3rem;
+}
+
+.manual-conteudo li > :is(ul, ol) {
+  margin: 0.3rem 0 0;
+}
+
+.manual-conteudo a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.manual-conteudo strong {
+  font-weight: 600;
+}
+
+.manual-conteudo code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--muted);
+  font-size: 0.85em;
+}
+
+.manual-conteudo pre {
+  overflow-x: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--muted);
+}
+
+.manual-conteudo pre code {
+  padding: 0;
+  background: none;
+}
+
+.manual-conteudo blockquote {
+  padding: 0.6rem 1rem;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--muted);
+}
+
+.manual-conteudo blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.manual-conteudo table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.manual-conteudo :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.manual-conteudo th {
+  background: var(--muted);
+  font-weight: 600;
+}
+
+.manual-conteudo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.manual-conteudo hr {
+  margin: 2rem 0 1rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+}

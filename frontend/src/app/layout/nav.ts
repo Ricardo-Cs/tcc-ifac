@@ -74,4 +74,8 @@ export const NAV: readonly GrupoNav[] = [
       { rota: '/configuracoes', rotulo: 'Configurações', icone: 'lucideSettings' },
     ],
   },
+  {
+    titulo: 'Ajuda',
+    itens: [{ rota: '/ajuda', rotulo: 'Manual do usuário', icone: 'lucideCircleHelp' }],
+  },
 ];
