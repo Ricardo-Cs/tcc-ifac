@@ -19,6 +19,7 @@ import { TurmaEntity } from '../entities/academico/turma.entity';
 import { OfertaDisciplinaEntity } from '../entities/academico/oferta-disciplina.entity';
 import { OfertaSalaEntity } from '../entities/academico/oferta-sala.entity';
 import { ProfessorOfertaEntity } from '../entities/academico/professor-oferta.entity';
+import { RestricaoProfessorEntity } from '../entities/academico/restricao-professor.entity';
 import { AlocacaoAulaEntity } from '../entities/grade-horaria/alocacao-aula.entity';
 import {
   GrupoRegime,
@@ -667,6 +668,35 @@ const CURSOS: CursoSeed[] = [
   },
 ];
 
+interface RestricaoSeed {
+  professor: string;
+  dia: number;
+  turno: Turno;
+  ordens: number[];
+  motivo: string;
+  amparoLegal: boolean;
+}
+
+const RESTRICOES: RestricaoSeed[] = [
+  {
+    professor: '10000022',
+    dia: 5,
+    turno: Turno.NOITE,
+    ordens: [1, 2, 3, 4],
+    motivo:
+      'Horário especial de servidor estudante (Lei nº 8.112/1990, art. 98)',
+    amparoLegal: true,
+  },
+  {
+    professor: '10000022',
+    dia: 3,
+    turno: Turno.NOITE,
+    ordens: [3, 4],
+    motivo: 'Reunião do grupo de pesquisa',
+    amparoLegal: false,
+  },
+];
+
 async function getOrCreate<T extends ObjectLiteral>(
   manager: EntityManager,
   target: ObjectType<T>,
@@ -765,6 +795,26 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
 
     const alocacaoRepo = manager.getRepository(AlocacaoAulaEntity);
     await alocacaoRepo.delete({ periodoLetivo: { id: periodo.id } });
+
+    const restricaoRepo = manager.getRepository(RestricaoProfessorEntity);
+    await restricaoRepo.delete({ periodoLetivo: { id: periodo.id } });
+    let totalRestricoes = 0;
+    for (const r of RESTRICOES) {
+      const professor = professoresPorIdentificador.get(r.professor)!;
+      for (const ordem of r.ordens) {
+        const slot = slotsPorChave.get(`${r.dia}-${r.turno}-${ordem}`)!;
+        await restricaoRepo.save(
+          restricaoRepo.create({
+            professor,
+            slotHorario: slot,
+            periodoLetivo: periodo,
+            motivo: r.motivo,
+            amparoLegal: r.amparoLegal,
+          }),
+        );
+        totalRestricoes++;
+      }
+    }
 
     let totalAlocacoes = 0;
     let totalDisciplinas = 0;
@@ -910,8 +960,8 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
     console.log(
       `Seed concluída: ${CURSOS.length} cursos, ${totalTurmas} turmas, ` +
         `${totalDisciplinas} disciplinas, ${PROFESSORES.length} professores, ` +
-        `${SALAS.length} salas, ${slotsPorChave.size} slots e ${totalAlocacoes} ` +
-        `alocações no período ${periodo.codigo}.`,
+        `${SALAS.length} salas, ${slotsPorChave.size} slots, ${totalAlocacoes} ` +
+        `alocações e ${totalRestricoes} restrições no período ${periodo.codigo}.`,
     );
   });
 }
