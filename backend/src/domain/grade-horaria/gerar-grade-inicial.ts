@@ -1,38 +1,8 @@
-/**
- * Gerador de RASCUNHO INICIAL da grade — NÃO é um solver de otimização. É um
- * guloso com duas heurísticas simples, só para o rascunho sair num formato
- * razoável de primeira vista:
- *
- *  1. OFERTAS MAIS RESTRITAS PRIMEIRO — antes de alocar, conta quantos slots do
- *     turno do curso cada oferta ainda pode ocupar e começa pela que tem menos
- *     folga (slots livres − aulas restantes). Quem tem professor cheio de
- *     restrições ou codocência não fica para o fim, quando já não sobra
- *     horário. Empate: mais aulas restantes primeiro, depois o id da oferta —
- *     o desempate fixo torna o resultado reproduzível.
- *  2. AULAS ESPALHADAS PELA SEMANA — cada oferta recebe blocos de até 2 aulas
- *     seguidas (geminadas), cada bloco num dia em que ela ainda não tem aula.
- *     Se não houver bloco possível num dia novo, cai no primeiro slot livre
- *     (o comportamento original), para nunca deixar de alocar o que caberia.
- *
- * Não minimiza buracos, não respeita blocagem de aulas teóricas (ODP) e não
- * checa as regras de jornada (interjornada/intrajornada/três turnos/carga
- * diária). O resultado é só um PONTO DE PARTIDA: alocações comuns, criadas uma
- * a uma exatamente como o arrasto manual do catálogo faria — a comissão
- * continua livre para mover, remover ou aceitar qualquer conflito que o motor
- * acender depois. SIGHORA não gera a grade de forma autoritativa; isto só
- * poupa o trabalho braçal de arrastar as ofertas óbvias uma por uma.
- *
- * Evita ativamente (não cria mesmo sem checagem de conflito depois):
- *  - professor da oferta já ocupado no slot (em qualquer proporção de carga);
- *  - turma da oferta já ocupada no slot;
- *  - professor com restrição de horário naquele slot (legal OU pessoal — o
- *    gerador é conservador por padrão; a comissão decide caso a caso se quer
- *    sobrepor uma restrição pessoal manualmente).
- * Sala fica sempre NULA, ao contrário do arrasto do catálogo, que usa a sala
- * prevista da oferta: o gerador não checa sala, e usar a prevista poderia
- * acender SALA_OCUPADA; a comissão atribui sala depois.
- */
 import { Modalidade, Turno } from '../academico/enums';
+import {
+  abertoParaTodosOsCursos,
+  turnoFechadoNoDia,
+} from '../academico/horario';
 import { ofertasAlocaveis } from './ofertas-alocaveis';
 import { GeradorGradeInicial, PropostaAlocacao } from './ports';
 import {
@@ -50,17 +20,14 @@ const TURNO_RANK: Record<Turno, number> = {
   [Turno.NOITE]: 2,
 };
 
-/** Tamanho máximo de um bloco de aulas seguidas da mesma oferta no mesmo dia. */
 const AULAS_POR_BLOCO = 2;
 
-/** Implementação de `GeradorGradeInicial` (ver `ports.ts`) sobre `gerarGradeInicial`. */
 export class GeradorGradeInicialGuloso implements GeradorGradeInicial {
   gerar(snapshot: GradeSnapshot): PropostaAlocacao[] {
     return gerarGradeInicial(snapshot);
   }
 }
 
-/** Ocupação acumulada durante a geração (a grade atual + o que já foi proposto). */
 interface Ocupacao {
   professorSlot: Set<string>;
   turmaSlot: Set<string>;
@@ -69,7 +36,6 @@ interface Ocupacao {
 interface Pendente {
   oferta: OfertaSnapshot;
   restantes: number;
-  /** Todos os slots, os do turno do curso primeiro (ver `ordenarSlotsParaOferta`). */
   slotsOrdenados: SlotSnapshot[];
   preferidos: Set<Turno>;
 }
@@ -79,7 +45,9 @@ export function gerarGradeInicial(snapshot: GradeSnapshot): PropostaAlocacao[] {
     professorSlot: new Set(snapshot.porProfessorSlot.keys()),
     turmaSlot: new Set(snapshot.porTurmaSlot.keys()),
   };
-  const todosOsSlots = [...snapshot.slots.values()];
+  const todosOsSlots = [...snapshot.slots.values()].filter(
+    (s) => !turnoFechadoNoDia(s.diaSemana, s.turno),
+  );
   const slotPorPosicao = new Map(
     todosOsSlots.map((s) => [chavePosicao(s.diaSemana, s.turno, s.ordem), s]),
   );
@@ -132,11 +100,6 @@ export function gerarGradeInicial(snapshot: GradeSnapshot): PropostaAlocacao[] {
   return propostas;
 }
 
-/**
- * Ofertas alocáveis da mais restrita para a menos. Folga = slots do turno do
- * curso em que a oferta cabe hoje − aulas que ainda faltam; ordenação estática,
- * calculada uma vez sobre a grade atual.
- */
 function ordenarPorRestricao(
   snapshot: GradeSnapshot,
   ocupacao: Ocupacao,
@@ -167,10 +130,6 @@ function ordenarPorRestricao(
   );
 }
 
-/**
- * Primeiro bloco de `tamanho` slots seguidos (mesmo dia e turno, ordens
- * consecutivas), no turno do curso, num dia em que a oferta ainda não tem aula.
- */
 function procurarBlocoEmDiaNovo(
   pendente: Pendente,
   tamanho: number,
@@ -197,7 +156,6 @@ function procurarBlocoEmDiaNovo(
   return null;
 }
 
-/** Fallback: o primeiro slot livre na ordem da oferta, sem espalhar por dia. */
 function primeiroSlotLivre(
   pendente: Pendente,
   snapshot: GradeSnapshot,
@@ -234,7 +192,6 @@ function ocupar(oferta: OfertaSnapshot, slotId: Id, ocupacao: Ocupacao): void {
   }
 }
 
-/** Dias em que cada oferta já tem aula na grade atual (para não repetir o dia). */
 function diasJaOcupados(snapshot: GradeSnapshot): Map<Id, Set<number>> {
   const dias = new Map<Id, Set<number>>();
   for (const alocacao of snapshot.alocacoes) {
@@ -251,24 +208,24 @@ function chavePosicao(diaSemana: number, turno: Turno, ordem: number): string {
   return `${diaSemana}:${turno}:${ordem}`;
 }
 
-/**
- * Slots do turno da modalidade primeiro (INTEGRADO prefere manhã E tarde,
- * espelhando a mesma exceção hardcoded do front — ver `grade.ts`), depois dia,
- * turno e ordem — só para o rascunho sair num formato razoável de primeira
- * vista; não é uma regra de negócio que o motor de conflitos fiscalize.
- */
 function ordenarSlotsParaOferta(
   slots: SlotSnapshot[],
   preferidos: Set<Turno>,
 ): SlotSnapshot[] {
   return [...slots].sort((a, b) => {
-    const prefA = preferidos.has(a.turno) ? 0 : 1;
-    const prefB = preferidos.has(b.turno) ? 0 : 1;
+    const prefA = prioridadeDoSlot(a, preferidos);
+    const prefB = prioridadeDoSlot(b, preferidos);
     if (prefA !== prefB) return prefA - prefB;
     if (a.diaSemana !== b.diaSemana) return a.diaSemana - b.diaSemana;
     if (a.turno !== b.turno) return TURNO_RANK[a.turno] - TURNO_RANK[b.turno];
     return a.ordem - b.ordem;
   });
+}
+
+function prioridadeDoSlot(slot: SlotSnapshot, preferidos: Set<Turno>): number {
+  if (preferidos.has(slot.turno)) return 0;
+  if (!abertoParaTodosOsCursos(slot.diaSemana, slot.turno)) return 3;
+  return slot.turno === Turno.TARDE ? 1 : 2;
 }
 
 function turnosPreferidos(

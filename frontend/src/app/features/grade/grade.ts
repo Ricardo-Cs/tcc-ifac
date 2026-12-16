@@ -34,6 +34,7 @@ import {
   mapaConflitosPorAula,
   mapaSeveridadePorAula,
   montarLinhas,
+  turnosDaMontagem,
 } from './grade.view';
 
 @Component({
@@ -199,15 +200,17 @@ export class GradeComponent {
     return turmas.find((t) => t.cursoId === cursoId)?.id ?? TODAS_AS_TURMAS;
   }
 
-  private readonly turnosVisiveis = computed<Set<string> | null>(() => {
+  private readonly turnosDoCurso = computed<Set<string> | null>(() => {
     const curso = this.cursoAtual();
     if (!curso) return null;
     const turnos = new Set<string>([curso.turnoPadrao]);
     if (curso.modalidade === 'INTEGRADO') turnos.add('TARDE');
-    for (const a of this.aulasVisiveis()) {
-      if (a.slot) turnos.add(a.slot.turno);
-    }
     return turnos;
+  });
+
+  private readonly turnosVisiveis = computed<Set<string> | null>(() => {
+    const doCurso = this.turnosDoCurso();
+    return doCurso ? turnosDaMontagem(doCurso, this.aulasVisiveis()) : null;
   });
 
   private readonly slotPorCelula = computed(() => {
@@ -234,6 +237,7 @@ export class GradeComponent {
       this.siglaPorCurso(),
       this.turnosVisiveis(),
       this.conflitosPorAula(),
+      this.turnosDoCurso(),
     ),
   );
 
@@ -280,7 +284,7 @@ export class GradeComponent {
   }
 
   aoEntrarCelula(celula: CelulaVm): void {
-    this.celulaAlvo.set(chaveCelula(celula.dia, celula.turno, celula.ordem));
+    this.celulaAlvo.set(celula.aberta ? chaveCelula(celula.dia, celula.turno, celula.ordem) : null);
   }
 
   aoSairCelula(): void {
@@ -289,6 +293,7 @@ export class GradeComponent {
 
   aoSoltar({ celula, item }: EventoSoltar): void {
     this.celulaAlvo.set(null);
+    if (!celula.aberta) return;
     const slotDestino = this.slotPorCelula().get(
       chaveCelula(celula.dia, celula.turno, celula.ordem),
     );

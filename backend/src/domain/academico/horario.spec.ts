@@ -1,4 +1,25 @@
-import { validarAulasDoTurno } from './horario';
+import { Turno } from './enums';
+import {
+  abertoParaTodosOsCursos,
+  turnoFechadoNoDia,
+  validarAulasDoTurno,
+} from './horario';
+
+describe('funcionamento do sábado', () => {
+  it('fecha apenas o sábado à noite', () => {
+    expect(turnoFechadoNoDia(6, Turno.NOITE)).toBe(true);
+    expect(turnoFechadoNoDia(6, Turno.MANHA)).toBe(false);
+    expect(turnoFechadoNoDia(6, Turno.TARDE)).toBe(false);
+    expect(turnoFechadoNoDia(5, Turno.NOITE)).toBe(false);
+  });
+
+  it('abre o sábado de manhã e à tarde para todos os cursos', () => {
+    expect(abertoParaTodosOsCursos(6, Turno.MANHA)).toBe(true);
+    expect(abertoParaTodosOsCursos(6, Turno.TARDE)).toBe(true);
+    expect(abertoParaTodosOsCursos(6, Turno.NOITE)).toBe(false);
+    expect(abertoParaTodosOsCursos(1, Turno.TARDE)).toBe(false);
+  });
+});
 
 describe('validarAulasDoTurno', () => {
   it('aceita aulas em sequência, com ou sem intervalo', () => {

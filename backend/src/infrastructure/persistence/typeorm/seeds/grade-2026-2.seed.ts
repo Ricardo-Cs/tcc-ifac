@@ -9,7 +9,7 @@ import {
 
 import { PeriodoLetivoEntity } from '../entities/comum/periodo-letivo.entity';
 import { UsuarioEntity } from '../entities/comum/usuario.entity';
-import { PapelUsuario } from '../entities/comum/enums';
+import { PapelUsuario, StatusPeriodo } from '../entities/comum/enums';
 import { CursoEntity } from '../entities/academico/curso.entity';
 import { DisciplinaEntity } from '../entities/academico/disciplina.entity';
 import { ProfessorEntity } from '../entities/academico/professor.entity';
@@ -28,6 +28,7 @@ import {
   TipoSala,
   Turno,
 } from '../entities/academico/enums';
+import { turnoFechadoNoDia } from '../../../../domain/academico/horario';
 
 const ORDEM = (ordem: number, inicio: string, fim: string) => ({
   ordem,
@@ -739,6 +740,13 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
       },
     );
 
+    await manager
+      .getRepository(PeriodoLetivoEntity)
+      .update(
+        { id: periodo.id },
+        { status: StatusPeriodo.RASCUNHO, gradePublicada: null },
+      );
+
     const professoresPorIdentificador = new Map<string, ProfessorEntity>();
     for (const p of PROFESSORES) {
       const prof = await getOrCreate(
@@ -773,6 +781,7 @@ export async function seedGrade2026(dataSource: DataSource): Promise<void> {
     const slotsPorChave = new Map<string, SlotHorarioEntity>();
     for (const dia of DIAS) {
       for (const t of TURNOS) {
+        if (turnoFechadoNoDia(dia.num, t.turno)) continue;
         for (const o of t.ordens) {
           const codigo = `${dia.sigla}-${t.prefixo}${o.ordem}`;
           const slot = await getOrCreate(

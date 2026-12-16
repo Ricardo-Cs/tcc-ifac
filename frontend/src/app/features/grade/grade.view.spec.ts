@@ -5,13 +5,10 @@ import {
   mapaConflitosPorAula,
   mapaSeveridadePorAula,
   montarLinhas,
+  turnosDaMontagem,
 } from './grade.view';
 
-const conflito = (
-  chave: string,
-  severidade: Conflito['severidade'],
-  ids: string[],
-): Conflito =>
+const conflito = (chave: string, severidade: Conflito['severidade'], ids: string[]): Conflito =>
   ({ chave, tipo: 'SALA_OCUPADA', severidade, mensagem: '', alocacoesEnvolvidas: ids }) as Conflito;
 
 const slot = (id: string, dia: number, turno: string, ordem: number, ini: string, fim: string) =>
@@ -64,11 +61,7 @@ describe('montarLinhas', () => {
 
   it('ordena as linhas por turno e ordem', () => {
     const linhas = montar();
-    expect(linhas.map((l) => l.faixa)).toEqual([
-      '07:30 – 08:20',
-      '08:20 – 09:10',
-      '13:30 – 14:20',
-    ]);
+    expect(linhas.map((l) => l.faixa)).toEqual(['07:30 – 08:20', '08:20 – 09:10', '13:30 – 14:20']);
   });
 
   it('marca o início de cada novo turno', () => {
@@ -92,5 +85,65 @@ describe('montarLinhas', () => {
     expect(segunda.aulas[0].sigla).toBe('INF');
     expect(segunda.aulas[0].severidade).toBeNull();
     expect(linhas[0].celulas[1].aulas).toHaveLength(0);
+  });
+});
+
+describe('sábado na montagem', () => {
+  const slots = [1, 6].flatMap((dia) =>
+    ['MANHA', 'TARDE', 'NOITE'].map((turno) =>
+      slot(`${dia}-${turno}`, dia, turno, 1, '07:00:00', '07:50:00'),
+    ),
+  );
+  const noturno = new Set(['NOITE']);
+
+  const abertas = (turnosDoCurso: Set<string> | null, aulas: Aula[] = []) =>
+    montarLinhas(aulas, slots, new Map(), new Map(), null, new Map(), turnosDoCurso)
+      .flatMap((l) => l.celulas)
+      .filter((c) => c.aberta)
+      .map((c) => chaveCelula(c.dia, c.turno, c.ordem));
+
+  it('abre manhã e tarde de sábado para o curso noturno e fecha a noite', () => {
+    expect(abertas(noturno)).toEqual(['6-MANHA-1', '6-TARDE-1', '1-NOITE-1']);
+  });
+
+  it('sem curso selecionado, fecha só o sábado à noite', () => {
+    expect(abertas(null)).toEqual([
+      '1-MANHA-1',
+      '6-MANHA-1',
+      '1-TARDE-1',
+      '6-TARDE-1',
+      '1-NOITE-1',
+    ]);
+  });
+
+  it('mantém visível a aula que já está em célula fechada', () => {
+    const linhas = montarLinhas(
+      [aula('a1', slots[5])],
+      slots,
+      new Map(),
+      new Map(),
+      null,
+      new Map(),
+      noturno,
+    );
+    const sabadoNoite = linhas[2].celulas[5];
+    expect(sabadoNoite.aberta).toBe(false);
+    expect(sabadoNoite.aulas).toHaveLength(1);
+  });
+
+  it('compacta as linhas fora do turno do curso que estão sem aula', () => {
+    const compactas = (aulas: Aula[]) =>
+      montarLinhas(aulas, slots, new Map(), new Map(), null, new Map(), noturno).map(
+        (l) => l.compacta,
+      );
+    expect(compactas([])).toEqual([true, true, false]);
+    expect(compactas([aula('a1', slots[4])])).toEqual([true, false, false]);
+  });
+
+  it('mostra a noite só para curso noturno ou com aula à noite', () => {
+    const manha = new Set(['MANHA']);
+    expect([...turnosDaMontagem(manha, [])]).toEqual(['MANHA', 'TARDE']);
+    expect(turnosDaMontagem(noturno, []).has('NOITE')).toBe(true);
+    expect(turnosDaMontagem(manha, [aula('a1', slots[2])]).has('NOITE')).toBe(true);
   });
 });

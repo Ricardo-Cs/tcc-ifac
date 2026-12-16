@@ -1,5 +1,5 @@
 import { Modalidade, Turno } from '../academico/enums';
-import { chaveProfessorSlot } from './snapshot';
+import { SlotSnapshot, chaveProfessorSlot } from './snapshot';
 import {
   alocacao,
   curso,
@@ -190,7 +190,6 @@ describe('gerarGradeInicial', () => {
   });
 
   describe('espalhamento pela semana', () => {
-    /** Segunda e terça, quatro slots de tarde cada. */
     const semana = [1, 2].flatMap((dia) =>
       [1, 2, 3, 4].map((ordem) =>
         slot({
@@ -249,7 +248,6 @@ describe('gerarGradeInicial', () => {
     });
 
     it('volta ao primeiro slot livre quando não há dia novo', () => {
-      // 5 aulas em 2 dias: dois blocos em dias novos, a quinta repete o dia.
       expect(slotsPropostos(umaOferta(5))).toEqual([
         'd1-1',
         'd1-2',
@@ -260,7 +258,6 @@ describe('gerarGradeInicial', () => {
     });
 
     it('bloco geminado exige slots consecutivos livres', () => {
-      // d1-2 ocupado pela turma: não há par em segunda a partir de d1-1, mas há d1-3/d1-4.
       const snapshot = montarSnapshot({
         cursos: [curso({ id: 'c1', turnoPadrao: Turno.TARDE })],
         turmas: [turma({ id: 't1', cursoId: 'c1' })],
@@ -291,7 +288,6 @@ describe('gerarGradeInicial', () => {
   });
 
   describe('ordem das ofertas', () => {
-    /** o1 cabe em qualquer slot; o2 só em s1, por restrição do professor. */
     function disputaPeloSlot(ordemDeEntrada: string[]) {
       const ofertas = {
         o1: oferta({
@@ -321,7 +317,6 @@ describe('gerarGradeInicial', () => {
     }
 
     it('aloca primeiro a oferta mais restrita', () => {
-      // Na ordem de entrada, o1 pegaria s1 e o2 ficaria sem horário.
       expect(gerarGradeInicial(disputaPeloSlot(['o1', 'o2']))).toEqual([
         { ofertaId: 'o2', slotHorarioId: 's1' },
         { ofertaId: 'o1', slotHorarioId: 's2' },
@@ -353,6 +348,67 @@ describe('gerarGradeInicial', () => {
     });
 
     expect(gerarGradeInicial(snapshot)).toEqual([]);
+  });
+
+  describe('sábado em curso noturno', () => {
+    const gerarNoturno = (aulasSemana: number, slots: SlotSnapshot[]) =>
+      gerarGradeInicial(
+        montarSnapshot({
+          cursos: [curso({ id: 'c1', turnoPadrao: Turno.NOITE })],
+          turmas: [turma({ id: 't1', cursoId: 'c1' })],
+          professores: [professor({ id: 'p1' })],
+          slots,
+          ofertas: [
+            oferta({
+              id: 'o1',
+              turmaId: 't1',
+              aulasSemana,
+              professorIds: ['p1'],
+            }),
+          ],
+        }),
+      ).map((p) => p.slotHorarioId);
+
+    const segundaManha = slot({
+      id: 'seg-m1',
+      diaSemana: 1,
+      turno: Turno.MANHA,
+      ordem: 1,
+    });
+    const sextaNoite = slot({
+      id: 'sex-n1',
+      diaSemana: 5,
+      turno: Turno.NOITE,
+      ordem: 1,
+    });
+    const sabadoManha = slot({
+      id: 'sab-m1',
+      diaSemana: 6,
+      turno: Turno.MANHA,
+      ordem: 1,
+    });
+    const sabadoTarde = slot({
+      id: 'sab-t1',
+      diaSemana: 6,
+      turno: Turno.TARDE,
+      ordem: 1,
+    });
+    const sabadoNoite = slot({
+      id: 'sab-n1',
+      diaSemana: 6,
+      turno: Turno.NOITE,
+      ordem: 1,
+    });
+
+    it('usa as noites, depois o sábado à tarde, o de manhã e o resto', () => {
+      expect(
+        gerarNoturno(4, [segundaManha, sabadoManha, sabadoTarde, sextaNoite]),
+      ).toEqual(['sex-n1', 'sab-t1', 'sab-m1', 'seg-m1']);
+    });
+
+    it('nunca usa o sábado à noite', () => {
+      expect(gerarNoturno(1, [sabadoNoite])).toEqual([]);
+    });
   });
 
   it('lida com grade vazia', () => {

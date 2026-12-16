@@ -22,6 +22,19 @@ export interface HorariosRepository {
   substituirTurno(turno: Turno, aulas: NovaAulaDoTurno[]): Promise<void>;
 }
 
+const SABADO = 6;
+
+export function turnoFechadoNoDia(diaSemana: number, turno: Turno): boolean {
+  return diaSemana === SABADO && turno === Turno.NOITE;
+}
+
+export function abertoParaTodosOsCursos(
+  diaSemana: number,
+  turno: Turno,
+): boolean {
+  return diaSemana === SABADO && !turnoFechadoNoDia(diaSemana, turno);
+}
+
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const emMinutos = (hora: string): number => {

@@ -6,8 +6,7 @@ export const TODAS_AS_TURMAS = '__todas__';
 export const ATRASO_ARRASTE = { touch: 220, mouse: 0 };
 
 export type ItemArrastavel =
-  | { tipo: 'aula'; aula: Aula }
-  | { tipo: 'oferta'; oferta: OfertaAlocavel };
+  { tipo: 'aula'; aula: Aula } | { tipo: 'oferta'; oferta: OfertaAlocavel };
 
 export const DIAS = [
   { num: 1, nome: 'Segunda' },
@@ -24,6 +23,20 @@ export const TURNO_ROTULO: Record<string, string> = {
   TARDE: 'Tarde',
   NOITE: 'Noite',
 };
+
+const SABADO = 6;
+
+export function turnoFechadoNoDia(dia: number, turno: string): boolean {
+  return dia === SABADO && turno === 'NOITE';
+}
+
+export function turnosDaMontagem(turnosDoCurso: Set<string>, aulas: Aula[]): Set<string> {
+  const turnos = new Set(['MANHA', 'TARDE', ...turnosDoCurso]);
+  for (const a of aulas) {
+    if (a.slot) turnos.add(a.slot.turno);
+  }
+  return turnos;
+}
 
 export function hhmm(hora: string): string {
   return hora?.slice(0, 5) ?? '';
@@ -45,6 +58,7 @@ export interface CelulaVm {
   turno: string;
   ordem: number;
   aulas: AulaVm[];
+  aberta: boolean;
 }
 
 export interface LinhaVm {
@@ -52,6 +66,7 @@ export interface LinhaVm {
   faixa: string;
   celulas: CelulaVm[];
   iniciaTurno: boolean;
+  compacta: boolean;
 }
 
 export interface ConflitoVm {
@@ -96,6 +111,7 @@ export function montarLinhas(
   siglaPorCurso: Map<string, string>,
   turnos: Set<string> | null,
   conflitosPorAula: Map<string, Conflito[]>,
+  turnosDoCurso: Set<string> | null = null,
 ): LinhaVm[] {
   const slotPorCelula = new Map<string, Slot>();
   for (const s of slots) {
@@ -129,15 +145,19 @@ export function montarLinhas(
 
   let turnoAnterior: string | null = null;
   return ordenadas.map(({ turno, ordem }) => {
+    const foraDoTurno = turnosDoCurso !== null && !turnosDoCurso.has(turno);
     const celulas: CelulaVm[] = DIAS.map((dia) => {
       const slot = slotPorCelula.get(chaveCelula(dia.num, turno, ordem));
       const aulasDaCelula = slot ? (aulasPorSlot.get(slot.id) ?? []).map(aulaVm) : [];
-      return { dia: dia.num, turno, ordem, aulas: aulasDaCelula };
+      const aberta =
+        !!slot && !turnoFechadoNoDia(dia.num, turno) && (!foraDoTurno || dia.num === SABADO);
+      return { dia: dia.num, turno, ordem, aulas: aulasDaCelula, aberta };
     });
     const modelo = slotPorCelula.get(chaveCelula(DIAS[0].num, turno, ordem));
     const faixa = modelo ? `${hhmm(modelo.horaInicio)} – ${hhmm(modelo.horaFim)}` : '';
+    const compacta = foraDoTurno && celulas.every((c) => c.aulas.length === 0);
     const iniciaTurno = turnoAnterior !== null && turno !== turnoAnterior;
     turnoAnterior = turno;
-    return { turnoRotulo: TURNO_ROTULO[turno] ?? turno, faixa, celulas, iniciaTurno };
+    return { turnoRotulo: TURNO_ROTULO[turno] ?? turno, faixa, celulas, iniciaTurno, compacta };
   });
 }

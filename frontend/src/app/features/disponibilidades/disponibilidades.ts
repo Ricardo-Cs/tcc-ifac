@@ -19,6 +19,7 @@ import { ColunaListagem, FiltroListagem, ListagemComponent } from '../../shared/
 import { ConfirmDialogComponent } from '../../shared/confirm-dialog/confirm-dialog';
 import { FormDialogComponent } from '../../shared/form-dialog/form-dialog';
 import { ListagemLinhaDirective } from '../../shared/listagem/listagem-linha';
+import { turnoFechadoNoDia } from '../grade/grade.view';
 import { OpcaoBusca, SelectBuscaComponent } from '../../shared/select-busca/select-busca';
 
 const DIAS = [
@@ -89,6 +90,7 @@ export class DisponibilidadesComponent {
   readonly linhasGrid = computed<LinhaGrid[]>(() => {
     const porChave = new Map<string, LinhaGrid>();
     for (const slot of this.slots()) {
+      if (turnoFechadoNoDia(slot.diaSemana, slot.turno)) continue;
       const chave = `${slot.turno}-${slot.ordem}`;
       if (!porChave.has(chave)) {
         porChave.set(chave, {

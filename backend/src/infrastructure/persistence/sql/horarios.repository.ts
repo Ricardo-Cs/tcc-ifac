@@ -6,6 +6,7 @@ import {
   HorarioTurno,
   HorariosRepository,
   NovaAulaDoTurno,
+  turnoFechadoNoDia,
 } from '@domain/academico/horario';
 
 const TURNOS: readonly Turno[] = [Turno.MANHA, Turno.TARDE, Turno.NOITE];
@@ -88,11 +89,17 @@ export class SqlHorariosRepository implements HorariosRepository {
       const diasRows: { dia_semana: number }[] = await em.query(
         `SELECT DISTINCT dia_semana FROM slot_horario ORDER BY dia_semana`,
       );
-      const dias =
-        diasRows.length > 0 ? diasRows.map((d) => d.dia_semana) : DIAS_PADRAO;
+      const dias = (
+        diasRows.length > 0 ? diasRows.map((d) => d.dia_semana) : DIAS_PADRAO
+      ).filter((dia) => !turnoFechadoNoDia(dia, turno));
 
       for (const [i, aula] of aulas.entries()) {
         const ordem = i + 1;
+        await em.query(
+          `UPDATE slot_horario SET hora_inicio = $3, hora_fim = $4
+            WHERE turno = $1 AND ordem = $2`,
+          [turno, ordem, aula.horaInicio, aula.horaFim],
+        );
         for (const dia of dias) {
           await em.query(
             `INSERT INTO slot_horario (codigo, dia_semana, turno, ordem, hora_inicio, hora_fim)
