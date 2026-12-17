@@ -1,8 +1,5 @@
 import { Modalidade, Turno } from '../academico/enums';
-import {
-  abertoParaTodosOsCursos,
-  turnoFechadoNoDia,
-} from '../academico/horario';
+import { SABADO, sabadoFechadoParaOCurso } from '../academico/horario';
 import { ofertasAlocaveis } from './ofertas-alocaveis';
 import { GeradorGradeInicial, PropostaAlocacao } from './ports';
 import {
@@ -45,9 +42,7 @@ export function gerarGradeInicial(snapshot: GradeSnapshot): PropostaAlocacao[] {
     professorSlot: new Set(snapshot.porProfessorSlot.keys()),
     turmaSlot: new Set(snapshot.porTurmaSlot.keys()),
   };
-  const todosOsSlots = [...snapshot.slots.values()].filter(
-    (s) => !turnoFechadoNoDia(s.diaSemana, s.turno),
-  );
+  const todosOsSlots = [...snapshot.slots.values()];
   const slotPorPosicao = new Map(
     todosOsSlots.map((s) => [chavePosicao(s.diaSemana, s.turno, s.ordem), s]),
   );
@@ -110,14 +105,17 @@ function ordenarPorRestricao(
     const oferta = snapshot.ofertas.get(alocavel.ofertaId);
     if (!oferta) continue;
     const preferidos = turnosPreferidos(oferta, snapshot);
-    const livres = todosOsSlots.filter(
+    const slotsDoCurso = todosOsSlots.filter(
+      (s) => !sabadoFechadoParaOCurso(s.diaSemana, s.turno, preferidos),
+    );
+    const livres = slotsDoCurso.filter(
       (s) =>
         preferidos.has(s.turno) && disponivel(oferta, s.id, snapshot, ocupacao),
     ).length;
     pendentes.push({
       oferta,
       restantes: alocavel.aulasRestantes,
-      slotsOrdenados: ordenarSlotsParaOferta(todosOsSlots, preferidos),
+      slotsOrdenados: ordenarSlotsParaOferta(slotsDoCurso, preferidos),
       preferidos,
       folga: livres - alocavel.aulasRestantes,
     });
@@ -224,8 +222,7 @@ function ordenarSlotsParaOferta(
 
 function prioridadeDoSlot(slot: SlotSnapshot, preferidos: Set<Turno>): number {
   if (preferidos.has(slot.turno)) return 0;
-  if (!abertoParaTodosOsCursos(slot.diaSemana, slot.turno)) return 3;
-  return slot.turno === Turno.TARDE ? 1 : 2;
+  return slot.diaSemana === SABADO ? 1 : 2;
 }
 
 function turnosPreferidos(

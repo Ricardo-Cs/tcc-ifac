@@ -1,6 +1,6 @@
 import { Turno } from './enums';
 import {
-  abertoParaTodosOsCursos,
+  sabadoFechadoParaOCurso,
   turnoFechadoNoDia,
   validarAulasDoTurno,
 } from './horario';
@@ -13,11 +13,25 @@ describe('funcionamento do sábado', () => {
     expect(turnoFechadoNoDia(5, Turno.NOITE)).toBe(false);
   });
 
-  it('abre o sábado de manhã e à tarde para todos os cursos', () => {
-    expect(abertoParaTodosOsCursos(6, Turno.MANHA)).toBe(true);
-    expect(abertoParaTodosOsCursos(6, Turno.TARDE)).toBe(true);
-    expect(abertoParaTodosOsCursos(6, Turno.NOITE)).toBe(false);
-    expect(abertoParaTodosOsCursos(1, Turno.TARDE)).toBe(false);
+  const abertosNoSabado = (...turnosDoCurso: Turno[]) =>
+    Object.values(Turno).filter(
+      (t) => !sabadoFechadoParaOCurso(6, t, new Set(turnosDoCurso)),
+    );
+
+  it('curso noturno tem só o sábado à tarde', () => {
+    expect(abertosNoSabado(Turno.NOITE)).toEqual([Turno.TARDE]);
+  });
+
+  it('cursos matutino, vespertino e integrado têm só o sábado de manhã', () => {
+    expect(abertosNoSabado(Turno.MANHA)).toEqual([Turno.MANHA]);
+    expect(abertosNoSabado(Turno.TARDE)).toEqual([Turno.MANHA]);
+    expect(abertosNoSabado(Turno.MANHA, Turno.TARDE)).toEqual([Turno.MANHA]);
+  });
+
+  it('não fecha nada de segunda a sexta', () => {
+    expect(
+      sabadoFechadoParaOCurso(5, Turno.NOITE, new Set([Turno.TARDE])),
+    ).toBe(false);
   });
 });
 

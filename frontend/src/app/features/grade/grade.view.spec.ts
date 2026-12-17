@@ -102,8 +102,14 @@ describe('sábado na montagem', () => {
       .filter((c) => c.aberta)
       .map((c) => chaveCelula(c.dia, c.turno, c.ordem));
 
-  it('abre manhã e tarde de sábado para o curso noturno e fecha a noite', () => {
-    expect(abertas(noturno)).toEqual(['6-MANHA-1', '6-TARDE-1', '1-NOITE-1']);
+  it('abre só a tarde de sábado para o curso noturno', () => {
+    expect(abertas(noturno)).toEqual(['6-TARDE-1', '1-NOITE-1']);
+  });
+
+  it('abre só a manhã de sábado para cursos matutino, vespertino e integrado', () => {
+    expect(abertas(new Set(['MANHA']))).toEqual(['1-MANHA-1', '6-MANHA-1']);
+    expect(abertas(new Set(['TARDE']))).toEqual(['6-MANHA-1', '1-TARDE-1']);
+    expect(abertas(new Set(['MANHA', 'TARDE']))).toEqual(['1-MANHA-1', '6-MANHA-1', '1-TARDE-1']);
   });
 
   it('sem curso selecionado, fecha só o sábado à noite', () => {
@@ -140,10 +146,11 @@ describe('sábado na montagem', () => {
     expect(compactas([aula('a1', slots[4])])).toEqual([true, false, false]);
   });
 
-  it('mostra a noite só para curso noturno ou com aula à noite', () => {
+  it('mostra o turno do curso, o do sábado e os que já têm aula', () => {
     const manha = new Set(['MANHA']);
-    expect([...turnosDaMontagem(manha, [])]).toEqual(['MANHA', 'TARDE']);
-    expect(turnosDaMontagem(noturno, []).has('NOITE')).toBe(true);
+    expect([...turnosDaMontagem(manha, [])]).toEqual(['MANHA']);
+    expect([...turnosDaMontagem(new Set(['TARDE']), [])]).toEqual(['MANHA', 'TARDE']);
+    expect([...turnosDaMontagem(noturno, [])]).toEqual(['TARDE', 'NOITE']);
     expect(turnosDaMontagem(manha, [aula('a1', slots[2])]).has('NOITE')).toBe(true);
   });
 });

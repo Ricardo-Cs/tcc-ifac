@@ -28,13 +28,17 @@ import {
   CelulaVm,
   ConflitoVm,
   EscopoConflitos,
+  ItemArrastavel,
   LinhaVm,
   TODAS_AS_TURMAS,
   chaveCelula,
   mapaConflitosPorAula,
   mapaSeveridadePorAula,
   montarLinhas,
+  sabadoFechadoParaOCurso,
+  turnoDoSabado,
   turnosDaMontagem,
+  turnosDe,
 } from './grade.view';
 
 @Component({
@@ -202,10 +206,7 @@ export class GradeComponent {
 
   private readonly turnosDoCurso = computed<Set<string> | null>(() => {
     const curso = this.cursoAtual();
-    if (!curso) return null;
-    const turnos = new Set<string>([curso.turnoPadrao]);
-    if (curso.modalidade === 'INTEGRADO') turnos.add('TARDE');
-    return turnos;
+    return curso ? turnosDe(curso) : null;
   });
 
   private readonly turnosVisiveis = computed<Set<string> | null>(() => {
@@ -298,6 +299,7 @@ export class GradeComponent {
       chaveCelula(celula.dia, celula.turno, celula.ordem),
     );
     if (!slotDestino) return;
+    if (this.recusarSabado(item, celula)) return;
 
     if (item.tipo === 'oferta') {
       this.executar(() => this.api.criar(item.oferta.ofertaId, slotDestino.id));
@@ -307,6 +309,20 @@ export class GradeComponent {
     const aula = item.aula;
     if (aula.slot?.id === slotDestino.id) return;
     this.executar(() => this.api.mover(aula.id, slotDestino.id, aula.version));
+  }
+
+  private recusarSabado(item: ItemArrastavel, celula: CelulaVm): boolean {
+    const cursoId = item.tipo === 'oferta' ? item.oferta.cursoId : item.aula.cursoId;
+    const curso = this.cursos().find((c) => c.id === cursoId);
+    if (!curso) return false;
+    const turnos = turnosDe(curso);
+    if (!sabadoFechadoParaOCurso(celula.dia, celula.turno, turnos)) return false;
+    const permitido = turnoDoSabado(turnos) === 'TARDE' ? 'à tarde' : 'de manhã';
+    this.toast.erro(
+      'Horário fechado para o curso',
+      `No sábado, ${curso.sigla} só pode ter aula ${permitido}.`,
+    );
+    return true;
   }
 
   remover(aula: Aula): void {

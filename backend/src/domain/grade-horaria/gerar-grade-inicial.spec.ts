@@ -350,11 +350,15 @@ describe('gerarGradeInicial', () => {
     expect(gerarGradeInicial(snapshot)).toEqual([]);
   });
 
-  describe('sábado em curso noturno', () => {
-    const gerarNoturno = (aulasSemana: number, slots: SlotSnapshot[]) =>
+  describe('sábado conforme o turno do curso', () => {
+    const gerar = (
+      turnoPadrao: Turno,
+      aulasSemana: number,
+      slots: SlotSnapshot[],
+    ) =>
       gerarGradeInicial(
         montarSnapshot({
-          cursos: [curso({ id: 'c1', turnoPadrao: Turno.NOITE })],
+          cursos: [curso({ id: 'c1', turnoPadrao })],
           turmas: [turma({ id: 't1', cursoId: 'c1' })],
           professores: [professor({ id: 'p1' })],
           slots,
@@ -400,14 +404,17 @@ describe('gerarGradeInicial', () => {
       ordem: 1,
     });
 
-    it('usa as noites, depois o sábado à tarde, o de manhã e o resto', () => {
+    const sabado = [sabadoManha, sabadoTarde, sabadoNoite];
+
+    it('noturno usa as noites, depois só o sábado à tarde, depois o resto', () => {
       expect(
-        gerarNoturno(4, [segundaManha, sabadoManha, sabadoTarde, sextaNoite]),
-      ).toEqual(['sex-n1', 'sab-t1', 'sab-m1', 'seg-m1']);
+        gerar(Turno.NOITE, 5, [segundaManha, ...sabado, sextaNoite]),
+      ).toEqual(['sex-n1', 'sab-t1', 'seg-m1']);
     });
 
-    it('nunca usa o sábado à noite', () => {
-      expect(gerarNoturno(1, [sabadoNoite])).toEqual([]);
+    it('matutino e vespertino usam só o sábado de manhã', () => {
+      expect(gerar(Turno.MANHA, 3, sabado)).toEqual(['sab-m1']);
+      expect(gerar(Turno.TARDE, 3, sabado)).toEqual(['sab-m1']);
     });
   });
 

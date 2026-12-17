@@ -1,4 +1,11 @@
-import { Aula, Conflito, OfertaAlocavel, Severidade, Slot } from '../../core/models/grade.models';
+import {
+  Aula,
+  Conflito,
+  Curso,
+  OfertaAlocavel,
+  Severidade,
+  Slot,
+} from '../../core/models/grade.models';
 import { SEVERIDADE_RANK } from './severidade';
 
 export const TODAS_AS_TURMAS = '__todas__';
@@ -30,8 +37,30 @@ export function turnoFechadoNoDia(dia: number, turno: string): boolean {
   return dia === SABADO && turno === 'NOITE';
 }
 
+export function turnosDe(curso: Curso): Set<string> {
+  const turnos = new Set<string>([curso.turnoPadrao]);
+  if (curso.modalidade === 'INTEGRADO') turnos.add('TARDE');
+  return turnos;
+}
+
+export function turnoDoSabado(turnosDoCurso: Set<string>): string {
+  return turnosDoCurso.has('NOITE') ? 'TARDE' : 'MANHA';
+}
+
+export function sabadoFechadoParaOCurso(
+  dia: number,
+  turno: string,
+  turnosDoCurso: Set<string>,
+): boolean {
+  return dia === SABADO && turno !== turnoDoSabado(turnosDoCurso);
+}
+
+function abertaParaOCurso(dia: number, turno: string, turnosDoCurso: Set<string>): boolean {
+  return dia === SABADO ? turno === turnoDoSabado(turnosDoCurso) : turnosDoCurso.has(turno);
+}
+
 export function turnosDaMontagem(turnosDoCurso: Set<string>, aulas: Aula[]): Set<string> {
-  const turnos = new Set(['MANHA', 'TARDE', ...turnosDoCurso]);
+  const turnos = new Set([turnoDoSabado(turnosDoCurso), ...turnosDoCurso]);
   for (const a of aulas) {
     if (a.slot) turnos.add(a.slot.turno);
   }
@@ -150,7 +179,9 @@ export function montarLinhas(
       const slot = slotPorCelula.get(chaveCelula(dia.num, turno, ordem));
       const aulasDaCelula = slot ? (aulasPorSlot.get(slot.id) ?? []).map(aulaVm) : [];
       const aberta =
-        !!slot && !turnoFechadoNoDia(dia.num, turno) && (!foraDoTurno || dia.num === SABADO);
+        !!slot &&
+        !turnoFechadoNoDia(dia.num, turno) &&
+        (turnosDoCurso === null || abertaParaOCurso(dia.num, turno, turnosDoCurso));
       return { dia: dia.num, turno, ordem, aulas: aulasDaCelula, aberta };
     });
     const modelo = slotPorCelula.get(chaveCelula(DIAS[0].num, turno, ordem));

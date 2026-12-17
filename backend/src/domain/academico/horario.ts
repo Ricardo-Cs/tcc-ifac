@@ -22,17 +22,22 @@ export interface HorariosRepository {
   substituirTurno(turno: Turno, aulas: NovaAulaDoTurno[]): Promise<void>;
 }
 
-const SABADO = 6;
+export const SABADO = 6;
 
 export function turnoFechadoNoDia(diaSemana: number, turno: Turno): boolean {
   return diaSemana === SABADO && turno === Turno.NOITE;
 }
 
-export function abertoParaTodosOsCursos(
+export function turnoDoSabado(turnosDoCurso: ReadonlySet<Turno>): Turno {
+  return turnosDoCurso.has(Turno.NOITE) ? Turno.TARDE : Turno.MANHA;
+}
+
+export function sabadoFechadoParaOCurso(
   diaSemana: number,
   turno: Turno,
+  turnosDoCurso: ReadonlySet<Turno>,
 ): boolean {
-  return diaSemana === SABADO && !turnoFechadoNoDia(diaSemana, turno);
+  return diaSemana === SABADO && turno !== turnoDoSabado(turnosDoCurso);
 }
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
